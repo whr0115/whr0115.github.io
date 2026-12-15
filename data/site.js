@@ -129,7 +129,7 @@ window.SITE = {
       "extra": "Kotlin · GPL-3.0 · 42 Star · 完全离线"
     },
     {
-      "group": "安卓玩机应用",
+      "group": "应用与工具",
       "name": "小黄鸟 / Reqable",
       "kind": "官网",
       "badge": "抓包调试",
@@ -139,7 +139,7 @@ window.SITE = {
       "extra": "GitHub 原仓库 MegatronKing/HttpCanary · 现名 Reqable"
     },
     {
-      "group": "安卓玩机应用",
+      "group": "应用与工具",
       "name": "爱玩机工具箱",
       "kind": "官网",
       "badge": "玩机集成",
@@ -149,7 +149,7 @@ window.SITE = {
       "extra": "21 大板块 · 400+ 功能 · Shizuku 免 Root"
     },
     {
-      "group": "安卓玩机应用",
+      "group": "应用与工具",
       "name": "NFC Tools Pro",
       "kind": "Google Play",
       "badge": "NFC 读写",
@@ -159,7 +159,7 @@ window.SITE = {
       "extra": "wakdev · Google Play 唯一官方渠道 · Pro Edition"
     },
     {
-      "group": "安卓玩机应用",
+      "group": "应用与工具",
       "name": "Via 浏览器",
       "kind": "官网",
       "badge": "极简浏览器",
@@ -169,7 +169,7 @@ window.SITE = {
       "extra": "官网 viayoo.com · 少权限 · 无后台"
     },
     {
-      "group": "安卓玩机应用",
+      "group": "应用与工具",
       "name": "光 · 实验室（Starlight）",
       "kind": "官网",
       "badge": "权限工具箱",
@@ -189,7 +189,7 @@ window.SITE = {
       "extra": "Kotlin · GPL-3.0 · 853 Star · v1.2.4"
     },
     {
-      "group": "安卓玩机应用",
+      "group": "应用与工具",
       "name": "ToApp（To APP）",
       "kind": "官网",
       "badge": "APK 生成",
@@ -199,7 +199,7 @@ window.SITE = {
       "extra": "官网 toapp.seegood.top · v1.12.3 · 免费无广告"
     },
     {
-      "group": "安卓玩机应用",
+      "group": "应用与工具",
       "name": "Scene",
       "kind": "官网",
       "badge": "性能调度",
@@ -209,7 +209,7 @@ window.SITE = {
       "extra": "官网 scenesoft.cn · 基础/ADB/ROOT 三档"
     },
     {
-      "group": "安卓玩机应用",
+      "group": "应用与工具",
       "name": "星空视频壁纸",
       "kind": "官网",
       "badge": "视频壁纸",
@@ -219,7 +219,7 @@ window.SITE = {
       "extra": "官网 xkspbz.com · 免费 · 北海妙呀网络科技有限公司"
     },
     {
-      "group": "安卓玩机应用",
+      "group": "应用与工具",
       "name": "VMOS+",
       "kind": "官网",
       "badge": "安卓虚拟机",
@@ -229,7 +229,7 @@ window.SITE = {
       "extra": "官网 vmos.app · 免 Root 虚拟机 / 多开"
     },
     {
-      "group": "安卓玩机应用",
+      "group": "应用与工具",
       "name": "MT 管理器",
       "kind": "官网",
       "badge": "文件与逆向",
@@ -239,7 +239,7 @@ window.SITE = {
       "extra": "官网 mt-manager.cn · 闭源 · 双窗口 + APK 逆向"
     },
     {
-      "group": "安卓玩机应用",
+      "group": "应用与工具",
       "name": "清浊",
       "kind": "官网",
       "badge": "清理工具",
@@ -247,12 +247,22 @@ window.SITE = {
       "url": "https://tsiojeft.github.io/#/",
       "desc": "一个简洁的安卓清理工具，靠云端规则库 + 本地自定义规则扫描指定 App 的残留路径，支持常规清理、应用缓存清理、快速清理与规则管理，还可开全局 ROOT 扫 /data 下缓存。UI 干净无广告，官网本身就用 GitHub Pages 搭的（tsiojeft.github.io），应用商店分发包名 com.farplace.qingzhuo，最新版 2.2.3。",
       "extra": "GitHub Pages 官网 · 云端规则 · 2.2.3"
+    },
+    {
+      "group": "应用与工具",
+      "name": "Desmos 图形计算器",
+      "kind": "官网",
+      "badge": "函数绘图",
+      "tone": "blue",
+      "url": "https://www.desmos.com/calculator",
+      "desc": "浏览器打开就能用的免费函数绘图与图形计算器，由 Desmos Studio（Desmos Inc）维护。输入表达式即实时出图，笛卡尔、极坐标与参数方程都支持，表达式数量不限，甚至不必写成 y= 的形式；加个滑块就能拖动参数看函数变换或做动画，也能建表格画散点、做回归拟合，点曲线直接标出极值、交点与坐标。除图形计算器外还有科学计算器、四功能、矩阵、几何与 3D 计算器，以及可保存分享的笔记本，界面含中文。全站工具免费、无需注册即可用，登录只为保存作品；另有 iOS / Android / Chromebook 官方 App，安卓版 Google Play 1000 万+ 次下载、4.4 分。Desmos 也是 SAT 系列与多数 AP 考试内置的计算器，官方还提供 API 供其他产品嵌入。",
+      "extra": "官网 desmos.com/calculator · 全免费 · 网页 / iOS / Android"
     }
   ],
   "recommendGroups": [
     "站点与社区",
     "GitHub 开源项目",
-    "安卓玩机应用"
+    "应用与工具"
   ],
   "meta": {
     "total": 11,
