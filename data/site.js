@@ -1,4 +1,85 @@
 window.SITE = {
+  "recommend": [
+    {
+      "name": "莫老师的附件表",
+      "kind": "站点",
+      "badge": "B站UP主",
+      "tone": "orange",
+      "url": "https://xn--ghqy5t5uf651b82d.com/#/",
+      "desc": "B站UP主「在下莫老师」的视频附件总表。把 EP01 起每期视频里提到的工具、网站、固件与网盘链接合并成一张可搜索的长表，打开一个网页就能查全部附件；站点标注 @2022-2026、蜀ICP备2024089908号-1，并声明资源仅供学习交流。"
+    },
+    {
+      "name": "星火应用商店",
+      "kind": "站点",
+      "badge": "Linux 生态",
+      "tone": "green",
+      "url": "https://www.spark-app.store/",
+      "desc": "社区驱动的 Linux 应用商店，为解决 Linux 生态应用分散、难以获取而建。支持 deepin / UOS / Ubuntu 等主流发行版的 amd64、arm64、loong64 架构；用基于 APT-Fast 优化的 APTSS 工具做多线程下载，准备速度较原版提升 300% 以上；一键自动完成依赖解析与环境配置，收录图形应用、编程工具、Wine 移植应用与 Android APP。由深度科技论坛 shenmo 发起的星火工作组维护，遵循 GPLv3 开放源代码。"
+    },
+    {
+      "name": "termux/termux-app",
+      "kind": "GitHub",
+      "badge": "终端基石",
+      "tone": "cyan",
+      "url": "https://github.com/termux/termux-app",
+      "desc": "Android 上的终端模拟器，可通过大量软件包扩展成完整的 Linux 命令行环境。Java 编写，6.7 万 Star，最新 v0.118.3，主分发渠道为 F-Droid。是 ZeroTermux、PRoot 容器与各类安卓 Linux 方案共同的地基。",
+      "extra": "Java · 67106 Star · v0.118.3 · F-Droid 分发"
+    },
+    {
+      "name": "hanxinhao000/ZeroTermux",
+      "kind": "GitHub",
+      "badge": "Termux 增强",
+      "tone": "purple",
+      "url": "https://github.com/hanxinhao000/ZeroTermux",
+      "desc": "Termux 的中文增强定制版，在原生终端之上补齐了镜像切换、常用工具与更友好的初始化体验，README 里附有交流群信息。Java 编写，3.2 千 Star，最新 ZeroTermux-0.118.3.64。与本站收录的 PocketVM、终端类项目属于同一条技术脉络。",
+      "extra": "Java · 3198 Star · ZeroTermux-0.118.3.64"
+    },
+    {
+      "name": "happycola233/tchMaterial-parser",
+      "kind": "GitHub",
+      "badge": "课本下载",
+      "tone": "blue",
+      "url": "https://github.com/happycola233/tchMaterial-parser",
+      "desc": "国家中小学智慧教育平台电子课本下载工具：一键解析并批量下载电子课本 PDF，自动命名、自动添加书签，开箱即用。Python 编写，MIT 许可，8.1 千 Star，最新 v4.4，仓库主页链到 B 站介绍视频。",
+      "extra": "Python · MIT · 8142 Star · v4.4"
+    },
+    {
+      "name": "chthollyphile/folia-major",
+      "kind": "GitHub",
+      "badge": "Folia 上游",
+      "tone": "pink",
+      "url": "https://github.com/chthollyphile/folia-major",
+      "desc": "专注绚丽歌词动画效果的本地音乐 / Navidrome / 第三方多平台在线音乐播放器，也就是本站 folia 维护分支的上游本体。TypeScript + React，AGPL-3.0，1.46 万 Star，最新 v0.8.4，另有官网与 PWA / Vercel 部署支持。",
+      "extra": "TypeScript · AGPL-3.0 · 14608 Star · v0.8.4"
+    },
+    {
+      "name": "kelai141/dsh-mobile-apk",
+      "kind": "GitHub",
+      "badge": "DSH 安卓壳",
+      "tone": "purple",
+      "url": "https://github.com/kelai141/dsh-mobile-apk",
+      "desc": "DeepSeek Harness 的安卓壳 APK：WebView UI + 内嵌 Termux 运行时快照，解压即跑，为 dsh 在手机本地运行设计的高性能方案。Kotlin 编写，MIT 许可，1.2 千 Star，最新 v0.15.0-preview。与本站的「昔涟·拾光」主题同属 dsh 插件生态。",
+      "extra": "Kotlin · MIT · 1217 Star · v0.15.0-preview"
+    },
+    {
+      "name": "GopeedLab/gopeed",
+      "kind": "GitHub",
+      "badge": "下载器",
+      "tone": "green",
+      "url": "https://github.com/GopeedLab/gopeed",
+      "desc": "现代高速下载管理器，支持 HTTP、BitTorrent、Magnet、HLS(m3u8)、FTP 与 ed2k。Go + Flutter 打造的跨平台方案，覆盖 Windows / macOS / Linux / Android / iOS，GPL-3.0，3 万 Star，最新 v2.0.0，官网 gopeed.com。",
+      "extra": "Go + Flutter · GPL-3.0 · 29975 Star · v2.0.0"
+    },
+    {
+      "name": "Cateners/tiny_container",
+      "kind": "GitHub",
+      "badge": "原名小小电脑",
+      "tone": "cyan",
+      "url": "https://github.com/Cateners/tiny_container",
+      "desc": "「小小电脑」现名「小小容器」（Tiny Container）：在安卓手机 / 平板上点一下就跑起带桌面环境的 Debian 13，约 5 分钟初始化后直接进桌面，常用软件点一下自动装。面向普通用户，也内置终端与丰富的容器配置，容器与配置可自由分享；内置 AVNC 与 Termux:X11 前端、音频与麦克风转发、virglrenderer / turnip+zink 图形加速，音频与 VNC 走 unix socket 不经网络栈。Kotlin 编写，GPL-3.0，4.5 千 Star，最新 v4.2.2。基于 PRoot，与本站 PocketVM 同属安卓 Linux 容器一脉。",
+      "extra": "Kotlin · GPL-3.0 · 4497 Star · v4.2.2"
+    }
+  ],
   "meta": {
     "total": 14,
     "github": 8,

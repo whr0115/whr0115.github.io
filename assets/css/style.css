@@ -78,6 +78,7 @@ h3.group::after{content:"";flex:1;height:1px;background:var(--line)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
 .panel h4{margin:0 0 12px;font-size:15px}
 .note{font-size:12px;color:var(--dim);margin-top:12px}
+.sec-desc{color:var(--sub);font-size:14px;margin:0 0 22px;max-width:820px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .btn{font:inherit;font-size:13px;color:var(--sub);background:var(--card);border:1px solid var(--line);
   border-radius:999px;padding:8px 16px;cursor:pointer;transition:.18s;white-space:nowrap}
@@ -156,6 +157,19 @@ html[data-theme="light"] .dl{color:#fff}
 .dl.pending:hover{transform:none;box-shadow:none}
 .repo .go{font-size:12px;font-weight:600;text-align:center;color:var(--sub)}
 .dl-hint{font-size:10.5px;color:var(--dim);text-align:center;margin:0}
+/* 作者推荐 */
+.rec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rec{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  transition:background .2s,transform .25s,border-color .25s;text-decoration:none!important}
+.rec::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--grad);opacity:.55}
+.rec:hover{background:var(--card2);transform:translateY(-4px);border-color:rgba(180,144,255,.45)}
+.rec .rt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.rec .kind{font-size:10px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.rec .name{font-size:17px;font-weight:750;color:var(--txt);letter-spacing:-.3px;margin:0 0 8px;word-break:break-word}
+.rec .desc{font-size:12.5px;color:var(--sub);line-height:1.75;margin:0 0 12px;flex:1}
+.rec .extra{font-size:11px;color:var(--dim);border-top:1px dashed var(--line);padding-top:10px;margin:0}
+.rec .go{margin-top:10px;font-size:12px;font-weight:600;color:var(--cyan)}
 /* 分布条 */
 .barrow{display:flex;align-items:center;gap:10px;font-size:12px;margin:9px 0}
 .barrow .lb{width:96px;color:var(--sub);flex-shrink:0}
@@ -197,7 +211,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @media(max-width:720px){
   :root{--fs:14px}
   .wrap{padding:0 16px}
-  .grid,.cols,.contact{grid-template-columns:1fr}
+  .grid,.cols,.contact,.rec-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
   header{padding-top:44px}
   nav .wrap{min-height:54px;gap:12px}

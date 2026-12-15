@@ -10,7 +10,7 @@
 | `assets/css/style.css` | 全站样式、明暗主题、响应式、动效 |
 | `assets/js/main.js` | 渲染卡片与统计、主题/阅读设置、筛选排序搜索、进度条 |
 | `assets/js/releases.js` | **实时查询最新 Release，生成「下载最新版」按钮** |
-| `data/site.js` | 仓库卡片文案、分组、语言/许可证分布等配置（JSON 赋值） |
+| `data/site.js` | 仓库卡片文案、分组、语言/许可证分布、**作者推荐条目**等配置（JSON 赋值） |
 | `data/releases.js` | 下载链接快照，由工作流自动刷新（JSON 赋值） |
 | `scripts/update_snapshots.py` | 快照刷新脚本 |
 | `.github/workflows/refresh-snapshots.yml` | 每 6 小时 / 手动刷新快照 |
@@ -25,6 +25,8 @@
 4. 页面上的「↻ 检查更新」可强制重新查询。
 
 只有**新增/移除一个会发 APK 的仓库**时，才需要在 `data/site.js` 里改 `repo` 字段（或重新跑 `build_data.py`）。
+
+「作者推荐」区块的内容同样在 `data/site.js` 的 `recommend` 数组里，每条含 `name` / `kind` / `badge` / `tone` / `url` / `desc` / `extra`，加一条即可自动多一张卡片。
 
 ## 本地预览
 

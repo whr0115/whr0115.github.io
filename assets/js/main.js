@@ -102,6 +102,20 @@
   document.getElementById('licList').innerHTML = (SITE.licenses || []).map(function (x) {
     return '<span>' + esc(x[0]) + ' × ' + x[1] + '</span>';
   }).join('');
+  /* 作者推荐 */
+  var recArea = document.getElementById('recArea');
+  if (recArea && SITE.recommend) {
+    recArea.innerHTML = SITE.recommend.map(function (r, i) {
+      return '<a class="rec reveal pop" data-d="' + (i % 8) * 70 + '" href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
+        '<div class="rt"><span class="kind">' + esc(r.kind) + '</span>' +
+        '<span class="badge ' + esc(r.tone) + '">' + esc(r.badge) + '</span></div>' +
+        '<h4 class="name">' + esc(r.name) + '</h4>' +
+        '<p class="desc">' + esc(r.desc) + '</p>' +
+        (r.extra ? '<p class="extra">' + esc(r.extra) + '</p>' : '') +
+        '<span class="go">打开链接 →</span></a>';
+    }).join('');
+  }
+
   /* 筛选按钮计数 */
   var fbtns = document.querySelectorAll('.btn[data-f]');
   fbtns.forEach(function (b) {
@@ -113,7 +127,7 @@
 
   /* ---------- 进度条 / 面包屑 / 导航 ---------- */
   var bar = document.getElementById('progress'), crumb = document.getElementById('crumbNow'),
-    secs = [['repos', '全部仓库'], ['stack', '技术栈与许可证'], ['contact', '联系']],
+    secs = [['repos', '全部仓库'], ['recommend', '作者推荐'], ['stack', '技术栈与许可证'], ['contact', '联系']],
     navs = document.querySelectorAll('nav .links a[href^="#"]');
   function onScroll() {
     var h = document.documentElement.scrollHeight - window.innerHeight;
@@ -121,10 +135,8 @@
     var y = window.scrollY + 140, now = '全部仓库';
     secs.forEach(function (s) { var el = document.getElementById(s[0]); if (el && el.offsetTop <= y) now = s[1]; });
     if (crumb) crumb.textContent = now;
-    navs.forEach(function (a) {
-      a.classList.toggle('active', a.getAttribute('href') === '#' +
-        (now === '全部仓库' ? 'repos' : now === '技术栈与许可证' ? 'stack' : 'contact'));
-    });
+    var hash = { '全部仓库': 'repos', '作者推荐': 'recommend', '技术栈与许可证': 'stack', '联系': 'contact' }[now] || 'repos';
+    navs.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + hash); });
     document.getElementById('totop').classList.toggle('show', window.scrollY > 600);
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
