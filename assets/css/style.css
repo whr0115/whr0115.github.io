@@ -94,23 +94,25 @@ select.btn{padding-right:12px}
 .empty{display:none;padding:28px;text-align:center;color:var(--dim);font-size:13px;border:1px dashed var(--line);border-radius:18px}
 /* Hero */
 header{padding:72px 0 38px;position:relative}
-/* 主标题艺术字：两句各占一行，字号随屏宽收缩，手机上不会被挤成 3 行 */
-.art-title{font-size:min(72px,calc((100vw - 44px) / 10));line-height:1.3;margin:0 0 18px;
-  letter-spacing:.02em;font-weight:850;
-  font-family:"STKaiti","KaiTi","楷体","PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",system-ui,sans-serif}
+/* 标题专用美术字体：站酷高端黑（ZCOOL 公益字体，永久免费授权全社会使用、含商用与学习交流）
+   仅子集化标题用到的 15 个汉字，woff2 约 3.5KB，不依赖手机自带字体 */
+@font-face{font-family:"TitleZcoolGDH";
+  src:url("../fonts/title-zcool-gdh.woff2") format("woff2"),
+      url("../fonts/title-zcool-gdh.woff") format("woff");
+  font-weight:400;font-style:normal;font-display:swap}
+:root{--art1:#f6f1ff;--art2:#ff8fc7;--art1glow:rgba(180,144,255,.5);--art2glow:rgba(255,143,199,.55);--artstroke:rgba(255,255,255,.3)}
+html[data-theme="light"]{--art1:#241a3a;--art2:#c04a90;--art1glow:rgba(122,77,219,.28);--art2glow:rgba(210,82,155,.32);--artstroke:rgba(122,77,219,.3)}
+/* 两句各占一行，字号随屏宽收缩；纯色 + 描边 + 立体/霓虹阴影，不用 background-clip:text，避免部分手机内核把渐变画成色块 */
+.art-title{font-size:min(78px,calc((100vw - 40px) / 10.3));line-height:1.3;margin:0 0 12px;
+  letter-spacing:.035em;font-weight:400;
+  font-family:"TitleZcoolGDH","PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",system-ui,sans-serif}
 .art-title span{display:block;white-space:nowrap}
-.art-title .l1{color:var(--txt);text-shadow:0 0 28px rgba(180,144,255,.32),0 2px 0 rgba(0,0,0,.10)}
-.art-title .l2{background:linear-gradient(100deg,#ff8fc7 0%,#b490ff 35%,#6fe3e0 68%,#ff8fc7 100%);
-  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  -webkit-text-stroke:.5px rgba(255,255,255,.22);
-  filter:drop-shadow(0 4px 16px rgba(180,144,255,.42));
-  animation:artShine 9s ease-in-out infinite alternate}
-@keyframes artShine{from{background-position:0% 50%}to{background-position:100% 50%}}
-html[data-theme="light"] .art-title .l2{
-  background:linear-gradient(100deg,#d2529b 0%,#7a4ddb 35%,#128b8e 68%,#d2529b 100%);
-  background-size:220% 100%;-webkit-text-stroke:0;
-  filter:drop-shadow(0 3px 12px rgba(122,77,219,.28))}
-@media(prefers-reduced-motion:reduce){.art-title .l2{animation:none;background-position:35% 50%}}
+.art-title .l1{color:var(--art1);
+  text-shadow:0 0 26px var(--art1glow),0 2px 0 rgba(122,77,219,.22),3px 4px 0 rgba(122,77,219,.14)}
+.art-title .l2{color:var(--art2);-webkit-text-stroke:.7px var(--artstroke);
+  text-shadow:0 0 12px var(--art2glow),0 0 34px rgba(180,144,255,.42),0 4px 0 rgba(122,77,219,.2)}
+.art-title::after{content:"";display:block;width:min(100%,560px);height:4px;border-radius:99px;
+  margin-top:16px;background:linear-gradient(90deg,var(--pink),var(--purple) 48%,var(--cyan));opacity:.85}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center;box-shadow:var(--shadow)}
 .stat b{display:block;font-size:30px;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
