@@ -102,17 +102,27 @@
   document.getElementById('licList').innerHTML = (SITE.licenses || []).map(function (x) {
     return '<span>' + esc(x[0]) + ' × ' + x[1] + '</span>';
   }).join('');
-  /* 作者推荐 */
+  /* 作者推荐：按分组渲染；无可靠官方链接的显示为待补占位 */
   var recArea = document.getElementById('recArea');
   if (recArea && SITE.recommend) {
-    recArea.innerHTML = SITE.recommend.map(function (r, i) {
-      return '<a class="rec reveal pop" data-d="' + (i % 8) * 70 + '" href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
-        '<div class="rt"><span class="kind">' + esc(r.kind) + '</span>' +
-        '<span class="badge ' + esc(r.tone) + '">' + esc(r.badge) + '</span></div>' +
-        '<h4 class="name">' + esc(r.name) + '</h4>' +
-        '<p class="desc">' + esc(r.desc) + '</p>' +
-        (r.extra ? '<p class="extra">' + esc(r.extra) + '</p>' : '') +
-        '<span class="go">打开链接 →</span></a>';
+    var recs = SITE.recommend;
+    var rgs = SITE.recommendGroups || [];
+    if (!rgs.length) rgs = Array.from(new Set(recs.map(function (r) { return r.group || '推荐'; })));
+    recArea.innerHTML = rgs.map(function (g) {
+      var body = recs.filter(function (r) { return (r.group || '推荐') === g; }).map(function (r, i) {
+        var inner = '<div class="rt"><span class="kind">' + esc(r.kind) + '</span>' +
+          '<span class="badge ' + esc(r.tone) + '">' + esc(r.badge) + '</span></div>' +
+          '<h4 class="name">' + esc(r.name) + '</h4>' +
+          '<p class="desc">' + esc(r.desc) + '</p>' +
+          (r.extra ? '<p class="extra">' + esc(r.extra) + '</p>' : '') +
+          '<span class="go">' + (r.url ? '打开链接 →' : '待补官方链接') + '</span>';
+        var cls = 'rec reveal pop' + (r.url ? '' : ' rec-todo');
+        var open = r.url
+          ? '<a class="' + cls + '" data-d="' + (i % 8) * 70 + '" href="' + esc(r.url) + '" target="_blank" rel="noopener">'
+          : '<div class="' + cls + '" data-d="' + (i % 8) * 70 + '">';
+        return open + inner + (r.url ? '</a>' : '</div>');
+      }).join('');
+      return '<h3 class="group">' + esc(g) + '</h3><div class="rec-grid">' + body + '</div>';
     }).join('');
   }
 

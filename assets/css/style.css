@@ -170,6 +170,9 @@ html[data-theme="light"] .dl{color:#fff}
 .rec .desc{font-size:12.5px;color:var(--sub);line-height:1.75;margin:0 0 12px;flex:1}
 .rec .extra{font-size:11px;color:var(--dim);border-top:1px dashed var(--line);padding-top:10px;margin:0}
 .rec .go{margin-top:10px;font-size:12px;font-weight:600;color:var(--cyan)}
+.rec-todo{opacity:.72;border-style:dashed;cursor:default}
+.rec-todo:hover{transform:none;background:var(--card);border-color:var(--line)}
+.rec-todo .go{color:var(--dim)}
 /* 分布条 */
 .barrow{display:flex;align-items:center;gap:10px;font-size:12px;margin:9px 0}
 .barrow .lb{width:96px;color:var(--sub);flex-shrink:0}

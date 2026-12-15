@@ -1,6 +1,7 @@
 window.SITE = {
   "recommend": [
     {
+      "group": "站点与社区",
       "name": "莫老师的附件表",
       "kind": "站点",
       "badge": "B站UP主",
@@ -9,6 +10,7 @@ window.SITE = {
       "desc": "B站UP主「在下莫老师」的视频附件总表。把 EP01 起每期视频里提到的工具、网站、固件与网盘链接合并成一张可搜索的长表，打开一个网页就能查全部附件；站点标注 @2022-2026、蜀ICP备2024089908号-1，并声明资源仅供学习交流。"
     },
     {
+      "group": "站点与社区",
       "name": "星火应用商店",
       "kind": "站点",
       "badge": "Linux 生态",
@@ -17,6 +19,7 @@ window.SITE = {
       "desc": "社区驱动的 Linux 应用商店，为解决 Linux 生态应用分散、难以获取而建。支持 deepin / UOS / Ubuntu 等主流发行版的 amd64、arm64、loong64 架构；用基于 APT-Fast 优化的 APTSS 工具做多线程下载，准备速度较原版提升 300% 以上；一键自动完成依赖解析与环境配置，收录图形应用、编程工具、Wine 移植应用与 Android APP。由深度科技论坛 shenmo 发起的星火工作组维护，遵循 GPLv3 开放源代码。"
     },
     {
+      "group": "GitHub 开源项目",
       "name": "termux/termux-app",
       "kind": "GitHub",
       "badge": "终端基石",
@@ -26,6 +29,7 @@ window.SITE = {
       "extra": "Java · 67106 Star · v0.118.3 · F-Droid 分发"
     },
     {
+      "group": "GitHub 开源项目",
       "name": "hanxinhao000/ZeroTermux",
       "kind": "GitHub",
       "badge": "Termux 增强",
@@ -35,6 +39,7 @@ window.SITE = {
       "extra": "Java · 3198 Star · ZeroTermux-0.118.3.64"
     },
     {
+      "group": "GitHub 开源项目",
       "name": "happycola233/tchMaterial-parser",
       "kind": "GitHub",
       "badge": "课本下载",
@@ -44,6 +49,7 @@ window.SITE = {
       "extra": "Python · MIT · 8142 Star · v4.4"
     },
     {
+      "group": "GitHub 开源项目",
       "name": "chthollyphile/folia-major",
       "kind": "GitHub",
       "badge": "Folia 上游",
@@ -53,6 +59,7 @@ window.SITE = {
       "extra": "TypeScript · AGPL-3.0 · 14608 Star · v0.8.4"
     },
     {
+      "group": "GitHub 开源项目",
       "name": "kelai141/dsh-mobile-apk",
       "kind": "GitHub",
       "badge": "DSH 安卓壳",
@@ -62,6 +69,7 @@ window.SITE = {
       "extra": "Kotlin · MIT · 1217 Star · v0.15.0-preview"
     },
     {
+      "group": "GitHub 开源项目",
       "name": "GopeedLab/gopeed",
       "kind": "GitHub",
       "badge": "下载器",
@@ -71,6 +79,7 @@ window.SITE = {
       "extra": "Go + Flutter · GPL-3.0 · 29975 Star · v2.0.0"
     },
     {
+      "group": "GitHub 开源项目",
       "name": "Cateners/tiny_container",
       "kind": "GitHub",
       "badge": "原名小小电脑",
@@ -78,7 +87,159 @@ window.SITE = {
       "url": "https://github.com/Cateners/tiny_container",
       "desc": "「小小电脑」现名「小小容器」（Tiny Container）：在安卓手机 / 平板上点一下就跑起带桌面环境的 Debian 13，约 5 分钟初始化后直接进桌面，常用软件点一下自动装。面向普通用户，也内置终端与丰富的容器配置，容器与配置可自由分享；内置 AVNC 与 Termux:X11 前端、音频与麦克风转发、virglrenderer / turnip+zink 图形加速，音频与 VNC 走 unix socket 不经网络栈。Kotlin 编写，GPL-3.0，4.5 千 Star，最新 v4.2.2。基于 PRoot，与本站 PocketVM 同属安卓 Linux 容器一脉。",
       "extra": "Kotlin · GPL-3.0 · 4497 Star · v4.2.2"
+    },
+    {
+      "group": "GitHub 开源项目",
+      "name": "RikkaApps/Shizuku",
+      "kind": "GitHub",
+      "badge": "权限基石",
+      "tone": "cyan",
+      "url": "https://github.com/RikkaApps/Shizuku",
+      "desc": "让普通 App 借 ADB / Root 权限直接调用系统 API：启动一个由 adb 或 root 拉起的 Java 进程，应用通过 binder 与它通信，免 Root 也能用上原本要系统签名才有的能力。Kotlin 编写，Apache-2.0，3.7 万 Star，最新 v13.6.0。本站 axeron-manager、March7th 二改与一众推荐工具都建立在它的权限模型之上。",
+      "extra": "Kotlin · Apache-2.0 · 36773 Star · v13.6.0"
+    },
+    {
+      "group": "GitHub 开源项目",
+      "name": "iamr0s/Dhizuku",
+      "kind": "GitHub",
+      "badge": "DeviceOwner",
+      "tone": "purple",
+      "url": "https://github.com/iamr0s/Dhizuku",
+      "desc": "参考 Shizuku 思路、把设备所有者（DeviceOwner）权限分享给其他应用的工具。通常一份 DeviceOwner 只能给一个 App，Dhizuku 充当权限中介，让多个应用同时借用；支持 Shizuku / 二维码等激活方式，另有 Dhizuku-API 供开发者接入。Kotlin 编写，GPL-3.0，5 千 Star，最新 v2.13.1，F-Droid 分发。",
+      "extra": "Kotlin · GPL-3.0 · 5013 Star · v2.13.1"
+    },
+    {
+      "group": "GitHub 开源项目",
+      "name": "Maximoff/Apktool-M-updates",
+      "kind": "GitHub",
+      "badge": "APK 逆向",
+      "tone": "blue",
+      "url": "https://github.com/Maximoff/Apktool-M-updates",
+      "desc": "Apktool M 的官方更新通道仓库（主程序本身闭源）：作者 Maximoff 在这里发布版本更新，另有 Maximoff/Apktool-M-translations 存放本地化文件。Apktool M 是安卓端直接反编译 / 回编译 APK 的工具，支持 smali、资源与清单编辑，常和 MT 管理器搭配做手机端逆向。Python 编写，476 Star，最新 2.4.0-261211。",
+      "extra": "Python · 476 Star · 2.4.0-261211 · 主程序闭源"
+    },
+    {
+      "group": "GitHub 开源项目",
+      "name": "Yukstarlight/NekoType",
+      "kind": "GitHub",
+      "badge": "文本改写",
+      "tone": "pink",
+      "url": "https://github.com/Yukstarlight/NekoType",
+      "desc": "安卓系统级文本改写工具：悬浮球 / 篡改键盘 / 断句追加 / 摇一摇四种模式，前缀、后缀、随机尾缀与文本替换一键改写并发送；走 Shizuku / Root 通道，完全离线、无网络权限。Kotlin 编写，GPL-3.0，42 Star，另有 NekoType-web 官网源码。",
+      "extra": "Kotlin · GPL-3.0 · 42 Star · 完全离线"
+    },
+    {
+      "group": "安卓玩机应用",
+      "name": "小黄鸟 / Reqable",
+      "kind": "官网",
+      "badge": "抓包调试",
+      "tone": "orange",
+      "url": "https://reqable.com/",
+      "desc": "安卓上最知名的抓包工具「小黄鸟」（HttpCanary），可抓 HTTP/HTTPS、注入改包、收藏与分享数据包，Android 5.0+ 免 Root。原作者已把它改名并升级为 Reqable：从单一安卓抓包扩展成覆盖 Windows / macOS / Linux / Android / iOS 的流量分析 + REST API 客户端。GitHub 上 MegatronKing/HttpCanary 是原项目仓库（README 已公告改名），官网 httpcanary.cn 仍可访问老版本。",
+      "extra": "GitHub 原仓库 MegatronKing/HttpCanary · 现名 Reqable"
+    },
+    {
+      "group": "安卓玩机应用",
+      "name": "爱玩机工具箱",
+      "kind": "官网",
+      "badge": "玩机集成",
+      "tone": "purple",
+      "url": "https://aiwanjigongjuxiang.cn/",
+      "desc": "把设备验机、应用管理、性能调节与模块刷入集成到一个 App 的安卓工具箱：21 大板块、400 多项功能，含 MIUI 专区、Magisk / Xposed 专区、应用冻结、自启管理、界面与电池调节、刷机工具箱与 Rom 工坊。Root 与免 Root 都能用，免 Root 侧靠 Shizuku + 无线调试拿 ADB 权限。",
+      "extra": "21 大板块 · 400+ 功能 · Shizuku 免 Root"
+    },
+    {
+      "group": "安卓玩机应用",
+      "name": "NFC Tasks",
+      "kind": "应用商店",
+      "badge": "NFC 自动化",
+      "tone": "cyan",
+      "url": "https://play.google.com/store/search?q=NFC%20Tasks&c=apps",
+      "desc": "给 NFC 标签写入任务、再用手机碰一碰触发的自动化工具，常与 Tasker 配合做「贴一下就执行」的场景（开 Wi-Fi、切模式、启动应用等）。Google Play 上评分 4.1、约 4800 条评价，2026-12-09 更新，开发者声明不收集、不向第三方分享数据。这里给的是商店搜索页，未核实到固定条目链接。",
+      "extra": "Google Play · 4.1 分 · 不收集数据"
+    },
+    {
+      "group": "安卓玩机应用",
+      "name": "Via 浏览器",
+      "kind": "官网",
+      "badge": "极简浏览器",
+      "tone": "green",
+      "url": "https://www.viayoo.com/",
+      "desc": "主打「简单与速度」的安卓浏览器：极客清爽设计，无新闻、无后台、无打扰，首屏直接搜索，内置广告拦截与标记广告。权限要得极少，安装包只有几 MB，由上海知为网络科技开发。玩机圈常用它当干净的备用浏览器。",
+      "extra": "官网 viayoo.com · 少权限 · 无后台"
+    },
+    {
+      "group": "安卓玩机应用",
+      "name": "STY ADB",
+      "kind": "待补",
+      "badge": "ADB 工具",
+      "tone": "blue",
+      "url": null,
+      "desc": "一款玩机圈的 ADB 辅助小工具。这轮没能核实到可确认的官方 GitHub 仓库或主页，直接塞一个同名第三方仓库容易指向错误项目，所以先留位；等补上官方链接再换成可点卡片。"
+    },
+    {
+      "group": "安卓玩机应用",
+      "name": "To APP",
+      "kind": "待补",
+      "badge": "待核实",
+      "tone": "blue",
+      "url": null,
+      "desc": "名单里给出的名字，这轮没能核实到可确认的官方 GitHub 仓库或主页；同名项目较多，暂不猜测，先留位等官方链接。"
+    },
+    {
+      "group": "安卓玩机应用",
+      "name": "Scene",
+      "kind": "官网",
+      "badge": "性能调度",
+      "tone": "orange",
+      "url": "https://www.scenesoft.cn/",
+      "desc": "面向安卓深度用户的性能调度工具箱：把内存、GPU、CPU 负载、实时帧率、机身温度、充电与耗电摊在同一张控制台，还能编辑温控与降频策略、记录掉帧、冻结应用与查看后台活动。分基础 / ADB / ROOT 三种工作模式，ADB 档免 Root 即可拿到大部分能力。GitHub 上可搜到 Scene4.7.3 旧版镜像与「星野Scene」等衍生复刻，均非官方主仓库。",
+      "extra": "官网 scenesoft.cn · 基础/ADB/ROOT 三档"
+    },
+    {
+      "group": "安卓玩机应用",
+      "name": "星空视频壁纸",
+      "kind": "待补",
+      "badge": "待官方链接",
+      "tone": "pink",
+      "url": null,
+      "desc": "安卓视频动态壁纸应用。你提过这个网上盗版 / 仿冒特别多、官方链接等会儿再给，所以这里刻意不放任何链接，也不会把搜到的同名第三方仓库当成官方；等链接发来我再补上。"
+    },
+    {
+      "group": "安卓玩机应用",
+      "name": "VMOS+",
+      "kind": "官网",
+      "badge": "安卓虚拟机",
+      "tone": "purple",
+      "url": "https://vmos.app/",
+      "desc": "在安卓手机里再跑一套安卓系统的虚拟机 App，主打免 Root、后台保活与多开，支持 Android 15 环境；配套 VMOS Assistant 通过无线调试 / USB 在电脑上解除系统子进程限制、关闭电池优化。同门的 vmospro.com 还有 VMOS 云手机、专业版与云真机产品线。GitHub 上 vmos-dev 下能找到早期 AOSP 源码与 VMOS Edge 桌面客户端，主 App 不开源。",
+      "extra": "官网 vmos.app · 免 Root 虚拟机 / 多开"
+    },
+    {
+      "group": "安卓玩机应用",
+      "name": "MT 管理器",
+      "kind": "官网",
+      "badge": "文件与逆向",
+      "tone": "blue",
+      "url": "https://www.mt-manager.cn/",
+      "desc": "安卓玩机党的老牌神器，文件管理与 APK 逆向二合一：双窗口左右对照操作、ZIP/APK 内部直接编辑、内置语法高亮文本编辑器、DEX / ARSC / XML 编辑与翻译模式（汉化应用、替换资源、改布局），还支持 Root 与多种网络存储直连。闭源商业软件，官网 mt-manager.cn，GitHub 上没有官方仓库——属于你说的「大众但肯定知道」那类。",
+      "extra": "官网 mt-manager.cn · 闭源 · 双窗口 + APK 逆向"
+    },
+    {
+      "group": "安卓玩机应用",
+      "name": "清浊",
+      "kind": "官网",
+      "badge": "清理工具",
+      "tone": "green",
+      "url": "https://tsiojeft.github.io/#/",
+      "desc": "一个简洁的安卓清理工具，靠云端规则库 + 本地自定义规则扫描指定 App 的残留路径，支持常规清理、应用缓存清理、快速清理与规则管理，还可开全局 ROOT 扫 /data 下缓存。UI 干净无广告，官网本身就用 GitHub Pages 搭的（tsiojeft.github.io），应用商店分发包名 com.farplace.qingzhuo，最新版 2.2.3。",
+      "extra": "GitHub Pages 官网 · 云端规则 · 2.2.3"
     }
+  ],
+  "recommendGroups": [
+    "站点与社区",
+    "GitHub 开源项目",
+    "安卓玩机应用"
   ],
   "meta": {
     "total": 14,
