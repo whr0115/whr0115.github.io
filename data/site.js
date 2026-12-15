@@ -150,13 +150,13 @@ window.SITE = {
     },
     {
       "group": "安卓玩机应用",
-      "name": "NFC Tasks",
-      "kind": "应用商店",
-      "badge": "NFC 自动化",
+      "name": "NFC Tools Pro",
+      "kind": "Google Play",
+      "badge": "NFC 读写",
       "tone": "cyan",
-      "url": "https://play.google.com/store/search?q=NFC%20Tasks&c=apps",
-      "desc": "给 NFC 标签写入任务、再用手机碰一碰触发的自动化工具，常与 Tasker 配合做「贴一下就执行」的场景（开 Wi-Fi、切模式、启动应用等）。Google Play 上评分 4.1、约 4800 条评价，2026-12-09 更新，开发者声明不收集、不向第三方分享数据。这里给的是商店搜索页，未核实到固定条目链接。",
-      "extra": "Google Play · 4.1 分 · 不收集数据"
+      "url": "https://play.google.com/store/apps/details?id=com.wakdev.nfctools.pro",
+      "desc": "wakdev 出品的 NFC Tools 专业版（NFC Tools - Pro Edition / NFC Tools PRO），安卓上老牌的 NFC 标签读写与任务自动化工具。能读标签的技术信息与已存内容，写入文本、网址、联系人（vCard）、Wi-Fi 配置、应用启动等 NDEF 记录，也能把多步动作编成「碰一下就执行」的任务；Pro 版额外有配置文件管理、从现有标签导入、桌面快捷方式直接执行任务、NDEF 标签模拟、条件块与 200 多项任务组合，执行任务需搭配同厂免费的 NFC Tasks。界面走 Material Design，无广告无追踪、不申请网络权限，数据全留在设备本地。Google Play 评分 4.6、约 1.2 万条评价、50 万+ 次下载，2026-12-09 更新。官方分发只有 Google Play 商店页，没有独立官网。",
+      "extra": "wakdev · Google Play 唯一官方渠道 · Pro Edition"
     },
     {
       "group": "安卓玩机应用",
@@ -175,17 +175,17 @@ window.SITE = {
       "badge": "权限工具箱",
       "tone": "orange",
       "url": "https://nekotype.top/starlight/",
-      "desc": "Yukstarlight 的另一款作品（与 NekoType 同一开发者），Android 系统级权限工具箱 v1.60，源码在 GitHub 的 Yukstarlight/guang-lab，GPL-3.0。所有操作都是 shell 直写：不弹设置页、不做模拟点击、不依赖无障碍。一条脚本里把权限配齐（pm grant + AppOps + 无障碍 / 通知使用权 / 设备管理员 / 电池白名单），写完还回读系统真值判定成败；也能冻结卸载应用并一键装回、强停清数据、随手跑 shell。三条通道自动降级：Shizuku、Android 11+ 无线调试 ADB（本机 SPAKE2 配对，免 Root 免电脑）、Root，minSdk 26。主下载走 GitHub Release 直链，官网附 SHA-256 校验值。顺带一提，官网标语正是本站主标题那句「科技不再是高高在上，而是服务于人民」。",
+      "desc": "Yukstarlight 的另一款作品（与 NekoType 同一开发者），Android 系统级权限工具箱 v1.60，源码在 GitHub 的 Yukstarlight/guang-lab，GPL-3.0。所有操作都是 shell 直写：不弹设置页、不做模拟点击、不依赖无障碍。一条脚本里把权限配齐（pm grant + AppOps + 无障碍 / 通知使用权 / 设备管理员 / 电池白名单），写完还回读系统真值判定成败；也能冻结卸载应用并一键装回、强停清数据、随手跑 shell。三条通道自动降级：Shizuku、Android 11+ 无线调试 ADB（本机 SPAKE2 配对，免 Root 免电脑）、Root，minSdk 26。主下载走 GitHub Release 直链，官网附 SHA-256 校验值。官网页眉写着「科技不再是高高在上，而是服务于人民」，也是本站标题的出处。",
       "extra": "官网 nekotype.top/starlight/ · GitHub: Yukstarlight/guang-lab · GPL-3.0 · v1.60"
     },
     {
       "group": "GitHub 开源项目",
-      "name": "sky adb（STY ADB）",
+      "name": "sky adb",
       "kind": "GitHub",
       "badge": "ADB 助手",
       "tone": "blue",
       "url": "https://github.com/sky22333/skyadb",
-      "desc": "你写作 STY ADB，官方名 sky adb：跑在安卓手机上的 ADB 管理工具，通过 WiFi ADB / 无线调试或 USB OTG 去管理手机、平板、电视与盒子。功能很全——无线调试配对与最近设备、OTG 连 ADB/Fastboot、局域网发现与网段扫描、应用列表与启停卸载、本地/在线 APK 安装、文件互传与管理、截图、系统日志、模拟按键与虚拟遥控器、屏幕镜像、Shell 命令，还能接 OpenAI 兼容模型用 AI 操作设备。Kotlin + Jetpack Compose + Miuix，走 Shizuku 生态，GPL-3.0，853 Star，最新 v1.2.4。",
+      "desc": "跑在安卓手机上的 ADB 管理工具，通过 WiFi ADB / 无线调试或 USB OTG 去管理手机、平板、电视与盒子。功能很全——无线调试配对与最近设备、OTG 连 ADB/Fastboot、局域网发现与网段扫描、应用列表与启停卸载、本地/在线 APK 安装、文件互传与管理、截图、系统日志、模拟按键与虚拟遥控器、屏幕镜像、Shell 命令，还能接 OpenAI 兼容模型用 AI 操作设备。Kotlin + Jetpack Compose + Miuix，走 Shizuku 生态，GPL-3.0，853 Star，最新 v1.2.4。",
       "extra": "Kotlin · GPL-3.0 · 853 Star · v1.2.4"
     },
     {
@@ -215,7 +215,7 @@ window.SITE = {
       "badge": "视频壁纸",
       "tone": "pink",
       "url": "https://www.xkspbz.com/",
-      "desc": "免费的安卓视频壁纸软件，主体是北海妙呀网络科技有限公司。主打「纯粹、好用、高质」：只提供优质高清 1080p 视频壁纸资源，不塞无关视频；横屏、竖屏、刘海屏、全面屏都兼容，自己拍的视频也能拿来当壁纸。设置项包括显示布局调节、壁纸亮度与音量调节、桌面返回动画等。官网 xkspbz.com 可直接下载，另有应用宝渠道。网上盗版与仿冒很多，这里只认这个官方域名。",
+      "desc": "免费的安卓视频壁纸软件，主体是北海妙呀网络科技有限公司。主打「纯粹、好用、高质」：只提供优质高清 1080p 视频壁纸资源，不塞无关视频；横屏、竖屏、刘海屏、全面屏都兼容，自己拍的视频也能拿来当壁纸。设置项包括显示布局调节、壁纸亮度与音量调节、桌面返回动画等。官网 xkspbz.com 可直接下载，另有应用宝渠道。网上仿冒与二次打包版本较多，下载以该域名为准。",
       "extra": "官网 xkspbz.com · 免费 · 北海妙呀网络科技有限公司"
     },
     {
@@ -235,7 +235,7 @@ window.SITE = {
       "badge": "文件与逆向",
       "tone": "blue",
       "url": "https://www.mt-manager.cn/",
-      "desc": "安卓玩机党的老牌神器，文件管理与 APK 逆向二合一：双窗口左右对照操作、ZIP/APK 内部直接编辑、内置语法高亮文本编辑器、DEX / ARSC / XML 编辑与翻译模式（汉化应用、替换资源、改布局），还支持 Root 与多种网络存储直连。闭源商业软件，官网 mt-manager.cn，GitHub 上没有官方仓库——属于你说的「大众但肯定知道」那类。",
+      "desc": "安卓玩机党的老牌神器，文件管理与 APK 逆向二合一：双窗口左右对照操作、ZIP/APK 内部直接编辑、内置语法高亮文本编辑器、DEX / ARSC / XML 编辑与翻译模式（汉化应用、替换资源、改布局），还支持 Root 与多种网络存储直连。闭源商业软件，官网 mt-manager.cn，GitHub 上没有官方仓库，但在玩机圈几乎是标配。",
       "extra": "官网 mt-manager.cn · 闭源 · 双窗口 + APK 逆向"
     },
     {
