@@ -169,6 +169,16 @@ window.SITE = {
       "extra": "官网 viayoo.com · 少权限 · 无后台"
     },
     {
+      "group": "安卓玩机应用",
+      "name": "光 · 实验室（Starlight）",
+      "kind": "官网",
+      "badge": "权限工具箱",
+      "tone": "orange",
+      "url": "https://nekotype.top/starlight/",
+      "desc": "Yukstarlight 的另一款作品（与 NekoType 同一开发者），Android 系统级权限工具箱 v1.60，源码在 GitHub 的 Yukstarlight/guang-lab，GPL-3.0。所有操作都是 shell 直写：不弹设置页、不做模拟点击、不依赖无障碍。一条脚本里把权限配齐（pm grant + AppOps + 无障碍 / 通知使用权 / 设备管理员 / 电池白名单），写完还回读系统真值判定成败；也能冻结卸载应用并一键装回、强停清数据、随手跑 shell。三条通道自动降级：Shizuku、Android 11+ 无线调试 ADB（本机 SPAKE2 配对，免 Root 免电脑）、Root，minSdk 26。主下载走 GitHub Release 直链，官网附 SHA-256 校验值。顺带一提，官网标语正是本站主标题那句「科技不再是高高在上，而是服务于人民」。",
+      "extra": "官网 nekotype.top/starlight/ · GitHub: Yukstarlight/guang-lab · GPL-3.0 · v1.60"
+    },
+    {
       "group": "GitHub 开源项目",
       "name": "sky adb（STY ADB）",
       "kind": "GitHub",
@@ -245,20 +255,23 @@ window.SITE = {
     "安卓玩机应用"
   ],
   "meta": {
-    "total": 14,
-    "github": 8,
+    "total": 11,
+    "github": 10,
     "gitee": 6,
+    "duplicate": 5,
+    "giteeOnly": 1,
+    "publicUnique": 9,
     "langCount": 19,
     "apkCount": 6
   },
   "stats": [
     {
-      "to": 16,
-      "label": "仓库总数（含 Gitee）"
+      "to": 11,
+      "label": "去重后独立项目"
     },
     {
-      "text": "8 + 6",
-      "label": "公开仓库 · GH / Gitee"
+      "to": 9,
+      "label": "公开项目 · 已去重（5 个同名）"
     },
     {
       "to": 19,
