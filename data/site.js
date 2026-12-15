@@ -395,7 +395,7 @@ window.SITE = {
       "highlight": "从零写的抽卡记录查看器，覆盖原神 / 星穹铁道 / 绝区零；UIGF / SRGF 本地解析，数据只留在本机，网页 + 原生 WebView APK + CI 全自行实现。",
       "topics": [],
       "lang": "HTML",
-      "license": "未声明",
+      "license": "GPL-3.0",
       "files": 71,
       "branches": 1,
       "stars": 0,
@@ -411,7 +411,7 @@ window.SITE = {
         "March7thAssistant-Android"
       ],
       "sortPushed": 1797257855,
-      "sortLicense": "未声明"
+      "sortLicense": "GPL-3.0"
     },
     {
       "name": "PocketVM",
@@ -451,7 +451,7 @@ window.SITE = {
       "highlight": "PocketVM 的本机回环 VNC Viewer：容器里 Xvfb 起桌面，用 noVNC 的 websockify 桥接，全程只走 127.0.0.1，不碰局域网与公网。",
       "topics": [],
       "lang": "JavaScript",
-      "license": "未声明",
+      "license": "GPL-3.0",
       "files": 6,
       "branches": 1,
       "stars": 0,
@@ -467,7 +467,7 @@ window.SITE = {
         "axeron-manager"
       ],
       "sortPushed": 1797257822,
-      "sortLicense": "未声明"
+      "sortLicense": "GPL-3.0"
     },
     {
       "name": "axeron-manager",
@@ -756,12 +756,8 @@ window.SITE = {
   ],
   "licenses": [
     [
-      "未声明",
-      3
-    ],
-    [
       "GPL-3.0",
-      2
+      5
     ],
     [
       "MIT",
