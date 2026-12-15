@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Folia：把歌词做成主角的安卓播放器 · whr0115</title>
+<meta name="description" content="从逐字歌词到状态栏歌词，记录一个上游停更后接手维护的播放器分支，以及它的技术栈与分发方式。">
+<meta name="theme-color" content="#0d0b18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Folia：把歌词做成主角的安卓播放器">
+<meta property="og:description" content="从逐字歌词到状态栏歌词，记录一个上游停更后接手维护的播放器分支，以及它的技术栈与分发方式。">
+<meta property="og:url" content="https://whr0115.github.io/posts/folia-lyrics-engine.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="whr0115 的RSS" href="../rss.xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+</head>
+<body>
+<nav><div class="wrap">
+  <span class="brand">whr0115</span>
+  <div class="links"><a href="../index.html">首页</a><a href="../posts/index.html" class="active">文章</a><a href="../archives.html">归档</a><a href="../tags.html">标签</a><a href="../changelog.html">更新日志</a><button class="iconbtn" id="themeBtn" aria-label="切换主题">☾</button></div>
+</div></nav>
+
+<header><div class="wrap narrow"><p class="note reveal"><a href="index.html">← 返回文章列表</a></p></div></header>
+<section><div class="wrap narrow">
+  <article class="article reveal pop">
+    <h1>Folia：把歌词做成主角的安卓播放器</h1>
+    <div class="postmeta">2026-12-14 22:17 · 依据 folia 仓库 README 与元数据整理 · 许可证 AGPL-3.0</div>
+    <div class="tags" style="margin-bottom:20px"><a class="tag" href="../tags.html#Android">Android</a><a class="tag" href="../tags.html#TypeScript">TypeScript</a><a class="tag" href="../tags.html#Kotlin">Kotlin</a><a class="tag" href="../tags.html#Capacitor">Capacitor</a></div>
+    <div class="toc reveal" id="toc"><div class="tt">目录</div><ul></ul></div>
+    <div class="body"><h2>这个项目在做什么</h2>
+<p>Folia 是一个面向 Android 平台的开源音乐播放器。它的重心不是曲库或推荐，而是<strong>歌词的呈现</strong>：逐字同步歌词、会动的歌词壁纸，以及贴在状态栏那一行的歌词。</p>
+<p>界面用 React + TypeScript + Vite 构建，通过 Capacitor 与 Kotlin 原生层对接系统能力——播放、扫码登录、壁纸、悬浮歌词这些跟系统打交道的部分都在原生侧。</p>
+<h2>不搭服务器的取数方式</h2>
+<p>扫码登录之后，搜歌、歌单、歌词、封面都由 App 自己向音乐平台官方接口请求，不需要自建服务端，也不经过第三方中转。没填 AI 的 Key 只影响「AI 生成主题」，听歌本身不受影响。</p>
+<blockquote><p>新包发布在仓库 Releases，应用内「设置 → 帮助 → 检查更新」读的也是同一处。</p></blockquote>
+<h2>一个维护分支该保留什么</h2>
+<p>这是上游停止维护后的<strong>非官方个人维护分支</strong>，依据 AGPL-3.0 许可证分发。仓库里保留了完整的工程化配套：</p>
+<ul><li>30 个分支，含 dev、release、大量 fix/issueXXX 与 CI 产物分支</li><li>GitHub Actions：ci.yml、build-apk.yml、android-release.yml、canary-pre-release.yml</li><li>Issue 与 PR 模板、triage 分类提示词、release 草稿模板</li><li>7045 个文件，主体是 TypeScript 与 TSX</li></ul>
+<pre><code class="language-text">src/     3409  界面与播放器逻辑
+test/    1587  测试
+android/  958  Capacitor 原生工程
+dev/      266  开发工具
+electron/ 198  桌面端实验</code></pre>
+<h2>构建与硬件口径</h2>
+<p>项目统一写「使用 aarch64」，不绑定具体机型与系统版本。字体市场换成一批开源字体，避免授权与下载中断问题；老 WebView 也不再因版本判定被拦。</p>
+<pre><code class="language-bash">git clone https://github.com/whr0115/folia.git
+cd folia
+# 按 README 的说明配置后由 CI 产出 APK</code></pre></div>
+    <div class="pn"><a href="axeron-privilege-model.html"><small>← 上一篇</small>Axeron：ADB 特权环境与插件 WebUI</a><a href="pocketvm-proot-bootstrap.html" style="text-align:right"><small>下一篇 →</small>PocketVM：在手机上跑一份 Ubuntu rootfs</a></div>
+  </article>
+</div></section>
+<section><div class="wrap narrow"><p class="note reveal">对应仓库：<a href="https://github.com/whr0115/folia" target="_blank" rel="noopener">whr0115/folia</a></p></div></section>
+<footer><div class="wrap">
+  <span>© 2026 whr0115</span>
+  <span><a href="../rss.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a> · <a href="../index.html#contact">联系</a></span>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script src="../assets/js/main.js"></script>
+</body></html>

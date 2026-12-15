@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>whr0115 的博客</title>
+  <link>https://whr0115.github.io/</link>
+  <description>科技不再是高高在上，而是服务于人民 —— 仓库索引与技术笔记</description>
+  <language>zh-CN</language>
+  <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+  <item>
+    <title>三月七小助手：只保留安卓端的二改</title>
+    <link>https://whr0115.github.io/posts/march7th-android-only.html</link>
+    <guid isPermaLink="true">https://whr0115.github.io/posts/march7th-android-only.html</guid>
+    <pubDate>Tue, 15 Dec 2026 13:05:15 +0000</pubDate>
+    <description>非官方安卓二改的取舍：删掉 PC 源码、把 APK 交给 GitHub Actions，并在权限引导上做减法。</description>
+  </item>
+  <item>
+    <title>Axeron：ADB 特权环境与插件 WebUI</title>
+    <link>https://whr0115.github.io/posts/axeron-privilege-model.html</link>
+    <guid isPermaLink="true">https://whr0115.github.io/posts/axeron-privilege-model.html</guid>
+    <pubDate>Mon, 14 Dec 2026 14:19:11 +0000</pubDate>
+    <description>基于 Apache-2.0 上游的分支：后台 server、Magisk 风格插件引擎、按签名证书绑定的权限模型与自带官网源码。</description>
+  </item>
+  <item>
+    <title>Folia：把歌词做成主角的安卓播放器</title>
+    <link>https://whr0115.github.io/posts/folia-lyrics-engine.html</link>
+    <guid isPermaLink="true">https://whr0115.github.io/posts/folia-lyrics-engine.html</guid>
+    <pubDate>Mon, 14 Dec 2026 14:17:44 +0000</pubDate>
+    <description>从逐字歌词到状态栏歌词，记录一个上游停更后接手维护的播放器分支，以及它的技术栈与分发方式。</description>
+  </item>
+  <item>
+    <title>PocketVM：在手机上跑一份 Ubuntu rootfs</title>
+    <link>https://whr0115.github.io/posts/pocketvm-proot-bootstrap.html</link>
+    <guid isPermaLink="true">https://whr0115.github.io/posts/pocketvm-proot-bootstrap.html</guid>
+    <pubDate>Mon, 14 Dec 2026 14:17:40 +0000</pubDate>
+    <description>不 fork Termux / Winlator 的自研容器骨架：NDK PTY 桥、PRoot 用户态路径翻译，以及首启直链下载 rootfs 的完整链路。</description>
+  </item>
+  <item>
+    <title>星历：把抽卡记录留在本地</title>
+    <link>https://whr0115.github.io/posts/moongazer-uigf-local.html</link>
+    <guid isPermaLink="true">https://whr0115.github.io/posts/moongazer-uigf-local.html</guid>
+    <pubDate>Mon, 14 Dec 2026 14:17:35 +0000</pubDate>
+    <description>从零独立编写的抽卡记录查看器，UIGF / SRGF 本地解析、原生 WebView APK 壳与 CI 构建脚本全部自行实现。</description>
+  </item>
+  <item>
+    <title>agent-purge：一份人设接管多个 coding agent</title>
+    <link>https://whr0115.github.io/posts/agent-purge-persona.html</link>
+    <guid isPermaLink="true">https://whr0115.github.io/posts/agent-purge-persona.html</guid>
+    <pubDate>Mon, 14 Dec 2026 14:16:45 +0000</pubDate>
+    <description>本地提示词与人设编排控制台：Web / CLI 热切换、写入前 diff 预览、原字节快照逐位回滚，零生产依赖。</description>
+  </item>
+</channel></rss>

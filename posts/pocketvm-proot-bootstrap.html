@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PocketVM：在手机上跑一份 Ubuntu rootfs · whr0115</title>
+<meta name="description" content="不 fork Termux / Winlator 的自研容器骨架：NDK PTY 桥、PRoot 用户态路径翻译，以及首启直链下载 rootfs 的完整链路。">
+<meta name="theme-color" content="#0d0b18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PocketVM：在手机上跑一份 Ubuntu rootfs">
+<meta property="og:description" content="不 fork Termux / Winlator 的自研容器骨架：NDK PTY 桥、PRoot 用户态路径翻译，以及首启直链下载 rootfs 的完整链路。">
+<meta property="og:url" content="https://whr0115.github.io/posts/pocketvm-proot-bootstrap.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="whr0115 的RSS" href="../rss.xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+</head>
+<body>
+<nav><div class="wrap">
+  <span class="brand">whr0115</span>
+  <div class="links"><a href="../index.html">首页</a><a href="../posts/index.html" class="active">文章</a><a href="../archives.html">归档</a><a href="../tags.html">标签</a><a href="../changelog.html">更新日志</a><button class="iconbtn" id="themeBtn" aria-label="切换主题">☾</button></div>
+</div></nav>
+
+<header><div class="wrap narrow"><p class="note reveal"><a href="index.html">← 返回文章列表</a></p></div></header>
+<section><div class="wrap narrow">
+  <article class="article reveal pop">
+    <h1>PocketVM：在手机上跑一份 Ubuntu rootfs</h1>
+    <div class="postmeta">2026-12-14 22:17 · 依据 PocketVM 仓库 README 与元数据整理 · 许可证 GPL-3.0</div>
+    <div class="tags" style="margin-bottom:20px"><a class="tag" href="../tags.html#Android">Android</a><a class="tag" href="../tags.html#Kotlin">Kotlin</a><a class="tag" href="../tags.html#PRoot">PRoot</a><a class="tag" href="../tags.html#aarch64">aarch64</a></div>
+    <div class="toc reveal" id="toc"><div class="tt">目录</div><ul></ul></div>
+    <div class="body"><h2>为什么是 PRoot 而不是真虚拟机</h2>
+<p>这台设备没有可用的硬件虚拟化：普通 App 拿不到 <code>/dev/kvm</code>，AVF / pKVM 又要求内核以 EL2 启动、编译进 KVM，且 <code>VirtualMachineManager</code> 属于 <code>@SystemApi</code>。所以第一版不做真虚拟机，而做 <strong>PRoot 用户态容器</strong>：用 ptrace 拦截系统调用，把一份 aarch64 Ubuntu rootfs 的路径「翻译」成 <code>/</code>。同架构、零指令翻译，只有 I/O 损耗。</p>
+<p>QEMU TCG（软件逐条模拟）留作以后跑完整 Windows 系统的兜底后端，不作为第一版目标。</p>
+<h2>工程骨架</h2>
+<pre><code class="language-text">app/src/main/cpp/pty_bridge.c        NDK PTY 桥：posix_openpt / fork / exec
+app/src/main/java/.../PtyBridge.kt
+app/src/main/java/.../ProotLinuxBackend.kt
+app/src/main/java/.../RootfsDownloader.kt
+app/src/main/java/.../RootfsManager.kt
+app/src/main/java/.../SessionService.kt   前台服务
+profiles/                               Profile 抽象
+tools/fetch-rootfs.sh                  可选离线打包</code></pre>
+<p>Kotlin 主语言，C 负责 PTY 与 JNI，CMake 串起原生层；不 fork ZeroTermux / Winlator / Termux，只借鉴它们的 PTY + PRoot + Profile 分层思路。</p>
+<h2>首启那条链路</h2>
+<p>点「启动 Linux」之后发生的事：</p>
+<ul><li>HTTPS 直链拉取 Ubuntu aarch64 rootfs，多镜像 fallback</li><li>Range 断点续传，SHA-256 校验</li><li>自研 tar.gz 解包器，保留权限位、软/硬链接、pax 头与版本戳</li></ul>
+<p>也可以跑 <code>bash tools/fetch-rootfs.sh</code> 把 rootfs 塞进 <code>assets/</code> 重新打包 APK，做到完全离线；或在手机端点「导入 proot」选已下载好的二进制，不需要电脑、adb 或 root。</p>
+<pre><code class="language-bash"># 解压成目录后用 Android Studio 打开，或命令行出包
+./gradlew :app:assembleDebug</code></pre>
+<h2>构建口径与许可证</h2>
+<p>工程补齐了 gradle wrapper、<code>gradle.properties</code>、CMake，Sync 后可直接出 APK。<code>targetSdk</code> 锁到 28 以规避 W^X 对私有目录执行 proot 的限制。项目依据 GPL-3.0 分发，签名密钥改由独立私有仓库管理，不随源码分发。</p></div>
+    <div class="pn"><a href="folia-lyrics-engine.html"><small>← 上一篇</small>Folia：把歌词做成主角的安卓播放器</a><a href="moongazer-uigf-local.html" style="text-align:right"><small>下一篇 →</small>星历：把抽卡记录留在本地</a></div>
+  </article>
+</div></section>
+<section><div class="wrap narrow"><p class="note reveal">对应仓库：<a href="https://github.com/whr0115/PocketVM" target="_blank" rel="noopener">whr0115/PocketVM</a></p></div></section>
+<footer><div class="wrap">
+  <span>© 2026 whr0115</span>
+  <span><a href="../rss.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a> · <a href="../index.html#contact">联系</a></span>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script src="../assets/js/main.js"></script>
+</body></html>

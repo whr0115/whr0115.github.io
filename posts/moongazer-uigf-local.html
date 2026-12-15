@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>星历：把抽卡记录留在本地 · whr0115</title>
+<meta name="description" content="从零独立编写的抽卡记录查看器，UIGF / SRGF 本地解析、原生 WebView APK 壳与 CI 构建脚本全部自行实现。">
+<meta name="theme-color" content="#0d0b18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="星历：把抽卡记录留在本地">
+<meta property="og:description" content="从零独立编写的抽卡记录查看器，UIGF / SRGF 本地解析、原生 WebView APK 壳与 CI 构建脚本全部自行实现。">
+<meta property="og:url" content="https://whr0115.github.io/posts/moongazer-uigf-local.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="whr0115 的RSS" href="../rss.xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+</head>
+<body>
+<nav><div class="wrap">
+  <span class="brand">whr0115</span>
+  <div class="links"><a href="../index.html">首页</a><a href="../posts/index.html" class="active">文章</a><a href="../archives.html">归档</a><a href="../tags.html">标签</a><a href="../changelog.html">更新日志</a><button class="iconbtn" id="themeBtn" aria-label="切换主题">☾</button></div>
+</div></nav>
+
+<header><div class="wrap narrow"><p class="note reveal"><a href="index.html">← 返回文章列表</a></p></div></header>
+<section><div class="wrap narrow">
+  <article class="article reveal pop">
+    <h1>星历：把抽卡记录留在本地</h1>
+    <div class="postmeta">2026-12-14 22:17 · 依据 moongazer-mobile 仓库 README 与元数据整理 · 许可证 未声明</div>
+    <div class="tags" style="margin-bottom:20px"><a class="tag" href="../tags.html#Android">Android</a><a class="tag" href="../tags.html#UIGF">UIGF</a><a class="tag" href="../tags.html#WebView">WebView</a><a class="tag" href="../tags.html#aarch64">aarch64</a></div>
+    <div class="toc reveal" id="toc"><div class="tt">目录</div><ul></ul></div>
+    <div class="body"><h2>要解决的问题</h2>
+<p>一个安卓抽卡记录查看器，覆盖原神 / 星穹铁道 / 绝区零三款游戏。核心约束只有一条：<strong>数据只存在本机</strong>——不上传、不经过第三方服务器；需要取数时由用户自己登录官方账号，取到的记录也只留在本机。</p>
+<p>UIGF / SRGF 在本地解析，算总抽数、五星/四星率、各卡池垫数与平均出货、最近五星、月度分布。</p>
+<h2>三种形态，一套代码</h2>
+<ul><li>网页版：可静态托管成 PWA，首次联网打开后断网也能看</li><li>原生 APK 壳：网页打进 APK，完全离线，不用托管、不用配域名</li><li>CI 构建脚本：从网页资源产出可安装的 APK</li></ul>
+<p>网页、原生壳、CI 脚本全部自行实现，<strong>不包含任何第三方同类项目的代码</strong>。顶栏不显示应用名，而是一句来自 <code>v1.hitokoto.cn</code> 的中文一言。</p>
+<h2>导入与导出</h2>
+<p>导入走 UIGF JSON：文件选择器选不动时可用「粘贴文本」把 JSON 全文贴进文本框。导出与 APK 内嵌 WebView 的桥接做了拦截，导出文件被自动回传本页渲染；PWA 版则用 <code>visibilitychange</code> 检测从外部标签返回。</p>
+<blockquote><p>单文件版与 PWA 版是两套独立存储，数据不互通，换版本前记得先导出备份。</p></blockquote>
+<h2>签名与硬件口径</h2>
+<p>CI 每次构建签名不同（临时签名），覆盖安装会报签名不一致；要固定签名需在仓库 Secrets 配 <code>KEYSTORE_BASE64</code> / <code>KEYSTORE_PASSWORD</code> / <code>KEY_PASSWORD</code>。项目统一写「使用 aarch64」。</p></div>
+    <div class="pn"><a href="pocketvm-proot-bootstrap.html"><small>← 上一篇</small>PocketVM：在手机上跑一份 Ubuntu rootfs</a><a href="agent-purge-persona.html" style="text-align:right"><small>下一篇 →</small>agent-purge：一份人设接管多个 coding agent</a></div>
+  </article>
+</div></section>
+<section><div class="wrap narrow"><p class="note reveal">对应仓库：<a href="https://github.com/whr0115/moongazer-mobile" target="_blank" rel="noopener">whr0115/moongazer-mobile</a></p></div></section>
+<footer><div class="wrap">
+  <span>© 2026 whr0115</span>
+  <span><a href="../rss.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a> · <a href="../index.html#contact">联系</a></span>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script src="../assets/js/main.js"></script>
+</body></html>

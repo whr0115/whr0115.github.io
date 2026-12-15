@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>文章 · whr0115</title>
+<meta name="description" content="whr0115 的全部技术笔记与项目记录。">
+<meta name="theme-color" content="#0d0b18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="文章">
+<meta property="og:description" content="whr0115 的全部技术笔记与项目记录。">
+<meta property="og:url" content="https://whr0115.github.io/posts/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="whr0115 的RSS" href="../rss.xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+</head>
+<body>
+<nav><div class="wrap">
+  <span class="brand">whr0115</span>
+  <div class="links"><a href="../index.html">首页</a><a href="../posts/index.html" class="active">文章</a><a href="../archives.html">归档</a><a href="../tags.html">标签</a><a href="../changelog.html">更新日志</a><button class="iconbtn" id="themeBtn" aria-label="切换主题">☾</button></div>
+</div></nav>
+
+<header><div class="wrap narrow">
+  <h1 class="reveal pop">文章</h1>
+  <p class="lead reveal" data-d="80">围绕这些仓库写下的技术笔记：容器、播放器、抽卡记录、特权环境与提示词编排。</p>
+</div></header>
+<section><div class="wrap narrow">
+  <div class="toolbar reveal">
+    <button class="btn on" data-t="all">全部</button><button class="btn" data-t="Android">Android</button><button class="btn" data-t="Kotlin">Kotlin</button><button class="btn" data-t="aarch64">aarch64</button><button class="btn" data-t="Python">Python</button><button class="btn" data-t="Chaquopy">Chaquopy</button><button class="btn" data-t="CI">CI</button><button class="btn" data-t="ADB">ADB</button><button class="btn" data-t="Compose">Compose</button><button class="btn" data-t="TypeScript">TypeScript</button><button class="btn" data-t="Capacitor">Capacitor</button><button class="btn" data-t="PRoot">PRoot</button><button class="btn" data-t="UIGF">UIGF</button><button class="btn" data-t="WebView">WebView</button><button class="btn" data-t="工具">工具</button><button class="btn" data-t="CLI">CLI</button><button class="btn" data-t="JavaScript">JavaScript</button><button class="btn" data-t="提示词">提示词</button><input class="search" id="pq" type="search" placeholder="搜标题或摘要…" aria-label="搜索文章"></div><div class="postlist" id="plist"><a class="postcard reveal pop" data-d="0" data-tags="Android|Python|Chaquopy|CI"
+   data-s="三月七小助手：只保留安卓端的二改 非官方安卓二改的取舍：删掉 pc 源码、把 apk 交给 github actions，并在权限引导上做减法。" href="march7th-android-only.html">
+  <div class="ph"><span>2026-12-15</span><span>·</span><span>Python</span><span>·</span><span>约 2 分钟</span></div>
+  <h3>三月七小助手：只保留安卓端的二改</h3><p>非官方安卓二改的取舍：删掉 PC 源码、把 APK 交给 GitHub Actions，并在权限引导上做减法。</p>
+  <div class="tags"><a class="tag" href="../tags.html#Android">Android</a><a class="tag" href="../tags.html#Python">Python</a><a class="tag" href="../tags.html#Chaquopy">Chaquopy</a><a class="tag" href="../tags.html#CI">CI</a></div></a><a class="postcard reveal pop" data-d="70" data-tags="Android|Kotlin|ADB|Compose"
+   data-s="axeron：adb 特权环境与插件 webui 基于 apache-2.0 上游的分支：后台 server、magisk 风格插件引擎、按签名证书绑定的权限模型与自带官网源码。" href="axeron-privilege-model.html">
+  <div class="ph"><span>2026-12-14</span><span>·</span><span>Kotlin</span><span>·</span><span>约 2 分钟</span></div>
+  <h3>Axeron：ADB 特权环境与插件 WebUI</h3><p>基于 Apache-2.0 上游的分支：后台 server、Magisk 风格插件引擎、按签名证书绑定的权限模型与自带官网源码。</p>
+  <div class="tags"><a class="tag" href="../tags.html#Android">Android</a><a class="tag" href="../tags.html#Kotlin">Kotlin</a><a class="tag" href="../tags.html#ADB">ADB</a><a class="tag" href="../tags.html#Compose">Compose</a></div></a><a class="postcard reveal pop" data-d="140" data-tags="Android|TypeScript|Kotlin|Capacitor"
+   data-s="folia：把歌词做成主角的安卓播放器 从逐字歌词到状态栏歌词，记录一个上游停更后接手维护的播放器分支，以及它的技术栈与分发方式。" href="folia-lyrics-engine.html">
+  <div class="ph"><span>2026-12-14</span><span>·</span><span>TypeScript</span><span>·</span><span>约 3 分钟</span></div>
+  <h3>Folia：把歌词做成主角的安卓播放器</h3><p>从逐字歌词到状态栏歌词，记录一个上游停更后接手维护的播放器分支，以及它的技术栈与分发方式。</p>
+  <div class="tags"><a class="tag" href="../tags.html#Android">Android</a><a class="tag" href="../tags.html#TypeScript">TypeScript</a><a class="tag" href="../tags.html#Kotlin">Kotlin</a><a class="tag" href="../tags.html#Capacitor">Capacitor</a></div></a><a class="postcard reveal pop" data-d="210" data-tags="Android|Kotlin|PRoot|aarch64"
+   data-s="pocketvm：在手机上跑一份 ubuntu rootfs 不 fork termux / winlator 的自研容器骨架：ndk pty 桥、proot 用户态路径翻译，以及首启直链下载 rootfs 的完整链路。" href="pocketvm-proot-bootstrap.html">
+  <div class="ph"><span>2026-12-14</span><span>·</span><span>Kotlin</span><span>·</span><span>约 4 分钟</span></div>
+  <h3>PocketVM：在手机上跑一份 Ubuntu rootfs</h3><p>不 fork Termux / Winlator 的自研容器骨架：NDK PTY 桥、PRoot 用户态路径翻译，以及首启直链下载 rootfs 的完整链路。</p>
+  <div class="tags"><a class="tag" href="../tags.html#Android">Android</a><a class="tag" href="../tags.html#Kotlin">Kotlin</a><a class="tag" href="../tags.html#PRoot">PRoot</a><a class="tag" href="../tags.html#aarch64">aarch64</a></div></a><a class="postcard reveal pop" data-d="280" data-tags="Android|UIGF|WebView|aarch64"
+   data-s="星历：把抽卡记录留在本地 从零独立编写的抽卡记录查看器，uigf / srgf 本地解析、原生 webview apk 壳与 ci 构建脚本全部自行实现。" href="moongazer-uigf-local.html">
+  <div class="ph"><span>2026-12-14</span><span>·</span><span>HTML</span><span>·</span><span>约 2 分钟</span></div>
+  <h3>星历：把抽卡记录留在本地</h3><p>从零独立编写的抽卡记录查看器，UIGF / SRGF 本地解析、原生 WebView APK 壳与 CI 构建脚本全部自行实现。</p>
+  <div class="tags"><a class="tag" href="../tags.html#Android">Android</a><a class="tag" href="../tags.html#UIGF">UIGF</a><a class="tag" href="../tags.html#WebView">WebView</a><a class="tag" href="../tags.html#aarch64">aarch64</a></div></a><a class="postcard reveal pop" data-d="350" data-tags="工具|CLI|JavaScript|提示词"
+   data-s="agent-purge：一份人设接管多个 coding agent 本地提示词与人设编排控制台：web / cli 热切换、写入前 diff 预览、原字节快照逐位回滚，零生产依赖。" href="agent-purge-persona.html">
+  <div class="ph"><span>2026-12-14</span><span>·</span><span>JavaScript</span><span>·</span><span>约 2 分钟</span></div>
+  <h3>agent-purge：一份人设接管多个 coding agent</h3><p>本地提示词与人设编排控制台：Web / CLI 热切换、写入前 diff 预览、原字节快照逐位回滚，零生产依赖。</p>
+  <div class="tags"><a class="tag" href="../tags.html#工具">工具</a><a class="tag" href="../tags.html#CLI">CLI</a><a class="tag" href="../tags.html#JavaScript">JavaScript</a><a class="tag" href="../tags.html#提示词">提示词</a></div></a></div><p class="empty" id="pempty">没有匹配的文章。</p>
+</div></section>
+<script>
+(function(){var bs=document.querySelectorAll('.btn[data-t]'),cs=document.querySelectorAll('#plist .postcard'),q=document.getElementById('pq'),cur='all';
+function go(){var k=(q.value||'').trim().toLowerCase(),n=0;cs.forEach(function(c){var a=cur==='all'||('|'+c.dataset.tags+'|').indexOf('|'+cur+'|')>-1,b=!k||c.dataset.s.indexOf(k)>-1;c.style.display=a&&b?'block':'none';if(a&&b)n++;});document.getElementById('pempty').style.display=n?'none':'block';}
+bs.forEach(function(x){x.addEventListener('click',function(){bs.forEach(function(y){y.classList.remove('on')});x.classList.add('on');cur=x.dataset.t;go();})});q.addEventListener('input',go);})();
+</script>
+<footer><div class="wrap">
+  <span>© 2026 whr0115</span>
+  <span><a href="../rss.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a> · <a href="../index.html#contact">联系</a></span>
+</div></footer>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+<script src="../assets/js/main.js"></script>
+</body></html>
