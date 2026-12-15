@@ -111,7 +111,6 @@ html[data-theme="light"] .art-title .l2{
   background-size:220% 100%;-webkit-text-stroke:0;
   filter:drop-shadow(0 3px 12px rgba(122,77,219,.28))}
 @media(prefers-reduced-motion:reduce){.art-title .l2{animation:none;background-position:35% 50%}}
-.lead{font-size:clamp(15px,2vw,19px);color:var(--sub);max-width:720px;margin:0 0 32px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center;box-shadow:var(--shadow)}
 .stat b{display:block;font-size:30px;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
