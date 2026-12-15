@@ -253,14 +253,15 @@
     });
   });
 
-  /* ---------- 复制邮箱 / 回顶 ---------- */
-  var mc = document.getElementById('mailcard');
-  if (mc && navigator.clipboard) mc.addEventListener('click', function (ev) {
-    var mail = mc.getAttribute('data-mail'); if (!mail) return;
-    ev.preventDefault();
-    navigator.clipboard.writeText(mail).then(function () {
-      var s = mc.querySelector('.s'), o = s.textContent;
-      s.textContent = '已复制 ' + mail; setTimeout(function () { s.textContent = o; }, 1600);
+  /* ---------- 点击复制（邮箱 / QQ）/ 回顶 ---------- */
+  if (navigator.clipboard) document.querySelectorAll('[data-copy]').forEach(function (el) {
+    el.addEventListener('click', function (ev) {
+      var val = el.getAttribute('data-copy'); if (!val) return;
+      ev.preventDefault();
+      navigator.clipboard.writeText(val).then(function () {
+        var s = el.querySelector('.s'), o = s.textContent;
+        s.textContent = '已复制 ' + val; setTimeout(function () { s.textContent = o; }, 1600);
+      });
     });
   });
   document.getElementById('totop').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });

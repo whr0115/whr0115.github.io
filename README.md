@@ -12,6 +12,7 @@
 | `assets/js/releases.js` | **实时查询最新 Release，生成「下载最新版」按钮** |
 | `data/site.js` | 仓库卡片文案、分组、语言/许可证分布、**作者推荐条目**等配置（JSON 赋值） |
 | `data/releases.js` | 下载链接快照，由工作流自动刷新（JSON 赋值） |
+| `assets/icons/` | 联系区与 favicon 使用的官方品牌图标（SVG） |
 | `scripts/update_snapshots.py` | 快照刷新脚本 |
 | `.github/workflows/refresh-snapshots.yml` | 每 6 小时 / 手动刷新快照 |
 
@@ -49,8 +50,20 @@ python3 -m http.server 8000
 
 `assets/fonts/title-zcool-gdh.woff2` 是仅包含标题 15 个汉字的子集（约 3.5 KB），`woff` 为兼容兜底；不依赖访客手机自带字体。字体内部 name 表保持原样，CSS 里的 `TitleZcoolGDH` 只是网页内部别名。
 
+## 品牌图标
+
+联系区与 favicon 一律使用各品牌的官方图形，没有自行绘制的替代图标：
+
+| 文件 | 品牌 | 来源 |
+| --- | --- | --- |
+| `github.svg` | GitHub | Simple Icons 收录的 GitHub 官方标记（与 GitHub 自身支持页使用的原标同形） |
+| `gitee.svg` | Gitee | Simple Icons 收录的 Gitee 官方标记 |
+| `qq.svg` | QQ | Simple Icons 收录的 QQ 企鹅官方标记 |
+| `outlook.svg` | Microsoft Outlook | selfh.st 官方应用图标库收录的 Outlook 产品原图 |
+
+图形版权与商标归各品牌方所有，仅作指向对应服务的识别用途。GitHub 标记为黑色单色，暗色主题下用 CSS 反色，浅色主题保持原色。
+
 ## 其他
 
 - 卡片元数据（文件数、分支数、Star、最后推送）是快照；下载链接是实时的。
-- Discord 仍为占位，拿到 ID 后改 `index.html` 联系区即可。
 - `.nojekyll` 保留，避免 GitHub Pages 忽略下划线目录。
