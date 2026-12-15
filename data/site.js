@@ -169,22 +169,24 @@ window.SITE = {
       "extra": "官网 viayoo.com · 少权限 · 无后台"
     },
     {
-      "group": "安卓玩机应用",
-      "name": "STY ADB",
-      "kind": "待补",
-      "badge": "ADB 工具",
+      "group": "GitHub 开源项目",
+      "name": "sky adb（STY ADB）",
+      "kind": "GitHub",
+      "badge": "ADB 助手",
       "tone": "blue",
-      "url": null,
-      "desc": "一款玩机圈的 ADB 辅助小工具。这轮没能核实到可确认的官方 GitHub 仓库或主页，直接塞一个同名第三方仓库容易指向错误项目，所以先留位；等补上官方链接再换成可点卡片。"
+      "url": "https://github.com/sky22333/skyadb",
+      "desc": "你写作 STY ADB，官方名 sky adb：跑在安卓手机上的 ADB 管理工具，通过 WiFi ADB / 无线调试或 USB OTG 去管理手机、平板、电视与盒子。功能很全——无线调试配对与最近设备、OTG 连 ADB/Fastboot、局域网发现与网段扫描、应用列表与启停卸载、本地/在线 APK 安装、文件互传与管理、截图、系统日志、模拟按键与虚拟遥控器、屏幕镜像、Shell 命令，还能接 OpenAI 兼容模型用 AI 操作设备。Kotlin + Jetpack Compose + Miuix，走 Shizuku 生态，GPL-3.0，853 Star，最新 v1.2.4。",
+      "extra": "Kotlin · GPL-3.0 · 853 Star · v1.2.4"
     },
     {
       "group": "安卓玩机应用",
-      "name": "To APP",
-      "kind": "待补",
-      "badge": "待核实",
-      "tone": "blue",
-      "url": null,
-      "desc": "名单里给出的名字，这轮没能核实到可确认的官方 GitHub 仓库或主页；同名项目较多，暂不猜测，先留位等官方链接。"
+      "name": "ToApp（To APP）",
+      "kind": "官网",
+      "badge": "APK 生成",
+      "tone": "cyan",
+      "url": "https://toapp.seegood.top",
+      "desc": "完全免费的安卓应用生成工具：把任意网站或本地 HTML / ZIP 文件一键打包成原生 APK，不用写代码，手机端三步完成。可自定义图标、多页面底部导航、深色模式与边到边显示，支持本地网页离线打包、项目导出导入，界面走 Material Design。无广告、无需注册，所有数据本地处理不上传云端；适合把个人博客、企业官网或离线页面快速变成 App。官网 toapp.seegood.top，应用内「关于应用」显示 v1.12.3，另有隐私政策、服务条款、更新日志与新版下载、第三方资源与开源项目引用等入口。",
+      "extra": "官网 toapp.seegood.top · v1.12.3 · 免费无广告"
     },
     {
       "group": "安卓玩机应用",
@@ -199,11 +201,12 @@ window.SITE = {
     {
       "group": "安卓玩机应用",
       "name": "星空视频壁纸",
-      "kind": "待补",
-      "badge": "待官方链接",
+      "kind": "官网",
+      "badge": "视频壁纸",
       "tone": "pink",
-      "url": null,
-      "desc": "安卓视频动态壁纸应用。你提过这个网上盗版 / 仿冒特别多、官方链接等会儿再给，所以这里刻意不放任何链接，也不会把搜到的同名第三方仓库当成官方；等链接发来我再补上。"
+      "url": "https://www.xkspbz.com/",
+      "desc": "免费的安卓视频壁纸软件，主体是北海妙呀网络科技有限公司。主打「纯粹、好用、高质」：只提供优质高清 1080p 视频壁纸资源，不塞无关视频；横屏、竖屏、刘海屏、全面屏都兼容，自己拍的视频也能拿来当壁纸。设置项包括显示布局调节、壁纸亮度与音量调节、桌面返回动画等。官网 xkspbz.com 可直接下载，另有应用宝渠道。网上盗版与仿冒很多，这里只认这个官方域名。",
+      "extra": "官网 xkspbz.com · 免费 · 北海妙呀网络科技有限公司"
     },
     {
       "group": "安卓玩机应用",
