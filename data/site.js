@@ -265,23 +265,20 @@ window.SITE = {
     "应用与工具"
   ],
   "meta": {
-    "total": 11,
-    "github": 10,
-    "gitee": 6,
-    "duplicate": 5,
-    "giteeOnly": 1,
-    "publicUnique": 9,
+    "total": 10,
+    "duplicate": 4,
+    "only": 2,
     "langCount": 19,
-    "apkCount": 6
+    "apkCount": 5
   },
   "stats": [
     {
-      "to": 11,
-      "label": "去重后独立项目"
+      "to": 10,
+      "label": "收录项目 · 已去重"
     },
     {
-      "to": 9,
-      "label": "公开项目 · 已去重（5 个同名）"
+      "to": 4,
+      "label": "同名存档 · 两份未作取舍"
     },
     {
       "to": 19,
@@ -295,25 +292,25 @@ window.SITE = {
   "groups": [
     {
       "name": "安卓应用",
-      "suffix": "GitHub"
+      "suffix": ""
     },
     {
       "name": "系统与容器",
-      "suffix": "GitHub"
+      "suffix": ""
     },
     {
       "name": "工具与主题",
-      "suffix": "GitHub"
+      "suffix": ""
     },
     {
-      "name": "国内镜像与独有项目",
-      "suffix": "Gitee"
+      "name": "站点与脚本",
+      "suffix": ""
     }
   ],
   "cards": [
     {
       "name": "folia",
-      "platform": "github",
+      "platform": "all",
       "group": "安卓应用",
       "badge": "个人维护",
       "tone": "pink",
@@ -345,12 +342,26 @@ window.SITE = {
         "March7thAssistant-Android",
         "moongazer-mobile"
       ],
+      "mirrors": [
+        {
+          "label": "另一份同名存档",
+          "url": "https://gitee.com/wwhhrr0115/folia",
+          "note": "国内镜像侧，界面 React + Capacitor、系统交互 Kotlin 原生；支持网易云、QQ 音乐、酷狗、Spotify、YouTube Music、Apple Music、Navidrome 与本地文件。",
+          "license": "AGPL-3.0",
+          "lang": "TypeScript / Kotlin",
+          "updated": "最近更新 1 天前",
+          "release": null,
+          "releaseTag": null
+        }
+      ],
+      "giteeRelease": null,
+      "giteeTag": null,
       "sortPushed": 1797257864,
       "sortLicense": "AGPL-3.0"
     },
     {
       "name": "March7thAssistant-Android",
-      "platform": "github",
+      "platform": "all",
       "group": "安卓应用",
       "badge": "非官方二改",
       "tone": "orange",
@@ -382,12 +393,26 @@ window.SITE = {
         "folia",
         "moongazer-mobile"
       ],
+      "mirrors": [
+        {
+          "label": "另一份同名存档",
+          "url": "https://gitee.com/wwhhrr0115/March7thAssistant-Android",
+          "note": "双源更新用的国内源，最新标签已到 v2026.12.14；Python 92% + Kotlin / Java，非官方安卓二改。",
+          "license": "GPL-3.0",
+          "lang": "Python",
+          "updated": "最近更新 5 天前",
+          "release": "https://gitee.com/wwhhrr0115/March7thAssistant-Android/releases",
+          "releaseTag": "v2026.12.14"
+        }
+      ],
+      "giteeRelease": "https://gitee.com/wwhhrr0115/March7thAssistant-Android/releases",
+      "giteeTag": "v2026.12.14",
       "sortPushed": 1797339915,
       "sortLicense": "GPL-3.0"
     },
     {
       "name": "moongazer-mobile",
-      "platform": "github",
+      "platform": "all",
       "group": "安卓应用",
       "badge": "独立编写",
       "tone": "cyan",
@@ -410,12 +435,15 @@ window.SITE = {
         "folia",
         "March7thAssistant-Android"
       ],
+      "mirrors": [],
+      "giteeRelease": null,
+      "giteeTag": null,
       "sortPushed": 1797257855,
       "sortLicense": "GPL-3.0"
     },
     {
       "name": "PocketVM",
-      "platform": "github",
+      "platform": "all",
       "group": "系统与容器",
       "badge": "自研骨架",
       "tone": "green",
@@ -438,12 +466,15 @@ window.SITE = {
         "pocketvm-vnc-viewer",
         "axeron-manager"
       ],
+      "mirrors": [],
+      "giteeRelease": null,
+      "giteeTag": null,
       "sortPushed": 1797257860,
       "sortLicense": "GPL-3.0"
     },
     {
       "name": "pocketvm-vnc-viewer",
-      "platform": "github",
+      "platform": "all",
       "group": "系统与容器",
       "badge": "配套组件",
       "tone": "green",
@@ -466,12 +497,15 @@ window.SITE = {
         "PocketVM",
         "axeron-manager"
       ],
+      "mirrors": [],
+      "giteeRelease": null,
+      "giteeTag": null,
       "sortPushed": 1797257822,
       "sortLicense": "GPL-3.0"
     },
     {
       "name": "axeron-manager",
-      "platform": "github",
+      "platform": "all",
       "group": "系统与容器",
       "badge": "上游分支",
       "tone": "purple",
@@ -494,12 +528,15 @@ window.SITE = {
         "PocketVM",
         "pocketvm-vnc-viewer"
       ],
+      "mirrors": [],
+      "giteeRelease": null,
+      "giteeTag": null,
       "sortPushed": 1797257951,
       "sortLicense": "Apache-2.0"
     },
     {
       "name": "agent-purge",
-      "platform": "github",
+      "platform": "all",
       "group": "工具与主题",
       "badge": "上游镜像",
       "tone": "blue",
@@ -522,12 +559,26 @@ window.SITE = {
         "dsh-cyrene-aurora",
         "pocketvm-vnc-viewer"
       ],
+      "mirrors": [
+        {
+          "label": "另一份同名存档",
+          "url": "https://gitee.com/wwhhrr0115/agent-purge",
+          "note": "本地提示词与人设编排控制台，支持 Web / CLI 热切换与可逆写入；上游 ZiChuanLan/agent-purge 镜像，零生产依赖、数据本地优先。",
+          "license": "MIT",
+          "lang": "JavaScript",
+          "updated": "最近更新 21 天前",
+          "release": null,
+          "releaseTag": null
+        }
+      ],
+      "giteeRelease": null,
+      "giteeTag": null,
       "sortPushed": 1797257805,
       "sortLicense": "MIT"
     },
     {
       "name": "dsh-cyrene-aurora",
-      "platform": "github",
+      "platform": "all",
       "group": "工具与主题",
       "badge": "同人主题",
       "tone": "pink",
@@ -550,94 +601,27 @@ window.SITE = {
         "agent-purge",
         "pocketvm-vnc-viewer"
       ],
+      "mirrors": [
+        {
+          "label": "另一份同名存档",
+          "url": "https://gitee.com/wwhhrr0115/dsh-cyrene-aurora",
+          "note": "星海极光主题：中英双语 locale、插件图标、开屏立绘、表情包与贴纸；原始设计来自两个 MIT 上游，保留 THIRD-PARTY-NOTICES。",
+          "license": "MIT",
+          "lang": "JavaScript",
+          "updated": "最近更新 7 天前",
+          "release": null,
+          "releaseTag": null
+        }
+      ],
+      "giteeRelease": null,
+      "giteeTag": null,
       "sortPushed": 1796736593,
       "sortLicense": "MIT"
     },
     {
-      "name": "folia",
-      "platform": "gitee",
-      "group": "国内镜像与独有项目",
-      "badge": "公开",
-      "tone": "blue",
-      "description": "国内镜像侧，界面 React + Capacitor、系统交互 Kotlin 原生；支持网易云、QQ 音乐、酷狗、Spotify、YouTube Music、Apple Music、Navidrome 与本地文件。",
-      "highlight": "",
-      "topics": [],
-      "lang": "TypeScript / Kotlin",
-      "license": "AGPL-3.0",
-      "files": 0,
-      "branches": 1,
-      "stars": 0,
-      "pushed": "2026-12-15T00:00:00Z",
-      "url": "https://gitee.com/wwhhrr0115/folia",
-      "readme": "",
-      "defaultBranch": "main",
-      "size": 0,
-      "repo": null,
-      "hasApk": false,
-      "giteeRelease": null,
-      "giteeTag": null,
-      "related": [],
-      "sortPushed": 1797292800,
-      "sortLicense": "AGPL-3.0"
-    },
-    {
-      "name": "March7thAssistant-Android",
-      "platform": "gitee",
-      "group": "国内镜像与独有项目",
-      "badge": "公开",
-      "tone": "blue",
-      "description": "双源更新用的国内源，最新标签已到 v2026.12.14；Python 92% + Kotlin / Java，非官方安卓二改。",
-      "highlight": "",
-      "topics": [],
-      "lang": "Python",
-      "license": "GPL-3.0",
-      "files": 0,
-      "branches": 1,
-      "stars": 0,
-      "pushed": "2026-12-14T00:00:00Z",
-      "url": "https://gitee.com/wwhhrr0115/March7thAssistant-Android",
-      "readme": "",
-      "defaultBranch": "main",
-      "size": 0,
-      "repo": null,
-      "hasApk": true,
-      "giteeRelease": "https://gitee.com/wwhhrr0115/March7thAssistant-Android/releases",
-      "giteeTag": "v2026.12.14",
-      "related": [],
-      "sortPushed": 1797206400,
-      "sortLicense": "GPL-3.0"
-    },
-    {
-      "name": "dsh-cyrene-aurora",
-      "platform": "gitee",
-      "group": "国内镜像与独有项目",
-      "badge": "公开",
-      "tone": "blue",
-      "description": "星海极光主题：中英双语 locale、插件图标、开屏立绘、表情包与贴纸；原始设计来自两个 MIT 上游，保留 THIRD-PARTY-NOTICES。",
-      "highlight": "",
-      "topics": [],
-      "lang": "JavaScript",
-      "license": "MIT",
-      "files": 0,
-      "branches": 1,
-      "stars": 0,
-      "pushed": "2026-12-13T00:00:00Z",
-      "url": "https://gitee.com/wwhhrr0115/dsh-cyrene-aurora",
-      "readme": "",
-      "defaultBranch": "main",
-      "size": 0,
-      "repo": null,
-      "hasApk": false,
-      "giteeRelease": null,
-      "giteeTag": null,
-      "related": [],
-      "sortPushed": 1797120000,
-      "sortLicense": "MIT"
-    },
-    {
       "name": "naiwa-site-rework",
-      "platform": "gitee",
-      "group": "国内镜像与独有项目",
+      "platform": "all",
+      "group": "站点与脚本",
       "badge": "公开",
       "tone": "blue",
       "description": "奶娃整站二改存档：主页 + 六个入口（勇者奶娃传 / 贪吃蛇 / 陈富国行动 / 反向跳一跳 / 课本 / 小主页），Node.js 单进程 + Phaser 3 + socket.io，含登录后台与三榜。注意此版为真实姓名绑定 + 名单占位配置。",
@@ -658,43 +642,17 @@ window.SITE = {
       "giteeRelease": null,
       "giteeTag": null,
       "related": [],
+      "mirrors": [],
       "sortPushed": 1797033600,
       "sortLicense": "未声明"
     },
     {
-      "name": "agent-purge",
-      "platform": "gitee",
-      "group": "国内镜像与独有项目",
-      "badge": "公开",
-      "tone": "blue",
-      "description": "本地提示词与人设编排控制台，支持 Web / CLI 热切换与可逆写入；上游 ZiChuanLan/agent-purge 镜像，零生产依赖、数据本地优先。",
-      "highlight": "",
-      "topics": [],
-      "lang": "JavaScript",
-      "license": "MIT",
-      "files": 0,
-      "branches": 1,
-      "stars": 0,
-      "pushed": "2026-12-11T00:00:00Z",
-      "url": "https://gitee.com/wwhhrr0115/agent-purge",
-      "readme": "",
-      "defaultBranch": "main",
-      "size": 0,
-      "repo": null,
-      "hasApk": false,
-      "giteeRelease": null,
-      "giteeTag": null,
-      "related": [],
-      "sortPushed": 1796947200,
-      "sortLicense": "MIT"
-    },
-    {
       "name": "idle-site",
-      "platform": "gitee",
-      "group": "国内镜像与独有项目",
+      "platform": "all",
+      "group": "站点与脚本",
       "badge": "公开",
       "tone": "blue",
-      "description": "Gitee 独有的轻量网页游戏平台：Python 3.12 内置 HTTP + 原生 JS + SQLite + Docker，多人房间、SSE 实时消息、在线状态与访问统计。",
+      "description": "仅在此处存档的轻量网页游戏平台：Python 3.12 内置 HTTP + 原生 JS + SQLite + Docker，多人房间、SSE 实时消息、在线状态与访问统计。",
       "highlight": "",
       "topics": [],
       "lang": "JavaScript / Python",
@@ -712,6 +670,7 @@ window.SITE = {
       "giteeRelease": null,
       "giteeTag": null,
       "related": [],
+      "mirrors": [],
       "sortPushed": 1796860800,
       "sortLicense": "未声明"
     }
@@ -719,15 +678,15 @@ window.SITE = {
   "langDist": [
     [
       "JavaScript",
-      9
+      10
     ],
     [
       "HTML",
-      8
+      9
     ],
     [
       "CSS",
-      6
+      7
     ],
     [
       "Python",
@@ -757,7 +716,7 @@ window.SITE = {
   "licenses": [
     [
       "GPL-3.0",
-      5
+      6
     ],
     [
       "MIT",

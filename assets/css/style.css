@@ -137,6 +137,7 @@ html[data-theme="light"] .plat.gh{color:#6a3cc4} html[data-theme="light"] .plat.
 .badge.green{color:var(--green);border-color:rgba(140,233,154,.4);background:rgba(140,233,154,.07)}
 .badge.orange{color:var(--orange);border-color:rgba(255,192,120,.4);background:rgba(255,192,120,.07)}
 .badge.blue{color:var(--blue);border-color:rgba(138,180,255,.4);background:rgba(138,180,255,.07)}
+.badge.dup{color:var(--orange);border-color:rgba(255,192,120,.5);background:rgba(255,192,120,.09);letter-spacing:.5px}
 .repo .name{font-size:18px;font-weight:750;letter-spacing:-.3px;margin:0 0 8px;word-break:break-word}
 .repo .desc{font-size:13px;color:var(--sub);margin:0 0 12px;flex:1}
 .repo .desc.long{font-size:12.5px;line-height:1.75}
@@ -156,6 +157,12 @@ html[data-theme="light"] .repo .highlight{background:rgba(122,77,219,.06)}
 .repo details summary::before{content:"▸ ";color:var(--purple)}
 .repo details[open] summary::before{content:"▾ "}
 .repo details .more{font-size:12px;color:var(--dim);line-height:1.7;margin-top:8px;word-break:break-word}
+.repo details.mirror{border-style:solid;border-color:rgba(255,192,120,.32);background:rgba(255,192,120,.045)}
+.repo details.mirror summary{color:var(--orange)}
+.repo details.mirror .m-note{margin:0 0 6px;color:var(--sub)}
+.repo details.mirror .m-meta{margin:0 0 6px;font-size:11px}
+.repo details.mirror .m-links{margin:0}
+.repo details.mirror .m-links a{white-space:nowrap}
 .related{font-size:11px;color:var(--dim);margin:0 0 12px;line-height:1.6}
 .related b{color:var(--purple);font-weight:600}
 .related a{color:var(--sub);border-bottom:1px dotted var(--line);cursor:pointer}

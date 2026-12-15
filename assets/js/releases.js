@@ -22,6 +22,12 @@
       '" target="_blank" rel="noopener"' + (ghost ? '' : ' download') + '>↓ 下载最新版 <small>' +
       esc(info.tag || '') + (info.size ? ' · ' + human(info.size) : '') + '</small></a>';
   }
+  function ghost(el) {
+    var g = el.getAttribute('data-gitee');
+    if (!g) return '';
+    return '<a class="dl ghost" href="' + esc(g) + '" target="_blank" rel="noopener">↓ 另一份存档的 Releases <small>' +
+      esc(el.getAttribute('data-tag') || '最新版') + '</small></a>';
+  }
   function cardOf(el) { return el.closest ? el.closest('.repo') : null; }
   function setCard(el, on) {
     var c = cardOf(el);
@@ -64,13 +70,13 @@
       var info = fromRelease(d);
       if (info) {
         S('wh-rel-' + repo, JSON.stringify(info));
-        el.innerHTML = btn(info) + '<p class="dl-hint">已同步最新 Release</p>';
+        el.innerHTML = btn(info) + ghost(el) + '<p class="dl-hint">已同步最新 Release</p>';
         setCard(el, true);
         return { ok: true, source: 'live' };
       }
       var fb = fallback(repo);
       if (fb) {
-        el.innerHTML = btn(fb) + '<p class="dl-hint">最新 Release 暂无 APK，显示上次版本</p>';
+        el.innerHTML = btn(fb) + ghost(el) + '<p class="dl-hint">最新 Release 暂无 APK，显示上次版本</p>';
         setCard(el, true);
         return { ok: true, source: 'fallback' };
       }
@@ -79,7 +85,7 @@
     }).catch(function () {
       var fb = fallback(repo);
       if (fb) {
-        el.innerHTML = btn(fb) + '<p class="dl-hint">使用本机缓存 / 站点快照</p>';
+        el.innerHTML = btn(fb) + ghost(el) + '<p class="dl-hint">使用本机缓存 / 站点快照</p>';
         setCard(el, true);
       } else { el.innerHTML = ''; setCard(el, false); }
       return { ok: false, source: 'fallback', repo: repo };

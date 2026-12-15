@@ -68,18 +68,30 @@
       ? '<div class="dl-slot" data-repo="' + esc(c.repo || '') + '" data-gitee="' + esc(c.giteeRelease || '') +
         '" data-tag="' + esc(c.giteeTag || '') + '"><span class="dl pending">检查最新版…</span></div>'
       : '<div class="dl-slot"></div>';
-    var search = (c.name + ' ' + c.description + ' ' + c.lang + ' ' + (c.topics || []).join(' ') + ' ' + c.badge).toLowerCase();
+    var mirrors = c.mirrors || [];
+    var mirrorHtml = mirrors.map(function (m) {
+      var bits = [m.license, m.lang, m.updated].filter(Boolean).join(' · ');
+      return '<details class="mirror"><summary>同名存档 · 两份内容略有差异，未作取舍</summary><div class="more">' +
+        '<p class="m-note">' + esc(m.note) + '</p>' +
+        (bits ? '<p class="m-meta">' + esc(bits) + '</p>' : '') +
+        '<p class="m-links"><a href="' + esc(m.url) + '" target="_blank" rel="noopener">打开这份存档 →</a>' +
+        (m.release ? ' · <a href="' + esc(m.release) + '" target="_blank" rel="noopener">前往 Releases' +
+          (m.releaseTag ? '（' + esc(m.releaseTag) + '）' : '') + ' →</a>' : '') + '</p></div></details>';
+    }).join('');
+    var search = (c.name + ' ' + c.description + ' ' + c.lang + ' ' + (c.topics || []).join(' ') + ' ' + c.badge +
+      ' ' + mirrors.map(function (m) { return m.note; }).join(' ')).toLowerCase();
     return '<article class="repo reveal pop" data-p="' + esc(c.platform) + '" data-s="' + esc(search) + '" data-apk="0"' +
       ' data-pushed="' + esc(c.sortPushed) + '" data-files="' + c.files + '" data-lang="' + esc(c.lang) +
       '" data-license="' + esc(c.sortLicense) + '" data-name="' + esc(c.name) + '">' +
-      '<div class="top"><span class="plat ' + (c.platform === 'github' ? 'gh">GITHUB' : 'ge">GITEE') + '</span>' +
-      '<span class="badge ' + esc(c.tone) + '">' + esc(c.badge) + '</span><span class="badge">公开</span></div>' +
+      '<div class="top"><span class="badge ' + esc(c.tone) + '">' + esc(c.badge) + '</span><span class="badge">公开</span>' +
+      (mirrors.length ? '<span class="badge dup">两份存档</span>' : '') + '</div>' +
       '<h4 class="name">' + esc(c.name) + '</h4>' +
       '<p class="desc long">' + esc(c.description) + '</p>' +
       (c.highlight ? '<div class="highlight">' + esc(c.highlight) + '</div>' : '') +
       (topics ? '<div class="topics">' + topics + '</div>' : '') +
       (c.readme ? '<details><summary>展开 README 摘要与分支</summary><div class="more">' + esc(c.readme) +
         '…<br>默认分支 <code>' + esc(c.defaultBranch) + '</code> · 共 ' + c.branches + ' 个分支 · 体积 ' + c.size + ' KB</div></details>' : '') +
+      mirrorHtml +
       (rel ? '<p class="related"><b>相关项目</b> ' + rel + '</p>' : '') +
       '<div class="meta"><span class="lang"><i class="langdot" style="background:' + color + '"></i>' + esc(c.lang) + '</span>' +
       metaItems + '<span>最后推送：' + esc(String(c.pushed).slice(0, 10)) + '</span></div>' +
@@ -87,7 +99,7 @@
       '</article>';
   }
   groups.forEach(function (g) {
-    var h = document.createElement('h3'); h.className = 'group'; h.textContent = g.name + ' · ' + g.suffix;
+    var h = document.createElement('h3'); h.className = 'group'; h.textContent = g.name + (g.suffix || '');
     var grid = document.createElement('div'); grid.className = 'grid'; grid.setAttribute('data-group', g.name);
     grid.innerHTML = cards.filter(function (c) { return c.group === g.name; }).map(cardHtml).join('');
     area.appendChild(h); area.appendChild(grid);
@@ -129,9 +141,8 @@
   /* 筛选按钮计数 */
   var fbtns = document.querySelectorAll('.btn[data-f]');
   fbtns.forEach(function (b) {
-    var f = b.dataset.f, n = f === 'all' ? cards.length : f === 'apk'
-      ? cards.filter(function (c) { return c.repo || c.giteeRelease; }).length
-      : cards.filter(function (c) { return c.platform === f; }).length;
+    var f = b.dataset.f, n = f === 'apk'
+      ? cards.filter(function (c) { return c.repo || c.giteeRelease; }).length : cards.length;
     b.textContent = b.textContent.replace(/\s\d+$/, '') + ' ' + n;
   });
 
@@ -200,7 +211,7 @@
   function apply() {
     var kw = ((q && q.value) || '').trim().toLowerCase();
     allCards.forEach(function (c) {
-      var okP = cur === 'all' || (cur === 'apk' ? c.dataset.apk === '1' : c.dataset.p === cur),
+      var okP = cur === 'all' || c.dataset.apk === '1',
         okQ = !kw || (c.getAttribute('data-s') || '').indexOf(kw) > -1;
       c.style.display = okP && okQ ? 'flex' : 'none';
     });
