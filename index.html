@@ -11,219 +11,13 @@
 <meta property="og:description" content="GitHub 与 Gitee 全部公开仓库索引与最新版程序下载。">
 <meta property="og:url" content="https://whr0115.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0b18'/%3E%3Cpath d='M11 20l7 26 11-18 11 18 7-26' fill='none' stroke='%23b490ff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#0d0b18; --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.085);
-  --line:rgba(255,255,255,.11); --txt:#f2eefc; --sub:#b6add0; --dim:#8b81a8;
-  --pink:#ff8fc7; --purple:#b490ff; --cyan:#6fe3e0; --green:#8ce99a; --orange:#ffc078; --blue:#8ab4ff;
-  --grad:linear-gradient(120deg,#ff8fc7 0%,#b490ff 45%,#6fe3e0 100%);
-  --glow1:rgba(255,143,199,.20); --glow2:rgba(111,227,224,.15); --glow3:rgba(180,144,255,.16);
-  --grid:rgba(255,255,255,.06); --navbg:rgba(13,11,24,.72); --shadow:0 18px 40px rgba(0,0,0,.22);
-  --fs:15px; --wrap:1240px; --codebg:rgba(0,0,0,.28);
-}
-html[data-theme="light"]{
-  --bg:#f7f5fc; --card:rgba(255,255,255,.82); --card2:rgba(255,255,255,.96);
-  --line:rgba(60,40,100,.13); --txt:#241a3a; --sub:#5c5175; --dim:#8b81a3;
-  --pink:#d2529b; --purple:#7a4ddb; --cyan:#128b8e; --green:#2f8f52; --orange:#b96a17; --blue:#3a6ecc;
-  --grad:linear-gradient(120deg,#d2529b 0%,#7a4ddb 45%,#128b8e 100%);
-  --glow1:rgba(210,82,155,.14); --glow2:rgba(18,139,142,.12); --glow3:rgba(122,77,219,.12);
-  --grid:rgba(60,40,100,.06); --navbg:rgba(247,245,252,.78); --shadow:0 18px 40px rgba(70,50,110,.12);
-  --codebg:rgba(50,35,80,.06);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--txt);font-size:var(--fs);
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",system-ui,sans-serif;
-  line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s,color .35s,font-size .25s}
-body::before{content:"";position:fixed;inset:0;z-index:-2;
-  background:radial-gradient(1000px 620px at 10% -8%,var(--glow1),transparent 60%),
-             radial-gradient(1000px 740px at 92% 6%,var(--glow2),transparent 60%),
-             radial-gradient(900px 820px at 50% 110%,var(--glow3),transparent 60%),var(--bg);transition:opacity .4s}
-body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.16;pointer-events:none;
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 75%);transition:opacity .4s}
-body.zen::before,body.zen::after{opacity:0}
-a{color:var(--cyan);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px;transition:max-width .3s}
-/* 顶部进度条 + 面包屑 */
-#progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:60;background:var(--grad);
-  box-shadow:0 0 12px var(--purple);transition:width .12s linear}
-nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  background:var(--navbg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;min-height:60px;overflow-x:auto;scrollbar-width:none}
-nav .wrap::-webkit-scrollbar{display:none}
-.brand{font-weight:800;font-size:17px;letter-spacing:.5px;white-space:nowrap;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.crumb{font-size:12px;color:var(--dim);white-space:nowrap;display:flex;align-items:center;gap:8px}
-.crumb b{color:var(--purple);font-weight:600}
-.crumb .sep{opacity:.45}
-nav .links{display:flex;gap:18px;margin-left:auto;white-space:nowrap;align-items:center}
-nav .links a{color:var(--sub);font-size:13px;padding:4px 0}
-nav .links a:hover,nav .links a.active{color:var(--txt);text-decoration:none}
-nav .links a.active{font-weight:700}
-.iconbtn{font:inherit;color:var(--sub);background:var(--card);border:1px solid var(--line);
-  height:34px;min-width:34px;border-radius:10px;cursor:pointer;display:grid;place-items:center;font-size:14px;
-  transition:.2s;flex-shrink:0;padding:0 8px}
-.iconbtn:hover{color:var(--txt);border-color:var(--purple)}
-.iconbtn.on{color:var(--purple);border-color:var(--purple)}
-/* 阅读设置浮层 */
-.readpanel{position:fixed;right:18px;top:76px;z-index:45;width:230px;background:var(--card2);
-  border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);
-  backdrop-filter:blur(16px);display:none}
-.readpanel.show{display:block;animation:floatIn .35s both}
-.readpanel .tt{font-size:11px;letter-spacing:1px;color:var(--dim);margin:0 0 8px}
-.readpanel .row{display:flex;gap:6px;margin-bottom:14px}
-.readpanel .mini{flex:1;font:inherit;font-size:12px;color:var(--sub);background:var(--card);
-  border:1px solid var(--line);border-radius:8px;padding:6px 4px;cursor:pointer}
-.readpanel .mini:hover{color:var(--txt)}
-.readpanel .mini.on{color:#1a1026;background:var(--grad);border-color:transparent;font-weight:700}
-html[data-theme="light"] .readpanel .mini.on{color:#fff}
-.readpanel .hint{font-size:11px;color:var(--dim);margin:0}
-/* 通用 */
-section{padding:48px 0 8px;scroll-margin-top:76px}
-.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
-h2{font-size:clamp(23px,3vw,31px);margin:0;letter-spacing:-.5px}
-.sec-head .num{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
-.sec-desc{color:var(--sub);font-size:14px;margin:0 0 22px;max-width:820px}
-h3.group{font-size:14px;letter-spacing:2px;color:var(--purple);margin:34px 0 16px;display:flex;align-items:center;gap:12px}
-h3.group::after{content:"";flex:1;height:1px;background:var(--line)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.panel h4{margin:0 0 12px;font-size:15px}
-.panel p{color:var(--sub);font-size:14px;margin:0 0 10px}
-.note{font-size:12px;color:var(--dim);margin-top:12px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.btn{font:inherit;font-size:13px;color:var(--sub);background:var(--card);border:1px solid var(--line);
-  border-radius:999px;padding:8px 16px;cursor:pointer;transition:.18s;white-space:nowrap}
-.btn:hover{color:var(--txt);border-color:var(--purple)}
-.btn.on{color:#1a1026;background:var(--grad);border-color:transparent;font-weight:700}
-html[data-theme="light"] .btn.on{color:#fff}
-.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 20px}
-.search{flex:1;min-width:200px;max-width:340px;font:inherit;font-size:13px;color:var(--txt);background:var(--card);
-  border:1px solid var(--line);border-radius:999px;padding:9px 16px;outline:none}
-.search:focus{border-color:var(--purple)}
-.search::placeholder{color:var(--dim)}
-select.btn{padding-right:12px}
-.empty{display:none;padding:28px;text-align:center;color:var(--dim);font-size:13px;border:1px dashed var(--line);border-radius:18px}
-/* Hero */
-header{padding:72px 0 38px;position:relative}
-h1{font-size:clamp(40px,6vw,72px);line-height:1.12;margin:0 0 16px;letter-spacing:-1.5px;font-weight:850}
-h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(15px,2vw,19px);color:var(--sub);max-width:720px;margin:0 0 32px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:30px;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
-.stat span{font-size:11px;color:var(--dim)}
-body.zen .stats{display:none}
-/* 卡片：桌面三列 */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.repo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;
-  display:flex;flex-direction:column;transition:background .2s,transform .25s,border-color .25s,box-shadow .25s;
-  position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.repo::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--grad);opacity:.55}
-.repo:hover{background:var(--card2);transform:translateY(-5px);border-color:rgba(180,144,255,.45)}
-.repo .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.plat{font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:6px}
-.plat.gh{background:rgba(180,144,255,.18);color:#cdb6ff}
-.plat.ge{background:rgba(255,143,199,.16);color:#ffb0d8}
-html[data-theme="light"] .plat.gh{color:#6a3cc4} html[data-theme="light"] .plat.ge{color:#c04a90}
-.badge{font-size:10px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
-.badge.pink{color:var(--pink);border-color:rgba(255,143,199,.45);background:rgba(255,143,199,.08)}
-.badge.purple{color:var(--purple);border-color:rgba(180,144,255,.45);background:rgba(180,144,255,.08)}
-.badge.cyan{color:var(--cyan);border-color:rgba(111,227,224,.4);background:rgba(111,227,224,.07)}
-.badge.green{color:var(--green);border-color:rgba(140,233,154,.4);background:rgba(140,233,154,.07)}
-.badge.orange{color:var(--orange);border-color:rgba(255,192,120,.4);background:rgba(255,192,120,.07)}
-.badge.blue{color:var(--blue);border-color:rgba(138,180,255,.4);background:rgba(138,180,255,.07)}
-.repo .name{font-size:18px;font-weight:750;letter-spacing:-.3px;margin:0 0 8px;word-break:break-word}
-.repo .desc{font-size:13px;color:var(--sub);margin:0 0 12px;flex:1}
-.repo .desc.long{font-size:12.5px;line-height:1.75}
-.repo .highlight{font-size:12.5px;color:var(--txt);background:rgba(255,255,255,.045);
-  border-left:2px solid var(--purple);border-radius:0 8px 8px 0;padding:9px 12px;margin:0 0 12px;line-height:1.7}
-html[data-theme="light"] .repo .highlight{background:rgba(122,77,219,.06)}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--dim);border-top:1px solid var(--line);padding-top:11px}
-.meta .lang{display:inline-flex;align-items:center;gap:5px;color:var(--sub)}
-.langdot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.topics{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
-.topic{font-size:10px;color:var(--cyan);background:rgba(111,227,224,.08);border:1px solid rgba(111,227,224,.22);
-  border-radius:5px;padding:2px 7px;cursor:pointer;transition:.18s}
-.topic:hover{background:rgba(111,227,224,.2);transform:translateY(-1px)}
-.repo details{margin:0 0 12px;border:1px dashed var(--line);border-radius:10px;padding:8px 11px}
-.repo details summary{cursor:pointer;font-size:12px;color:var(--sub);list-style:none}
-.repo details summary::-webkit-details-marker{display:none}
-.repo details summary::before{content:"▸ ";color:var(--purple)}
-.repo details[open] summary::before{content:"▾ "}
-.repo details .more{font-size:12px;color:var(--dim);line-height:1.7;margin-top:8px;word-break:break-word}
-.related{font-size:11px;color:var(--dim);margin:0 0 12px;line-height:1.6}
-.related b{color:var(--purple);font-weight:600}
-.related a{color:var(--sub);border-bottom:1px dotted var(--line);cursor:pointer}
-.related a:hover{color:var(--cyan);text-decoration:none}
-.repo .foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
-.dl{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:750;
-  color:#1a1026;background:var(--grad);border-radius:11px;padding:10px 12px;transition:.22s;text-decoration:none!important}
-html[data-theme="light"] .dl{color:#fff}
-.dl:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(180,144,255,.35)}
-.dl small{font-weight:500;opacity:.72;font-size:10.5px}
-.dl.ghost{color:var(--cyan);background:rgba(111,227,224,.09);border:1px solid rgba(111,227,224,.35)}
-.dl.ghost:hover{box-shadow:none;background:rgba(111,227,224,.16)}
-.repo .go{font-size:12px;font-weight:600;text-align:center;color:var(--sub)}
-/* 分布条 */
-.barrow{display:flex;align-items:center;gap:10px;font-size:12px;margin:9px 0}
-.barrow .lb{width:96px;color:var(--sub);flex-shrink:0}
-.bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
-html[data-theme="light"] .bar{background:rgba(60,40,100,.09)}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width 1.1s cubic-bezier(.22,1,.36,1)}
-.barrow .vl{width:34px;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
-.lic{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.lic span{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:var(--card)}
-body.zen #stack{display:none}
-/* 联系 */
-.contact{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.ct{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
-  border-radius:18px;padding:18px;transition:.25s;box-shadow:var(--shadow)}
-.ct:hover{background:var(--card2);border-color:rgba(111,227,224,.4);text-decoration:none;transform:translateY(-3px)}
-.ct .ico{width:42px;height:42px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;
-  font-size:19px;font-weight:800;background:rgba(180,144,255,.14);color:var(--purple)}
-.ct .t{font-size:14px;font-weight:700;color:var(--txt)}
-.ct .s{font-size:12px;color:var(--dim);word-break:break-all}
-.ct.todo{opacity:.62;border-style:dashed}
-.ct.todo:hover{transform:none}
-/* 页脚 / 回顶 */
-footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 46px;color:var(--dim);font-size:12px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.totop{position:fixed;right:18px;bottom:20px;z-index:40;width:44px;height:44px;border-radius:50%;
-  border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:18px;cursor:pointer;
-  backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;box-shadow:var(--shadow)}
-.totop.show{display:flex}
-/* 动效 */
-.reveal{opacity:0;transform:translateY(22px) scale(.985);
-  transition:opacity .62s cubic-bezier(.22,1,.36,1),transform .62s cubic-bezier(.22,1,.36,1);
-  transition-delay:var(--d,0ms);will-change:opacity,transform}
-.reveal.in{opacity:1;transform:none}
-@keyframes floatIn{0%{opacity:0;transform:translateY(28px) scale(.97)}60%{opacity:1;transform:translateY(-4px) scale(1.008)}100%{opacity:1;transform:none}}
-.reveal.pop{animation:floatIn .7s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-/* 桌面 → 平板 → 手机 */
-@media(max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}.contact{grid-template-columns:repeat(2,1fr)}.wrap{padding:0 22px}}
-@media(max-width:720px){
-  :root{--fs:14px}
-  .wrap{padding:0 16px}
-  .grid,.cols,.contact{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  header{padding-top:44px}
-  nav .wrap{min-height:54px;gap:12px}
-  .crumb{display:none}
-  nav .links{gap:12px}
-  .repo,.panel{padding:17px}
-  .readpanel{right:12px;top:64px;width:calc(100% - 24px);max-width:280px}
-  .search{max-width:none}
-}
-</style>
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <nav><div class="wrap">
   <span class="brand">whr0115</span>
-  <div class="crumb" id="crumb"><span>首页</span><span class="sep">›</span><b id="crumbNow">全部仓库</b></div>
+  <div class="crumb"><span>首页</span><span class="sep">›</span><b id="crumbNow">全部仓库</b></div>
   <div class="links">
     <a href="#repos">全部仓库</a><a href="#stack">技术栈</a><a href="#contact">联系</a>
     <button class="iconbtn" id="readBtn" title="阅读设置">Aa</button>
@@ -242,236 +36,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <header><div class="wrap">
   <h1 class="reveal pop">科技不再是高高在上，<br><span class="g">而是服务于人民</span></h1>
   <p class="lead reveal" data-d="90">一个装着 Android 应用、Linux 容器、歌词播放器、网页游戏和各式主题插件的仓库集合。这里收录全部公开项目，以及能直接下载的最新版程序。</p>
-  <div class="stats">
-    <div class="stat reveal" data-d="0"><b class="countup" data-to="16">0</b><span>仓库总数（含 Gitee）</span></div>
-    <div class="stat reveal" data-d="70"><b>8 + 6</b><span>公开仓库 · GH / Gitee</span></div>
-    <div class="stat reveal" data-d="140"><b class="countup" data-to="19">0</b><span>涉及编程语言</span></div>
-    <div class="stat reveal" data-d="210"><b class="countup" data-to="5">0</b><span>可下载的程序</span></div>
-  </div>
+  <div class="stats" id="stats"></div>
 </div></header>
 
 <section id="repos"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">全部仓库</h2><span class="num">01 / 03</span></div>
   <div class="toolbar reveal">
-    <button class="btn on" data-f="all">全部 14</button>
-    <button class="btn" data-f="github">GitHub 8</button>
-    <button class="btn" data-f="gitee">Gitee 6</button>
-    <button class="btn" data-f="apk">可下载 5</button>
+    <button class="btn on" data-f="all">全部</button>
+    <button class="btn" data-f="github">GitHub</button>
+    <button class="btn" data-f="gitee">Gitee</button>
+    <button class="btn" data-f="apk">可下载</button>
     <select class="btn" id="sort" aria-label="卡片排序">
       <option value="pushed">按最后推送</option><option value="files">按文件数</option>
       <option value="lang">按语言</option><option value="license">按许可证</option><option value="name">按名称</option>
     </select>
+    <button class="btn" id="refreshBtn" title="重新检查各仓库最新版本">↻ 检查更新</button>
     <input class="search" id="q" type="search" placeholder="搜仓库名、语言、简介…（按 / 聚焦）" aria-label="搜索仓库">
   </div>
+  <p class="note" id="releaseNote" style="margin:0 0 16px">正在检查各仓库最新版本…</p>
   <div class="empty" id="empty">没有匹配的仓库，换个词试试。</div>
-<h3 class="group">安卓应用 · GitHub</h3><div class="grid"><article class="repo reveal pop" data-p="github" data-s="folia folia 是面向 android 平台的开源音乐播放器，采用 react + typescript + vite 构建界面，通过 capacitor 与 kotlin 原生层对接系统能力。项目聚焦歌词呈现，提供逐字同步歌词、动态歌词壁纸与状态栏歌词；支持扫码登录后由应用直接调用音乐平台官方接口，无需自建服务端或第三方中转，使用 aarch64。本仓库为上游停止维护后的非官方个人维护分支，依据 agpl-3.0 许可证分发。 typescript agpl3 android capacitor folia kotlin live-wallpaper lyrics music-player react typescript webview 个人维护" data-apk="1"
-   data-pushed="2026-12-14T14:17:44Z" data-files="7045" data-lang="TypeScript"
-   data-license="AGPL-3.0" data-name="folia">
-  <div class="top"><span class="plat gh">GITHUB</span><span class="badge pink">个人维护</span><span class="badge">公开</span></div>
-  <h4 class="name">folia</h4>
-  <p class="desc long">Folia 是面向 Android 平台的开源音乐播放器，采用 React + TypeScript + Vite 构建界面，通过 Capacitor 与 Kotlin 原生层对接系统能力。项目聚焦歌词呈现，提供逐字同步歌词、动态歌词壁纸与状态栏歌词；支持扫码登录后由应用直接调用音乐平台官方接口，无需自建服务端或第三方中转，使用 aarch64。本仓库为上游停止维护后的非官方个人维护分支，依据 AGPL-3.0 许可证分发。</p>
-  <div class="highlight">逐字同步歌词、动态歌词壁纸、状态栏歌词；扫码登录后由 App 直连官方接口，不经过中转。30 个分支、完整 CI 与 Issue 模板，是当前最活跃的主项目。</div>
-  <div class="topics"><span class="topic">agpl3</span><span class="topic">android</span><span class="topic">capacitor</span><span class="topic">folia</span><span class="topic">kotlin</span><span class="topic">live-wallpaper</span><span class="topic">lyrics</span><span class="topic">music-player</span></div>
-  <details><summary>展开 README 摘要与分支</summary>
-    <div class="more"># Folia 一个安卓音乐播放器，主要想把歌词做好看：逐字跟唱的歌词、会动的歌词壁纸，还有贴在状态栏那一行的歌词。 上游不维护了，这个分支我自己接着改。装上就能用，不用搭服务器，也不用登我的账号。网易云、QQ 音乐、酷狗扫码登录之后，搜歌、歌单、歌词、封面都是 App 自己去找官方要的，不经过别人的中转。没填 AI 的 Key 就只有「AI 生成主题」用不了，听歌不受影响。 新包发在 [Releases](https://github…<br>默认分支 <code>main</code> · 共 30 个分支 · 体积 381101 KB</div></details>
-  <p class="related"><b>相关项目</b> <a data-jump="March7thAssistant-Android">March7thAssistant-Android</a> · <a data-jump="moongazer-mobile">moongazer-mobile</a></p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#3178c6"></i>TypeScript</span><span>许可证：AGPL-3.0</span><span>文件：7045</span><span>分支：30</span><span>Star：2</span><span>最后推送：2026-12-14</span></div>
-  <div class="foot">
-    <a class="dl" href="https://github.com/whr0115/folia/releases/download/v0.7.29.11-7c420f3/folia-0.7.29.11-7c420f3.apk" target="_blank" rel="noopener" download>↓ 下载最新版 <small>v0.7.29.11-7c420f3 · 144.6 MB</small></a>
-    <a class="go" href="https://github.com/whr0115/folia" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article><article class="repo reveal pop" data-p="github" data-s="march7thassistant-android 三月七小助手非官方安卓二改 · 仅安卓端（基于上游 v2026.12.6）：云·星穹铁道代肝、旧手机省电档（1fps 预览）、付费排队弹窗+通知栏、gitee 双源更新、兑换码填一次记住+前瞻新码提示、冷启动免责弹窗。pc 源码已移除，apk 由 github actions 构建；与原作者无关，风险自担。使用 aarch64。 python android chaquopy cloud-gaming honkai-star-rail jetpack-compose kotlin shizuku unofficial-fork 非官方二改" data-apk="1"
-   data-pushed="2026-12-15T13:05:15Z" data-files="1899" data-lang="Python"
-   data-license="GPL-3.0" data-name="March7thAssistant-Android">
-  <div class="top"><span class="plat gh">GITHUB</span><span class="badge orange">非官方二改</span><span class="badge">公开</span></div>
-  <h4 class="name">March7thAssistant-Android</h4>
-  <p class="desc long">三月七小助手非官方安卓二改 · 仅安卓端（基于上游 v2026.12.6）：云·星穹铁道代肝、旧手机省电档（1fps 预览）、付费排队弹窗+通知栏、Gitee 双源更新、兑换码填一次记住+前瞻新码提示、冷启动免责弹窗。PC 源码已移除，APK 由 GitHub Actions 构建；与原作者无关，风险自担。使用 aarch64。</p>
-  <div class="highlight">仅保留安卓端的星穹铁道自动化二改：云代肝、1fps 省电预览、排队弹窗与常驻通知、兑换码记忆、Gitee 双源更新，APK 由 GitHub Actions 构建。</div>
-  <div class="topics"><span class="topic">android</span><span class="topic">chaquopy</span><span class="topic">cloud-gaming</span><span class="topic">honkai-star-rail</span><span class="topic">jetpack-compose</span><span class="topic">kotlin</span><span class="topic">shizuku</span><span class="topic">unofficial-fork</span></div>
-  <details><summary>展开 README 摘要与分支</summary>
-    <div class="more">&lt;div align=&quot;center&quot;&gt; &lt;h1 align=&quot;center&quot;&gt; &lt;img src=&quot;./assets/screenshot/March7th.png&quot; width=&quot;200&quot;&gt; &lt;br/&gt; March7thAssistant · 安卓二改 &lt;/h1&gt; &lt;p align=&quot;center&quot;&gt;&lt;strong&gt;本次二改只改安卓端&lt;/strong&gt;&lt;/p&gt; &lt;/div&gt; &gt; [!IMPORTANT] &gt; 本仓库是 [moesno…<br>默认分支 <code>main</code> · 共 2 个分支 · 体积 138006 KB</div></details>
-  <p class="related"><b>相关项目</b> <a data-jump="folia">folia</a> · <a data-jump="moongazer-mobile">moongazer-mobile</a></p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#3572a5"></i>Python</span><span>许可证：GPL-3.0</span><span>文件：1899</span><span>分支：2</span><span>Star：</span><span>最后推送：2026-12-15</span></div>
-  <div class="foot">
-    <a class="dl" href="https://github.com/whr0115/March7thAssistant-Android/releases/download/v2027.2.10/March7thAssistant_android.apk" target="_blank" rel="noopener" download>↓ 下载最新版 <small>v2027.2.10 · 165.9 MB</small></a>
-    <a class="go" href="https://github.com/whr0115/March7thAssistant-Android" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article><article class="repo reveal pop" data-p="github" data-s="moongazer-mobile 望月 · 手机祈愿簿 — 从零独立编写的安卓抽卡记录查看器：原神 / 星穹铁道 / 绝区零，uigf 本地解析 + 原生 webview apk。使用 aarch64。 html  独立编写" data-apk="1"
-   data-pushed="2026-12-14T14:17:35Z" data-files="71" data-lang="HTML"
-   data-license="" data-name="moongazer-mobile">
-  <div class="top"><span class="plat gh">GITHUB</span><span class="badge cyan">独立编写</span><span class="badge">公开</span></div>
-  <h4 class="name">moongazer-mobile</h4>
-  <p class="desc long">望月 · 手机祈愿簿 — 从零独立编写的安卓抽卡记录查看器：原神 / 星穹铁道 / 绝区零，UIGF 本地解析 + 原生 WebView APK。使用 aarch64。</p>
-  <div class="highlight">从零写的抽卡记录查看器，覆盖原神 / 星穹铁道 / 绝区零；UIGF / SRGF 本地解析，数据只留在本机，网页 + 原生 WebView APK + CI 全自行实现。</div>
-  
-  <details><summary>展开 README 摘要与分支</summary>
-    <div class="more"># 星历（使用 aarch64） 一个**从零独立编写**的安卓抽卡记录查看器：原神 / 星穹铁道 / 绝区零三款游戏，UIGF / SRGF 在本地解析，算总抽数、五星/四星率、各卡池垫数与平均出货、最近五星、月度分布。网页、原生 APK 壳、CI 构建脚本全部自行实现，**不包含任何第三方同类项目的代码**。 数据只存在本机：不上传、不经过第三方服务器；需要取数时由用户自己登录官方账号，取到的记录也只留在本机。 顶栏不显示应用名，而…<br>默认分支 <code>main</code> · 共 1 个分支 · 体积 7130 KB</div></details>
-  <p class="related"><b>相关项目</b> <a data-jump="folia">folia</a> · <a data-jump="March7thAssistant-Android">March7thAssistant-Android</a></p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#e34c26"></i>HTML</span><span>许可证：未声明</span><span>文件：71</span><span>分支：1</span><span>Star：</span><span>最后推送：2026-12-14</span></div>
-  <div class="foot">
-    <a class="dl" href="https://github.com/whr0115/moongazer-mobile/releases/download/apk-v29/moongazer-mobile-v29.apk" target="_blank" rel="noopener" download>↓ 下载最新版 <small>apk-v29 · 566 KB</small></a>
-    <a class="go" href="https://github.com/whr0115/moongazer-mobile" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article></div><h3 class="group">系统与容器 · GitHub</h3><div class="grid"><article class="repo reveal pop" data-p="github" data-s="pocketvm 自研 android linux 容器 app：pty + proot + ubuntu aarch64 rootfs 首启直链下载（后续接 windows profile）。使用 aarch64。 kotlin  自研骨架" data-apk="1"
-   data-pushed="2026-12-14T14:17:40Z" data-files="123" data-lang="Kotlin"
-   data-license="GPL-3.0" data-name="PocketVM">
-  <div class="top"><span class="plat gh">GITHUB</span><span class="badge green">自研骨架</span><span class="badge">公开</span></div>
-  <h4 class="name">PocketVM</h4>
-  <p class="desc long">自研 Android Linux 容器 App：PTY + PRoot + Ubuntu aarch64 rootfs 首启直链下载（后续接 Windows Profile）。使用 aarch64。</p>
-  <div class="highlight">不 fork Termux / Winlator 的 Android Linux 容器：Kotlin + C/JNI 的 PTY 桥、PRoot、Ubuntu aarch64 rootfs 首启直链下载、断点续传与 SHA-256 校验。</div>
-  
-  <details><summary>展开 README 摘要与分支</summary>
-    <div class="more"># PocketVM 第一版骨架 目标：**自己写的 Android App**，先跑通 Linux 程序（写代码用），后续再接 Windows Profile。 不 fork ZeroTermux / Winlator / Termux，只借鉴它们的架构思路。 ## ⚡ 这个 zip 能不能「直接丢给打包软件」？ **不能一步到位，分三层看：** | 你想做的事 | 能不能 | 怎么做 | |---|---|---| | 把 **zi…<br>默认分支 <code>main</code> · 共 2 个分支 · 体积 1496 KB</div></details>
-  <p class="related"><b>相关项目</b> <a data-jump="pocketvm-vnc-viewer">pocketvm-vnc-viewer</a> · <a data-jump="axeron-manager">axeron-manager</a></p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#a97bff"></i>Kotlin</span><span>许可证：GPL-3.0</span><span>文件：123</span><span>分支：2</span><span>Star：</span><span>最后推送：2026-12-14</span></div>
-  <div class="foot">
-    <a class="dl" href="https://github.com/whr0115/PocketVM/releases/download/v0.2.6/PocketVM-v0.2.6-debug.apk" target="_blank" rel="noopener" download>↓ 下载最新版 <small>v0.2.6 · 1.5 MB</small></a>
-    <a class="go" href="https://github.com/whr0115/PocketVM" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article><article class="repo reveal pop" data-p="github" data-s="pocketvm-vnc-viewer android 端本机回环的 vnc viewer，接 proot 容器里 xvfb 起的桌面。架构参考 termux / zerotermux 的 pty + proot + profile 分层，传输层用 novnc 那套 websockify 桥接。使用 aarch64。 javascript  配套组件" data-apk="0"
-   data-pushed="2026-12-14T14:17:02Z" data-files="6" data-lang="JavaScript"
-   data-license="" data-name="pocketvm-vnc-viewer">
-  <div class="top"><span class="plat gh">GITHUB</span><span class="badge green">配套组件</span><span class="badge">公开</span></div>
-  <h4 class="name">pocketvm-vnc-viewer</h4>
-  <p class="desc long">Android 端本机回环的 VNC Viewer，接 PRoot 容器里 Xvfb 起的桌面。架构参考 Termux / ZeroTermux 的 PTY + PRoot + Profile 分层，传输层用 noVNC 那套 websockify 桥接。使用 aarch64。</p>
-  <div class="highlight">PocketVM 的本机回环 VNC Viewer：容器里 Xvfb 起桌面，用 noVNC 的 websockify 桥接，全程只走 127.0.0.1，不碰局域网与公网。</div>
-  
-  <details><summary>展开 README 摘要与分支</summary>
-    <div class="more"># PocketVM 本机回环 VNC Viewer 真桌面路线：Linux 侧起 X 桌面 + VNC 服务端，安卓本机用浏览器当 Viewer， 全程只走 `127.0.0.1`，不碰局域网/公网。 ## 为什么这样搭 PRoot **不隔离网络命名空间**，容器里 VNC 监听的 `127.0.0.1` 就是本机的 `127.0.0.1`；`桌面 / VNC`、`start-desktop.sh`、`DESKTOP=minimal…<br>默认分支 <code>main</code> · 共 1 个分支 · 体积 193 KB</div></details>
-  <p class="related"><b>相关项目</b> <a data-jump="PocketVM">PocketVM</a> · <a data-jump="axeron-manager">axeron-manager</a></p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#f1e05a"></i>JavaScript</span><span>许可证：未声明</span><span>文件：6</span><span>分支：1</span><span>Star：</span><span>最后推送：2026-12-14</span></div>
-  <div class="foot">
-    
-    <a class="go" href="https://github.com/whr0115/pocketvm-vnc-viewer" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article><article class="repo reveal pop" data-p="github" data-s="axeron-manager axeron：基于 fahrez182/axmanager 的 apache-2.0 分支（包名 frb.axeron.manager）。adb 特权环境、插件引擎与 webui、权限管理、蓝紫 compose 主题；webui 链接一律应用内预览。保留 license / notice 与上游署名。使用 aarch64。 kotlin  上游分支" data-apk="1"
-   data-pushed="2026-12-14T14:19:11Z" data-files="368" data-lang="Kotlin"
-   data-license="Apache-2.0" data-name="axeron-manager">
-  <div class="top"><span class="plat gh">GITHUB</span><span class="badge purple">上游分支</span><span class="badge">公开</span></div>
-  <h4 class="name">axeron-manager</h4>
-  <p class="desc long">Axeron：基于 fahrez182/AxManager 的 Apache-2.0 分支（包名 frb.axeron.manager）。ADB 特权环境、插件引擎与 WebUI、权限管理、蓝紫 Compose 主题；WebUI 链接一律应用内预览。保留 LICENSE / NOTICE 与上游署名。使用 aarch64。</p>
-  <div class="highlight">基于 fahrez182/AxManager 的 Apache-2.0 分支：ADB 特权环境、Magisk 风格插件引擎与 WebUI、按签名证书绑定的权限管理、蓝紫 Compose 主题，带官网源码与自动打包 CI。</div>
-  
-  <details><summary>展开 README 摘要与分支</summary>
-    <div class="more"># Axeron Manager (AxManager) A privileged environment for Android that runs on **ADB (shell) permissions**, or on **root** when you have it. AxManager keeps a background server alive and builds on it: Magisk-style plugin…<br>默认分支 <code>master</code> · 共 3 个分支 · 体积 36433 KB</div></details>
-  <p class="related"><b>相关项目</b> <a data-jump="PocketVM">PocketVM</a> · <a data-jump="pocketvm-vnc-viewer">pocketvm-vnc-viewer</a></p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#a97bff"></i>Kotlin</span><span>许可证：Apache-2.0</span><span>文件：368</span><span>分支：3</span><span>Star：</span><span>最后推送：2026-12-14</span></div>
-  <div class="foot">
-    <a class="dl" href="https://github.com/whr0115/axeron-manager/releases/download/debug-9024563c3f24/Axeron-debug.apk" target="_blank" rel="noopener" download>↓ 下载最新版 <small>debug-9024563c3f24 · 33.9 MB</small></a>
-    <a class="go" href="https://github.com/whr0115/axeron-manager" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article></div><h3 class="group">工具与主题 · GitHub</h3><div class="grid"><article class="repo reveal pop" data-p="github" data-s="agent-purge agent-purge 是面向本地开发环境的 coding agent 人设与提示词编排工具，可统一管理 pi、codex、claude code、opencode、qwen code 等执行器的 system prompt 及项目规则文件（agents.md / claude.md / qwen.md）。支持 web 与 cli 热切换、写入前 diff 预览与 sha 冲突检测，并保留原字节快照以实现逐位回滚；零生产依赖、本地优先，数据默认存放于 ~/.agent-purge/。本仓库为 zichuanlan/agent-purge 的镜像存档，采用 mit 许可证。 javascript  上游镜像" data-apk="0"
-   data-pushed="2026-12-14T14:16:45Z" data-files="234" data-lang="JavaScript"
-   data-license="MIT" data-name="agent-purge">
-  <div class="top"><span class="plat gh">GITHUB</span><span class="badge blue">上游镜像</span><span class="badge">公开</span></div>
-  <h4 class="name">agent-purge</h4>
-  <p class="desc long">agent-purge 是面向本地开发环境的 coding agent 人设与提示词编排工具，可统一管理 Pi、Codex、Claude Code、OpenCode、Qwen Code 等执行器的 system prompt 及项目规则文件（AGENTS.md / CLAUDE.md / QWEN.md）。支持 Web 与 CLI 热切换、写入前 diff 预览与 SHA 冲突检测，并保留原字节快照以实现逐位回滚；零生产依赖、本地优先，数据默认存放于 ~/.agent-purge/。本仓库为 ZiChuanLan/agent-purge 的镜像存档，采用 MIT 许可证。</p>
-  <div class="highlight">统一接管 Pi / Codex / Claude Code / OpenCode / Qwen Code 等 coding agent 的人设与 system prompt；Web / CLI 热切换、写入前 diff 预览、原字节快照可逐位回滚。</div>
-  
-  <details><summary>展开 README 摘要与分支</summary>
-    <div class="more">&lt;div align=&quot;center&quot;&gt; &lt;p&gt; &lt;img src=&quot;web/assets/logo.svg&quot; width=&quot;72&quot; height=&quot;72&quot; alt=&quot;agent-purge logo&quot; /&gt; &lt;/p&gt; # agent-purge **一份人设，统一接管本机多个 coding agent。** [English](README.en.md) | [日本語](README.ja.md) | 简体中文 [![npm](htt…<br>默认分支 <code>main</code> · 共 1 个分支 · 体积 3487 KB</div></details>
-  <p class="related"><b>相关项目</b> <a data-jump="dsh-cyrene-aurora">dsh-cyrene-aurora</a> · <a data-jump="pocketvm-vnc-viewer">pocketvm-vnc-viewer</a></p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#f1e05a"></i>JavaScript</span><span>许可证：MIT</span><span>文件：234</span><span>分支：1</span><span>Star：</span><span>最后推送：2026-12-14</span></div>
-  <div class="foot">
-    
-    <a class="go" href="https://github.com/whr0115/agent-purge" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article><article class="repo reveal pop" data-p="github" data-s="dsh-cyrene-aurora 昔涟 · 拾光 —— 星海极光主题 / 整合自社区主题层，保留上游 mit 署名 javascript  同人主题" data-apk="0"
-   data-pushed="2026-12-08T13:29:53Z" data-files="37" data-lang="JavaScript"
-   data-license="MIT" data-name="dsh-cyrene-aurora">
-  <div class="top"><span class="plat gh">GITHUB</span><span class="badge pink">同人主题</span><span class="badge">公开</span></div>
-  <h4 class="name">dsh-cyrene-aurora</h4>
-  <p class="desc long">昔涟 · 拾光 —— 星海极光主题 / 整合自社区主题层，保留上游 MIT 署名</p>
-  <div class="highlight">给 DeepSeek Harness 换一套「昔涟 · 拾光」的粉白毛玻璃观感：开屏动画、人格设定、表情包、长期记忆与世界书，整合社区主题层并保留上游 MIT 署名。</div>
-  
-  <details><summary>展开 README 摘要与分支</summary>
-    <div class="more"># 昔涟 · 拾光（dsh-cyrene-aurora） 粉白毛玻璃主题 + 开机开屏动画，给 DeepSeek Harness 换一套昔涟的浅色观感。 非官方同人作品，与 miHoYo / HoYoverse、DeepSeek 均无隶属或背书关系。 --- ## 安装 ### 方式一：从仓库直接装（推荐） DSH 侧边栏「插件」页 → 右上角「安装插件」→ 输入框填： ```text https://github.com/whr011…<br>默认分支 <code>main</code> · 共 1 个分支 · 体积 3182 KB</div></details>
-  <p class="related"><b>相关项目</b> <a data-jump="agent-purge">agent-purge</a> · <a data-jump="pocketvm-vnc-viewer">pocketvm-vnc-viewer</a></p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#f1e05a"></i>JavaScript</span><span>许可证：MIT</span><span>文件：37</span><span>分支：1</span><span>Star：</span><span>最后推送：2026-12-08</span></div>
-  <div class="foot">
-    
-    <a class="go" href="https://github.com/whr0115/dsh-cyrene-aurora" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article></div><h3 class="group">国内镜像与独有项目 · Gitee</h3><div class="grid"><article class="repo reveal pop" data-p="gitee" data-s="folia 国内镜像侧，界面 react + capacitor、系统交互 kotlin 原生；支持网易云、qq 音乐、酷狗、spotify、youtube music、apple music、navidrome 与本地文件。 typescript / kotlin agpl-3.0" data-apk="0"
-   data-pushed="2026-12-15T00:00:00Z" data-files="0" data-lang="TypeScript / Kotlin"
-   data-license="AGPL-3.0" data-name="folia">
-  <div class="top"><span class="plat ge">GITEE</span><span class="badge blue">公开</span><span class="badge">AGPL-3.0</span></div>
-  <h4 class="name">folia</h4>
-  <p class="desc long">国内镜像侧，界面 React + Capacitor、系统交互 Kotlin 原生；支持网易云、QQ 音乐、酷狗、Spotify、YouTube Music、Apple Music、Navidrome 与本地文件。</p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#3178c6"></i>TypeScript / Kotlin</span>
-    <span>许可证：AGPL-3.0</span><span>最近更新 1 天前</span></div>
-  <div class="foot">
-    
-    <a class="go" href="https://gitee.com/wwhhrr0115/folia" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article><article class="repo reveal pop" data-p="gitee" data-s="march7thassistant-android 双源更新用的国内源，最新标签已到 v2026.12.14；python 92% + kotlin / java，非官方安卓二改。 python gpl-3.0" data-apk="1"
-   data-pushed="2026-12-14T00:00:00Z" data-files="0" data-lang="Python"
-   data-license="GPL-3.0" data-name="March7thAssistant-Android">
-  <div class="top"><span class="plat ge">GITEE</span><span class="badge blue">公开</span><span class="badge">GPL-3.0</span></div>
-  <h4 class="name">March7thAssistant-Android</h4>
-  <p class="desc long">双源更新用的国内源，最新标签已到 v2026.12.14；Python 92% + Kotlin / Java，非官方安卓二改。</p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#3572a5"></i>Python</span>
-    <span>许可证：GPL-3.0</span><span>最近更新 5 天前</span></div>
-  <div class="foot">
-    <a class="dl ghost" href="https://gitee.com/wwhhrr0115/March7thAssistant-Android/releases" target="_blank" rel="noopener">↓ 前往 Releases 下载 <small>v2026.12.14</small></a>
-    <a class="go" href="https://gitee.com/wwhhrr0115/March7thAssistant-Android" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article><article class="repo reveal pop" data-p="gitee" data-s="dsh-cyrene-aurora 星海极光主题：中英双语 locale、插件图标、开屏立绘、表情包与贴纸；原始设计来自两个 mit 上游，保留 third-party-notices。 javascript mit" data-apk="0"
-   data-pushed="2026-12-13T00:00:00Z" data-files="0" data-lang="JavaScript"
-   data-license="MIT" data-name="dsh-cyrene-aurora">
-  <div class="top"><span class="plat ge">GITEE</span><span class="badge blue">公开</span><span class="badge">MIT</span></div>
-  <h4 class="name">dsh-cyrene-aurora</h4>
-  <p class="desc long">星海极光主题：中英双语 locale、插件图标、开屏立绘、表情包与贴纸；原始设计来自两个 MIT 上游，保留 THIRD-PARTY-NOTICES。</p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#f1e05a"></i>JavaScript</span>
-    <span>许可证：MIT</span><span>最近更新 7 天前</span></div>
-  <div class="foot">
-    
-    <a class="go" href="https://gitee.com/wwhhrr0115/dsh-cyrene-aurora" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article><article class="repo reveal pop" data-p="gitee" data-s="naiwa-site-rework 奶娃整站二改存档：主页 + 六个入口（勇者奶娃传 / 贪吃蛇 / 陈富国行动 / 反向跳一跳 / 课本 / 小主页），node.js 单进程 + phaser 3 + socket.io，含登录后台与三榜。注意此版为真实姓名绑定 + 名单占位配置。 javascript 未声明" data-apk="0"
-   data-pushed="2026-12-12T00:00:00Z" data-files="0" data-lang="JavaScript"
-   data-license="未声明" data-name="naiwa-site-rework">
-  <div class="top"><span class="plat ge">GITEE</span><span class="badge blue">公开</span><span class="badge">未声明</span></div>
-  <h4 class="name">naiwa-site-rework</h4>
-  <p class="desc long">奶娃整站二改存档：主页 + 六个入口（勇者奶娃传 / 贪吃蛇 / 陈富国行动 / 反向跳一跳 / 课本 / 小主页），Node.js 单进程 + Phaser 3 + socket.io，含登录后台与三榜。注意此版为真实姓名绑定 + 名单占位配置。</p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#f1e05a"></i>JavaScript</span>
-    <span>许可证：未声明</span><span>最近更新 13 天前</span></div>
-  <div class="foot">
-    
-    <a class="go" href="https://gitee.com/wwhhrr0115/naiwa-site-rework" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article><article class="repo reveal pop" data-p="gitee" data-s="agent-purge 本地提示词与人设编排控制台，支持 web / cli 热切换与可逆写入；上游 zichuanlan/agent-purge 镜像，零生产依赖、数据本地优先。 javascript mit" data-apk="0"
-   data-pushed="2026-12-11T00:00:00Z" data-files="0" data-lang="JavaScript"
-   data-license="MIT" data-name="agent-purge">
-  <div class="top"><span class="plat ge">GITEE</span><span class="badge blue">公开</span><span class="badge">MIT</span></div>
-  <h4 class="name">agent-purge</h4>
-  <p class="desc long">本地提示词与人设编排控制台，支持 Web / CLI 热切换与可逆写入；上游 ZiChuanLan/agent-purge 镜像，零生产依赖、数据本地优先。</p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#f1e05a"></i>JavaScript</span>
-    <span>许可证：MIT</span><span>最近更新 21 天前</span></div>
-  <div class="foot">
-    
-    <a class="go" href="https://gitee.com/wwhhrr0115/agent-purge" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article><article class="repo reveal pop" data-p="gitee" data-s="idle-site gitee 独有的轻量网页游戏平台：python 3.12 内置 http + 原生 js + sqlite + docker，多人房间、sse 实时消息、在线状态与访问统计。 javascript / python 未声明" data-apk="0"
-   data-pushed="2026-12-10T00:00:00Z" data-files="0" data-lang="JavaScript / Python"
-   data-license="未声明" data-name="idle-site">
-  <div class="top"><span class="plat ge">GITEE</span><span class="badge blue">公开</span><span class="badge">未声明</span></div>
-  <h4 class="name">idle-site</h4>
-  <p class="desc long">Gitee 独有的轻量网页游戏平台：Python 3.12 内置 HTTP + 原生 JS + SQLite + Docker，多人房间、SSE 实时消息、在线状态与访问统计。</p>
-  <div class="meta"><span class="lang"><i class="langdot" style="background:#f1e05a"></i>JavaScript / Python</span>
-    <span>许可证：未声明</span><span>最近更新 1 个月前</span></div>
-  <div class="foot">
-    
-    <a class="go" href="https://gitee.com/wwhhrr0115/idle-site" target="_blank" rel="noopener">打开仓库 →</a>
-  </div>
-</article></div>
+  <div id="cardArea"></div>
+</div></section>
+
 <section id="stack"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">技术栈与许可证</h2><span class="num">02 / 03</span></div>
   <div class="cols">
-    <div class="panel reveal bars"><h4>语言分布（GitHub 10 个仓库）</h4><div class="barrow"><span class="lb">JavaScript</span><span class="bar"><i data-w="100"></i></span><span class="vl">9</span></div><div class="barrow"><span class="lb">HTML</span><span class="bar"><i data-w="88"></i></span><span class="vl">8</span></div><div class="barrow"><span class="lb">CSS</span><span class="bar"><i data-w="66"></i></span><span class="vl">6</span></div><div class="barrow"><span class="lb">Python</span><span class="bar"><i data-w="66"></i></span><span class="vl">6</span></div><div class="barrow"><span class="lb">C</span><span class="bar"><i data-w="55"></i></span><span class="vl">5</span></div><div class="barrow"><span class="lb">Shell</span><span class="bar"><i data-w="55"></i></span><span class="vl">5</span></div><div class="barrow"><span class="lb">Kotlin</span><span class="bar"><i data-w="44"></i></span><span class="vl">4</span></div><div class="barrow"><span class="lb">C++</span><span class="bar"><i data-w="44"></i></span><span class="vl">4</span></div><div class="barrow"><span class="lb">Java</span><span class="bar"><i data-w="44"></i></span><span class="vl">4</span></div><p class="note">主语言最高频：JavaScript。单仓库体量最大的是 folia（7045 个文件、30 个分支），最小的是 pocketvm-vnc-viewer（6 个文件）。</p></div>
-    <div class="panel reveal" data-d="90"><h4>许可证分布（GitHub 10 个仓库）</h4><div class="lic"><span>未声明 × 3</span><span>GPL-3.0 × 2</span><span>MIT × 2</span><span>AGPL-3.0 × 1</span><span>Apache-2.0 × 1</span><span>NOASSERTION × 1</span></div><p style="color:var(--sub);font-size:13px;margin:14px 0 0">两份 GPL-3.0 是 PocketVM（自研）与 March7thAssistant-Android（上游即 GPL-3.0）；AGPL-3.0 的 folia、Apache-2.0 的 axeron-manager、MIT 的 agent-purge 与 dsh-cyrene-aurora 都是上游二改或镜像，保留原许可证与 NOTICE。许可证归属说明写在各仓库的 <code>LICENSE-NOTICE.md</code> 里。</p></div>
+    <div class="panel reveal bars" id="langPanel"><h4>语言分布（GitHub 10 个仓库）</h4><div id="langBars"></div>
+      <p class="note" id="langNote"></p></div>
+    <div class="panel reveal" data-d="90"><h4>许可证分布（GitHub 10 个仓库）</h4>
+      <div class="lic" id="licList"></div>
+      <p style="color:var(--sub);font-size:13px;margin:14px 0 0">两份 GPL-3.0 是 PocketVM（自研）与 March7thAssistant-Android（上游即 GPL-3.0）；AGPL-3.0 的 folia、Apache-2.0 的 axeron-manager、MIT 的 agent-purge 与 dsh-cyrene-aurora 都是上游二改或镜像，保留原许可证与 NOTICE。许可证归属说明写在各仓库的 <code>LICENSE-NOTICE.md</code> 里。</p>
+    </div>
   </div>
 </div></section>
+
 <section id="contact"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">联系</h2><span class="num">03 / 03</span></div>
   <div class="contact">
@@ -494,109 +92,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <span>仓库内容依据各仓库各自许可证分发，未统一授权</span>
 </div></footer>
 <button class="totop" id="totop" aria-label="回到顶部">↑</button>
-<script>
-(function(){
- 'use strict';
- var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function K(k){try{return localStorage.getItem(k)}catch(e){return null}}
- function S(k,v){try{localStorage.setItem(k,v)}catch(e){}}
- /* 主题 */
- function theme(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('themeBtn');
-  if(b){b.textContent=t==='light'?'☀':'☾';b.title=t==='light'?'切换到深色模式':'切换到浅色模式';}
-  var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f7f5fc':'#0d0b18';}
- theme(K('wh-theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
- document.getElementById('themeBtn').addEventListener('click',function(){
-  var n=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';theme(n);S('wh-theme',n);});
- /* 阅读设置：字号 / 行宽 */
- var rp=document.getElementById('readPanel')||document.getElementById('readpanel'),rb=document.getElementById('readBtn');
- rb.addEventListener('click',function(){rp.classList.toggle('show');});
- document.addEventListener('click',function(ev){if(!rp.contains(ev.target)&&ev.target!==rb)rp.classList.remove('show');});
- function setFs(v){document.documentElement.style.setProperty('--fs',v);S('wh-fs',v);
-  document.querySelectorAll('#fsRow .mini').forEach(function(x){x.classList.toggle('on',x.dataset.fs===v);});}
- function setWd(v){document.documentElement.style.setProperty('--wrap',v);S('wh-wrap',v);
-  document.querySelectorAll('#wdRow .mini').forEach(function(x){x.classList.toggle('on',x.dataset.wd===v);});}
- setFs(K('wh-fs')||'15px'); setWd(K('wh-wrap')||'1240px');
- document.querySelectorAll('#fsRow .mini').forEach(function(x){x.addEventListener('click',function(){setFs(x.dataset.fs);});});
- document.querySelectorAll('#wdRow .mini').forEach(function(x){x.addEventListener('click',function(){setWd(x.dataset.wd);});});
- /* 简洁模式 */
- var zb=document.getElementById('zenBtn');
- if(K('wh-zen')==='1'){document.body.classList.add('zen');zb.classList.add('on');}
- zb.addEventListener('click',function(){var on=document.body.classList.toggle('zen');zb.classList.toggle('on',on);S('wh-zen',on?'1':'0');});
- /* 进度条 + 面包屑 + 导航高亮 */
- var bar=document.getElementById('progress'),crumb=document.getElementById('crumbNow'),
-     secs=[['repos','全部仓库'],['stack','技术栈与许可证'],['contact','联系']],
-     navs=document.querySelectorAll('nav .links a[href^="#"]');
- function onScroll(){
-  var h=document.documentElement.scrollHeight-window.innerHeight,p=h>0?Math.min(window.scrollY/h*100,100):0;
-  bar.style.width=p+'%';
-  var y=window.scrollY+140,now='全部仓库';
-  secs.forEach(function(s){var el=document.getElementById(s[0]);if(el&&el.offsetTop<=y)now=s[1];});
-  if(crumb)crumb.textContent=now;
-  navs.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+(now==='全部仓库'?'repos':now==='技术栈与许可证'?'stack':'contact'));});
-  document.getElementById('totop').classList.toggle('show',window.scrollY>600);
- }
- window.addEventListener('scroll',onScroll,{passive:true});onScroll();
- /* 入场动效 */
- var items=Array.prototype.slice.call(document.querySelectorAll('.reveal'));
- if(reduce||!('IntersectionObserver'in window))items.forEach(function(x){x.classList.add('in');});
- else{var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){
-   var el=en.target;el.style.setProperty('--d',(parseInt(el.getAttribute('data-d')||'0',10))+'ms');el.classList.add('in');io.unobserve(el);}});},
-   {threshold:.08,rootMargin:'0px 0px -30px 0px'});
-  items.forEach(function(el,i){if(!el.hasAttribute('data-d'))el.setAttribute('data-d',String(Math.min(i%8,7)*70));io.observe(el);});}
- /* 数字递增 / 分布条 */
- if('IntersectionObserver'in window){
-  var co=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;
-   var el=en.target,t=parseInt(el.getAttribute('data-to'),10),t0=null;if(isNaN(t)){co.unobserve(el);return;}
-   if(reduce){el.textContent=t;co.unobserve(el);return;}
-   function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/900,1),v=1-Math.pow(1-p,3);
-    el.textContent=Math.round(t*v);if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);co.unobserve(el);});},{threshold:.5});
-  document.querySelectorAll('.countup').forEach(function(x){co.observe(x);});
-  var bo=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;
-   en.target.querySelectorAll('.bar i').forEach(function(i){i.style.width=i.getAttribute('data-w')+'%';});bo.unobserve(en.target);});},{threshold:.3});
-  document.querySelectorAll('.bars').forEach(function(x){bo.observe(x);});
- }
- /* 筛选 / 排序 / 搜索 */
- var cards=Array.prototype.slice.call(document.querySelectorAll('.repo[data-p]')),cur='all',
-     btns=document.querySelectorAll('.btn[data-f]'),q=document.getElementById('q'),
-     sortSel=document.getElementById('sort'),empty=document.getElementById('empty'),
-     grids=Array.prototype.slice.call(document.querySelectorAll('.grid'));
- function apply(){
-  var kw=((q&&q.value)||'').trim().toLowerCase();
-  cards.forEach(function(c){var okP=cur==='all'||(cur==='apk'?c.dataset.apk==='1':c.dataset.p===cur),
-   okQ=!kw||(c.getAttribute('data-s')||'').indexOf(kw)>-1;c.style.display=okP&&okQ?'flex':'none';});
-  var n=cards.filter(function(c){return c.style.display!=='none';}).length;
-  empty.style.display=n?'none':'block';
-  grids.forEach(function(g){var any=Array.prototype.slice.call(g.querySelectorAll('.repo')).some(function(c){return c.style.display!=='none';});g.style.display=any?'':'none';});
-  document.querySelectorAll('h3.group').forEach(function(h){var g=h.nextElementSibling;
-   h.style.display=(g&&g.classList.contains('grid')&&g.style.display==='none')?'none':'';});
-  onScroll();
- }
- function sortBy(key){grids.forEach(function(g){
-  var cs=Array.prototype.slice.call(g.querySelectorAll('.repo'));
-  cs.sort(function(a,b){var av=a.getAttribute('data-'+key),bv=b.getAttribute('data-'+key);
-   if(key==='pushed'||key==='files')return (parseFloat(bv)||0)-(parseFloat(av)||0);
-   return String(av||'').localeCompare(String(bv||''),'zh-CN');});
-  cs.forEach(function(c){g.appendChild(c);});});}
- btns.forEach(function(b){b.addEventListener('click',function(){
-  btns.forEach(function(x){x.classList.remove('on');});b.classList.add('on');cur=b.dataset.f;apply();});});
- if(q)q.addEventListener('input',apply);
- if(sortSel)sortSel.addEventListener('change',function(){sortBy(sortSel.value);});
- document.addEventListener('keydown',function(ev){
-  if(ev.key==='/'&&q&&document.activeElement!==q&&document.activeElement.tagName!=='INPUT'){
-   ev.preventDefault();q.focus();q.scrollIntoView({behavior:'smooth',block:'center'});}
- });
- /* topic / 相关项目 → 回填搜索 */
- document.querySelectorAll('.topic').forEach(function(t){t.addEventListener('click',function(){
-  q.value=t.textContent.trim();apply();q.focus();q.scrollIntoView({behavior:'smooth',block:'center'});});});
- document.querySelectorAll('[data-jump]').forEach(function(a){a.addEventListener('click',function(){
-  q.value=a.getAttribute('data-jump');cur='all';btns.forEach(function(x){x.classList.toggle('on',x.dataset.f==='all');});
-  apply();document.getElementById('repos').scrollIntoView({behavior:'smooth'});});});
- /* 复制邮箱 */
- var mc=document.getElementById('mailcard');
- if(mc&&navigator.clipboard)mc.addEventListener('click',function(ev){var mail=mc.getAttribute('data-mail');if(!mail)return;
-  ev.preventDefault();navigator.clipboard.writeText(mail).then(function(){var s=mc.querySelector('.s'),o=s.textContent;
-   s.textContent='已复制 '+mail;setTimeout(function(){s.textContent=o;},1600);});});
- document.getElementById('totop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
-})();
-</script>
+
+<script src="data/site.js"></script>
+<script src="data/releases.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/releases.js"></script>
 </body></html>

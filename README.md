@@ -1,0 +1,42 @@
+# whr0115.github.io
+
+个人博客网页 · https://whr0115.github.io/
+
+## 目录
+
+| 文件 | 作用 |
+| --- | --- |
+| `index.html` | 页面结构，不含内联样式与脚本 |
+| `assets/css/style.css` | 全站样式、明暗主题、响应式、动效 |
+| `assets/js/main.js` | 渲染卡片与统计、主题/阅读设置、筛选排序搜索、进度条 |
+| `assets/js/releases.js` | **实时查询最新 Release，生成「下载最新版」按钮** |
+| `data/site.js` | 仓库卡片文案、分组、语言/许可证分布等配置（JSON 赋值） |
+| `data/releases.js` | 下载链接快照，由工作流自动刷新（JSON 赋值） |
+| `scripts/update_snapshots.py` | 快照刷新脚本 |
+| `.github/workflows/refresh-snapshots.yml` | 每 6 小时 / 手动刷新快照 |
+
+## 发新版后按钮怎么同步
+
+不需要改任何文件：
+
+1. 访客每次打开页面，`releases.js` 都会请求各仓库的 `/releases/latest`，取最新的 `.apk` 资产生成按钮，带版本号和体积。
+2. 请求失败时依次回退到「本机上次结果」→ `data/releases.js` 快照。
+3. 工作流每 6 小时刷新一次快照（也可在 Actions 手动触发），保证国内网络或 API 限流时链接依然接近最新。
+4. 页面上的「↻ 检查更新」可强制重新查询。
+
+只有**新增/移除一个会发 APK 的仓库**时，才需要在 `data/site.js` 里改 `repo` 字段（或重新跑 `build_data.py`）。
+
+## 本地预览
+
+数据用 `<script src>` 加载，直接双击 `index.html` 也能看到卡片；实时查最新版本建议起静态服务器：
+
+```bash
+python3 -m http.server 8000
+# 打开 http://localhost:8000/
+```
+
+## 其他
+
+- 卡片元数据（文件数、分支数、Star、最后推送）是快照；下载链接是实时的。
+- Discord 仍为占位，拿到 ID 后改 `index.html` 联系区即可。
+- `.nojekyll` 保留，避免 GitHub Pages 忽略下划线目录。
