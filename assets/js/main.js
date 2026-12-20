@@ -23,22 +23,6 @@
     theme(n); S('wh-theme', n);
   });
 
-  /* ---------- 阅读设置 ---------- */
-  var rp = document.getElementById('readpanel'), rb = document.getElementById('readBtn');
-  rb.addEventListener('click', function () { rp.classList.toggle('show'); });
-  document.addEventListener('click', function (ev) { if (!rp.contains(ev.target) && ev.target !== rb) rp.classList.remove('show'); });
-  function setFs(v) {
-    document.documentElement.style.setProperty('--fs', v); S('wh-fs', v);
-    document.querySelectorAll('#fsRow .mini').forEach(function (x) { x.classList.toggle('on', x.dataset.fs === v); });
-  }
-  function setWd(v) {
-    document.documentElement.style.setProperty('--wrap', v); S('wh-wrap', v);
-    document.querySelectorAll('#wdRow .mini').forEach(function (x) { x.classList.toggle('on', x.dataset.wd === v); });
-  }
-  setFs(K('wh-fs') || '15px'); setWd(K('wh-wrap') || '1240px');
-  document.querySelectorAll('#fsRow .mini').forEach(function (x) { x.addEventListener('click', function () { setFs(x.dataset.fs); }); });
-  document.querySelectorAll('#wdRow .mini').forEach(function (x) { x.addEventListener('click', function () { setWd(x.dataset.wd); }); });
-
   /* ---------- 简洁模式 ---------- */
   var zb = document.getElementById('zenBtn');
   if (K('wh-zen') === '1') { document.body.classList.add('zen'); zb.classList.add('on'); }
@@ -46,16 +30,8 @@
     var on = document.body.classList.toggle('zen'); zb.classList.toggle('on', on); S('wh-zen', on ? '1' : '0');
   });
 
-  /* ---------- 渲染：统计 / 卡片 / 分布 ---------- */
+  /* ---------- 渲染：卡片 / 分布 ---------- */
   var meta = SITE.meta || {}, cards = SITE.cards || [], groups = SITE.groups || [];
-  var statsBox = document.getElementById('stats');
-  (SITE.stats || []).forEach(function (s, i) {
-    var d = document.createElement('div'); d.className = 'stat reveal'; d.setAttribute('data-d', String(i * 70));
-    var b = document.createElement('b');
-    if (s.text) { b.textContent = s.text; } else { b.className = 'countup'; b.setAttribute('data-to', s.to); b.textContent = '0'; }
-    var sp = document.createElement('span'); sp.textContent = s.label;
-    d.appendChild(b); d.appendChild(sp); statsBox.appendChild(d);
-  });
 
   var area = document.getElementById('cardArea');
   function cardHtml(c) {

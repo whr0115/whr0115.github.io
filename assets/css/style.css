@@ -55,19 +55,6 @@ nav .links a.active{font-weight:700}
   transition:.2s;flex-shrink:0;padding:0 8px}
 .iconbtn:hover{color:var(--txt);border-color:var(--purple)}
 .iconbtn.on{color:var(--purple);border-color:var(--purple)}
-/* 阅读设置 */
-.readpanel{position:fixed;right:18px;top:76px;z-index:45;width:230px;background:var(--card2);
-  border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);
-  backdrop-filter:blur(16px);display:none}
-.readpanel.show{display:block;animation:floatIn .35s both}
-.readpanel .tt{font-size:11px;letter-spacing:1px;color:var(--dim);margin:0 0 8px}
-.readpanel .row{display:flex;gap:6px;margin-bottom:14px}
-.readpanel .mini{flex:1;font:inherit;font-size:12px;color:var(--sub);background:var(--card);
-  border:1px solid var(--line);border-radius:8px;padding:6px 4px;cursor:pointer}
-.readpanel .mini:hover{color:var(--txt)}
-.readpanel .mini.on{color:#1a1026;background:var(--grad);border-color:transparent;font-weight:700}
-html[data-theme="light"] .readpanel .mini.on{color:#fff}
-.readpanel .hint{font-size:11px;color:var(--dim);margin:0}
 /* 通用 */
 section{padding:48px 0 8px;scroll-margin-top:76px}
 .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
@@ -94,30 +81,27 @@ select.btn{padding-right:12px}
 .empty{display:none;padding:28px;text-align:center;color:var(--dim);font-size:13px;border:1px dashed var(--line);border-radius:18px}
 /* Hero */
 header{padding:72px 0 38px;position:relative}
-/* 标题专用美术字体：站酷高端黑（ZCOOL 公益字体，永久免费授权全社会使用、含商用与学习交流）
-   仅子集化标题用到的 15 个汉字，woff2 约 3.5KB，不依赖手机自带字体 */
-@font-face{font-family:"TitleZcoolGDH";
-  src:url("../fonts/title-zcool-gdh.woff2") format("woff2"),
-      url("../fonts/title-zcool-gdh.woff") format("woff");
+/* 标题专用美术字体：站酷仓耳渔阳体 W05（站酷公益字库，永久免费授权所有人使用、可商用）
+   保留 GB2312 全部 6763 个汉字，一言随机句不会掉回系统字体；字体内部 name 表保持原样 */
+@font-face{font-family:"TitleCangerYuYangW05";
+  src:url("../fonts/canger-yuyang-w05.woff2") format("woff2"),
+      url("../fonts/canger-yuyang-w05.woff") format("woff");
   font-weight:400;font-style:normal;font-display:swap}
 :root{--art1:#f6f1ff;--art2:#ff8fc7;--art1glow:rgba(180,144,255,.5);--art2glow:rgba(255,143,199,.55);--artstroke:rgba(255,255,255,.3)}
 html[data-theme="light"]{--art1:#241a3a;--art2:#c04a90;--art1glow:rgba(122,77,219,.28);--art2glow:rgba(210,82,155,.32);--artstroke:rgba(122,77,219,.3)}
-/* 两句各占一行，字号随屏宽收缩；纯色 + 描边 + 立体/霓虹阴影，不用 background-clip:text，避免部分手机内核把渐变画成色块 */
-.art-title{font-size:min(78px,calc((100vw - 40px) / 10.3));line-height:1.3;margin:0 0 12px;
-  letter-spacing:.035em;font-weight:400;
-  font-family:"TitleZcoolGDH","PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",system-ui,sans-serif}
-.art-title span{display:block;white-space:nowrap}
-.art-title .l1{color:var(--art1);
+/* 一言：最多两行，字号由脚本按实际文字宽度收紧，绝不折成三行 */
+.quote{display:block;text-decoration:none;line-height:1.32;margin:0 0 12px;
+  letter-spacing:.035em;font-weight:400;transition:opacity .35s;
+  font-family:"TitleCangerYuYangW05","PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",system-ui,sans-serif}
+.quote:hover{text-decoration:none}
+.quote span{display:block;white-space:nowrap;overflow:hidden}
+.quote .l1{color:var(--art1);
   text-shadow:0 0 26px var(--art1glow),0 2px 0 rgba(122,77,219,.22),3px 4px 0 rgba(122,77,219,.14)}
-.art-title .l2{color:var(--art2);-webkit-text-stroke:.7px var(--artstroke);
+.quote .l2{color:var(--art2);-webkit-text-stroke:.7px var(--artstroke);
   text-shadow:0 0 12px var(--art2glow),0 0 34px rgba(180,144,255,.42),0 4px 0 rgba(122,77,219,.2)}
-.art-title::after{content:"";display:block;width:min(100%,560px);height:4px;border-radius:99px;
+.quote .l2:empty{display:none}
+.quote::after{content:"";display:block;width:min(100%,560px);height:4px;border-radius:99px;
   margin-top:16px;background:linear-gradient(90deg,var(--pink),var(--purple) 48%,var(--cyan));opacity:.85}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:30px;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
-.stat span{font-size:11px;color:var(--dim)}
-body.zen .stats{display:none}
 /* 卡片 */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .repo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;
@@ -243,12 +227,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   :root{--fs:14px}
   .wrap{padding:0 16px}
   .grid,.cols,.contact,.rec-grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
   header{padding-top:44px}
   nav .wrap{min-height:54px;gap:12px}
   .crumb{display:none}
   nav .links{gap:12px}
   .repo,.panel{padding:17px}
-  .readpanel{right:12px;top:64px;width:calc(100% - 24px);max-width:280px}
   .search{max-width:none}
 }

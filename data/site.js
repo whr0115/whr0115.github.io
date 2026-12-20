@@ -175,7 +175,7 @@ window.SITE = {
       "badge": "权限工具箱",
       "tone": "orange",
       "url": "https://nekotype.top/starlight/",
-      "desc": "Yukstarlight 的另一款作品（与 NekoType 同一开发者），Android 系统级权限工具箱 v1.60，源码在 GitHub 的 Yukstarlight/guang-lab，GPL-3.0。所有操作都是 shell 直写：不弹设置页、不做模拟点击、不依赖无障碍。一条脚本里把权限配齐（pm grant + AppOps + 无障碍 / 通知使用权 / 设备管理员 / 电池白名单），写完还回读系统真值判定成败；也能冻结卸载应用并一键装回、强停清数据、随手跑 shell。三条通道自动降级：Shizuku、Android 11+ 无线调试 ADB（本机 SPAKE2 配对，免 Root 免电脑）、Root，minSdk 26。主下载走 GitHub Release 直链，官网附 SHA-256 校验值。官网页眉写着「科技不再是高高在上，而是服务于人民」，也是本站标题的出处。",
+      "desc": "Yukstarlight 的另一款作品（与 NekoType 同一开发者），Android 系统级权限工具箱 v1.60，源码在 GitHub 的 Yukstarlight/guang-lab，GPL-3.0。所有操作都是 shell 直写：不弹设置页、不做模拟点击、不依赖无障碍。一条脚本里把权限配齐（pm grant + AppOps + 无障碍 / 通知使用权 / 设备管理员 / 电池白名单），写完还回读系统真值判定成败；也能冻结卸载应用并一键装回、强停清数据、随手跑 shell。三条通道自动降级：Shizuku、Android 11+ 无线调试 ADB（本机 SPAKE2 配对，免 Root 免电脑）、Root，minSdk 26。主下载走 GitHub Release 直链，官网附 SHA-256 校验值。官网页眉写着「科技不再是高高在上，而是服务于人民」。",
       "extra": "官网 nekotype.top/starlight/ · GitHub: Yukstarlight/guang-lab · GPL-3.0 · v1.60"
     },
     {
