@@ -1,0 +1,39 @@
+name: 部署到 Cloudflare Pages
+
+# 触发条件：
+# - push 到 main（你手动改文件、或在网页编辑后提交）
+# - 每 6 小时 47 分定时部署（在快照刷新之后，保证快照更新也能同步）
+# - 手动点击运行
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '47 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 排除不需要上线的文件：
+      # - CNAME 会导致 Cloudflare Pages 站点 500，必须删掉
+      # - .github / scripts / README / LICENSE 不属于站点内容
+      - name: 清理不部署的文件
+        run: |
+          rm -f CNAME README.md LICENSE
+          rm -rf .github scripts
+
+      - name: 部署到 Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: d28d7c76a48eec4dbecb34d3e177ab15
+        run: |
+          npm install -g wrangler
+          npx wrangler pages deploy . --project-name=111240-xyz --branch=main
