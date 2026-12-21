@@ -265,7 +265,7 @@ window.SITE = {
     "应用与工具"
   ],
   "meta": {
-    "total": 10,
+    "total": 9,
     "duplicate": 4,
     "only": 2,
     "langCount": 19,
@@ -273,7 +273,7 @@ window.SITE = {
   },
   "stats": [
     {
-      "to": 10,
+      "to": 9,
       "label": "收录项目 · 已去重"
     },
     {
@@ -463,44 +463,12 @@ window.SITE = {
       "repo": "whr0115/PocketVM",
       "hasApk": true,
       "related": [
-        "pocketvm-vnc-viewer",
         "axeron-manager"
       ],
       "mirrors": [],
       "giteeRelease": null,
       "giteeTag": null,
       "sortPushed": 1797257860,
-      "sortLicense": "GPL-3.0"
-    },
-    {
-      "name": "pocketvm-vnc-viewer",
-      "platform": "all",
-      "group": "系统与容器",
-      "badge": "配套组件",
-      "tone": "green",
-      "description": "Android 端本机回环的 VNC Viewer，接 PRoot 容器里 Xvfb 起的桌面。架构参考 Termux / ZeroTermux 的 PTY + PRoot + Profile 分层，传输层用 noVNC 那套 websockify 桥接。使用 aarch64。",
-      "highlight": "PocketVM 的本机回环 VNC Viewer：容器里 Xvfb 起桌面，用 noVNC 的 websockify 桥接，全程只走 127.0.0.1，不碰局域网与公网。",
-      "topics": [],
-      "lang": "JavaScript",
-      "license": "GPL-3.0",
-      "files": 6,
-      "branches": 1,
-      "stars": 0,
-      "pushed": "2026-12-14T14:17:02Z",
-      "url": "https://github.com/whr0115/pocketvm-vnc-viewer",
-      "readme": "# PocketVM 本机回环 VNC Viewer 真桌面路线：Linux 侧起 X 桌面 + VNC 服务端，安卓本机用浏览器当 Viewer， 全程只走 `127.0.0.1`，不碰局域网/公网。 ## 为什么这样搭 PRoot **不隔离网络命名空间**，容器里 VNC 监听的 `127.0.0.1` 就是本机的 `127.0.0.1`；`桌面 / VNC`、`start-desktop.sh`、`DESKTOP=minimal",
-      "defaultBranch": "main",
-      "size": 193,
-      "repo": null,
-      "hasApk": false,
-      "related": [
-        "PocketVM",
-        "axeron-manager"
-      ],
-      "mirrors": [],
-      "giteeRelease": null,
-      "giteeTag": null,
-      "sortPushed": 1797257822,
       "sortLicense": "GPL-3.0"
     },
     {
@@ -525,8 +493,7 @@ window.SITE = {
       "repo": "whr0115/axeron-manager",
       "hasApk": true,
       "related": [
-        "PocketVM",
-        "pocketvm-vnc-viewer"
+        "PocketVM"
       ],
       "mirrors": [],
       "giteeRelease": null,
@@ -556,8 +523,7 @@ window.SITE = {
       "repo": null,
       "hasApk": false,
       "related": [
-        "dsh-cyrene-aurora",
-        "pocketvm-vnc-viewer"
+        "dsh-cyrene-aurora"
       ],
       "mirrors": [
         {
@@ -598,8 +564,7 @@ window.SITE = {
       "repo": null,
       "hasApk": false,
       "related": [
-        "agent-purge",
-        "pocketvm-vnc-viewer"
+        "agent-purge"
       ],
       "mirrors": [
         {
@@ -678,11 +643,11 @@ window.SITE = {
   "langDist": [
     [
       "JavaScript",
-      10
+      9
     ],
     [
       "HTML",
-      9
+      8
     ],
     [
       "CSS",
@@ -697,10 +662,6 @@ window.SITE = {
       5
     ],
     [
-      "Shell",
-      5
-    ],
-    [
       "Kotlin",
       4
     ],
@@ -711,12 +672,16 @@ window.SITE = {
     [
       "Java",
       4
+    ],
+    [
+      "Shell",
+      4
     ]
   ],
   "licenses": [
     [
       "GPL-3.0",
-      6
+      5
     ],
     [
       "MIT",
@@ -743,5 +708,5 @@ window.SITE = {
     "Java": "#b07219",
     "HTML": "#e34c26"
   },
-  "langNote": "主语言最高频：JavaScript。单仓库体量最大的是 folia（7045 个文件、30 个分支），最小的是 pocketvm-vnc-viewer（6 个文件）。"
+  "langNote": "主语言最高频：JavaScript。单仓库体量最大的是 folia（7045 个文件、30 个分支）。"
 };
