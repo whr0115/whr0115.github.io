@@ -30,6 +30,21 @@ jobs:
           rm -f CNAME README.md LICENSE
           rm -rf .github scripts
 
+      # 用 commit SHA 给静态资源加版本号，浏览器不会再读 4 小时前的旧缓存
+      - name: 给静态资源加版本号防缓存
+        env:
+          DEPLOY_VER: ${{ github.sha }}
+        run: |
+          python3 - << 'PYEOF'
+          import re, os
+          sha = os.environ["DEPLOY_VER"][:12]
+          s = open("index.html", encoding="utf-8").read()
+          pat = r'((?:src|href)=")((?:assets|data)/[^"]+?\.(?:js|css|svg))(?:\?[^"]*)?(")'
+          s2 = re.sub(pat, lambda m: m.group(1) + m.group(2) + "?v=" + sha + m.group(3), s)
+          open("index.html", "w", encoding="utf-8").write(s2)
+          print("已给", len(re.findall(pat, s)), "处资源加版本号 v=" + sha)
+          PYEOF
+
       - name: 部署到 Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
