@@ -9,11 +9,13 @@
 | `index.html` | 页面结构，不含内联样式与脚本 |
 | `assets/css/style.css` | 全站样式、明暗主题、响应式、动效 |
 | `assets/js/main.js` | 渲染卡片、主题/简洁模式、筛选排序搜索、进度条 |
-| `assets/js/releases.js` | **实时查询最新 Release，生成「下载最新版」按钮** |
+| `assets/js/releases.js` | **实时查询最新 Release，生成「下载最新版」按钮**（本站仓库卡片） |
+| `assets/js/rec-releases.js` | **实时查询最新 Release，生成「下载最新版」按钮**（作者推荐卡片） |
 | `assets/js/download-route.js` | 选择下载线路：实测加速线路首字节延迟、自动选最快、官方直连兜底 |
 | `assets/js/hitokoto.js` | 标题一言：中文过滤、科技主题加权、两行字号自适应 |
 | `data/site.js` | 仓库卡片文案、分组、语言/许可证分布、**作者推荐条目**等配置（JSON 赋值） |
-| `data/releases.js` | 下载链接快照，由工作流自动刷新（JSON 赋值） |
+| `data/releases.js` | 本站仓库下载链接快照，由工作流自动刷新（JSON 赋值） |
+| `data/rec-snapshots.js` | 作者推荐项目的下载链接快照（JSON 赋值） |
 | `assets/icons/` | 联系区与 favicon 使用的官方品牌图标（SVG） |
 | `scripts/update_snapshots.py` | 快照刷新脚本 |
 | `.github/workflows/refresh-snapshots.yml` | 每 6 小时 / 手动刷新快照 |
@@ -45,6 +47,20 @@
 面板明示「加速线路由第三方社区提供，无法保证文件未被修改」——在意完整性请用官方直连。线路清单写在 `assets/js/download-route.js` 的 `ROUTES` 数组，增删一条只改这里。
 
 「作者推荐」区块的内容同样在 `data/site.js` 的 `recommend` 数组里，每条含 `name` / `kind` / `badge` / `tone` / `url` / `desc` / `extra`，加一条即可自动多一张卡片。
+
+## 作者推荐里的下载与链接
+
+有 GitHub Release 通道的推荐项可带 `repo` 字段（GitHub 全名）。`rec-releases.js` 每次打开页面查 `/releases/latest`，按以下规则挑 APK 后生成「下载最新版」按钮：
+
+1. 只要 `.apk` 资产，按架构分档：`arm64` / `aarch64` / `arm64-v8a` 优先，其次无架构标记的通用包，`x86` / `x86_64` / `armeabi-v7a` 最后；
+2. 同档内排除 `testkey` / `debug` 包（若排除后仍有候选）；
+3. 剩下的取体积最小的，避免选到 2 GB 的容器镜像包。
+
+按钮点击后仍交给 `download-route.js` 的线路面板，与本站仓库卡片共用一套逻辑。查询失败依次回落到本机缓存与 `data/rec-snapshots.js` 快照。
+
+当前 13 个 `repo` 里，11 个有 APK 资产（含「光 · 实验室」这条闭源应用，更新通道在 `Yukstarlight/guang-lab`）；`happycola233/tchMaterial-parser` 与 `chthollyphile/folia-major` 只发桌面端二进制/dmg/zip，没有 APK，改用 `releaseUrl` 显示「前往 Releases」。其余闭源官网的下载按钮多为脚本渲染、没有可核验的稳定直链或公开版本 API，因此未挂「实时最新版」按钮，只保留官网入口。
+
+`links` 字段用于一张卡片放多个平级链接：莫老师的附件表同时列出 B 站个人空间（`space.bilibili.com/1995424953`）与附件表网页。有 `links` 的卡片不再整卡跳转，底部渲染成独立的小胶囊链接。
 
 ## 全部仓库的收录口径
 

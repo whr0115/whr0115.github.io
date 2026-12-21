@@ -98,17 +98,27 @@
     if (!rgs.length) rgs = Array.from(new Set(recs.map(function (r) { return r.group || '推荐'; })));
     recArea.innerHTML = rgs.map(function (g) {
       var body = recs.filter(function (r) { return (r.group || '推荐') === g; }).map(function (r, i) {
-        var inner = '<div class="rt"><span class="kind">' + esc(r.kind) + '</span>' +
+        var links = r.links || (r.url
+          ? [{ label: r.kind === 'GitHub' ? '打开仓库' : '打开链接', url: r.url }] : []);
+        var linkHtml = links.map(function (x) {
+          return '<a class="rec-link" href="' + esc(x.url) + '" target="_blank" rel="noopener">' +
+            esc(x.label) + ' →</a>';
+        }).join('');
+        if (!linkHtml) linkHtml = '<span class="rec-link todo">待补官方链接</span>';
+        var relHtml = r.releaseUrl
+          ? '<a class="rec-rel" href="' + esc(r.releaseUrl) + '" target="_blank" rel="noopener">前往 Releases →</a>' : '';
+        var dlHtml = r.repo
+          ? '<div class="rec-dl-slot" data-repo="' + esc(r.repo) + '"><span class="rec-dl-pending">检查最新版…</span></div>' : '';
+        var cls = 'rec reveal pop' + (links.length ? '' : ' rec-todo');
+        return '<div class="' + cls + '" data-d="' + (i % 8) * 70 + '">' +
+          '<div class="rt"><span class="kind">' + esc(r.kind) + '</span>' +
           '<span class="badge ' + esc(r.tone) + '">' + esc(r.badge) + '</span></div>' +
           '<h4 class="name">' + esc(r.name) + '</h4>' +
           '<p class="desc">' + esc(r.desc) + '</p>' +
           (r.extra ? '<p class="extra">' + esc(r.extra) + '</p>' : '') +
-          '<span class="go">' + (r.url ? '打开链接 →' : '待补官方链接') + '</span>';
-        var cls = 'rec reveal pop' + (r.url ? '' : ' rec-todo');
-        var open = r.url
-          ? '<a class="' + cls + '" data-d="' + (i % 8) * 70 + '" href="' + esc(r.url) + '" target="_blank" rel="noopener">'
-          : '<div class="' + cls + '" data-d="' + (i % 8) * 70 + '">';
-        return open + inner + (r.url ? '</a>' : '</div>');
+          dlHtml + relHtml +
+          '<div class="rec-links">' + linkHtml + '</div>' +
+          '</div>';
       }).join('');
       return '<h3 class="group">' + esc(g) + '</h3><div class="rec-grid">' + body + '</div>';
     }).join('');

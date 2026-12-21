@@ -290,3 +290,20 @@ html[data-theme="light"] .rt-main{color:#fff}
   border-bottom:1px dotted var(--line);padding-bottom:2px;text-decoration:none!important}
 .rt-direct:hover{color:var(--cyan)}
 @media(prefers-reduced-motion:reduce){.rt-panel{animation:none}}
+
+/* ===== 作者推荐：多链接 / 实时下载 ===== */
+.rec-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rec-link{display:inline-flex;align-items:center;font-size:11.5px;font-weight:650;color:var(--cyan);
+  border:1px solid rgba(111,227,224,.32);background:rgba(111,227,224,.07);
+  border-radius:999px;padding:6px 12px;text-decoration:none!important;transition:.2s}
+.rec-link:hover{color:var(--txt);border-color:var(--purple);background:rgba(180,144,255,.14);transform:translateY(-1px)}
+.rec-link.todo{color:var(--dim);border:1px dashed var(--line);background:transparent;cursor:default}
+.rec-link.todo:hover{transform:none}
+.rec-rel{display:inline-block;margin-top:10px;font-size:11.5px;color:var(--sub);
+  border-bottom:1px dotted var(--line);text-decoration:none!important}
+.rec-rel:hover{color:var(--cyan);text-decoration:none!important}
+.rec-dl-slot{margin-top:10px}
+.rec-dl-slot:empty{display:none}
+.rec-dl{font-size:12px!important;padding:9px 10px!important;border-radius:10px!important}
+.rec-dl-pending,.rec-dl-hint{display:block;font-size:10.5px;color:var(--dim);text-align:center;margin:0}
+.rec-dl-hint{margin-top:6px}

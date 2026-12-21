@@ -7,6 +7,16 @@ window.SITE = {
       "badge": "B站UP主",
       "tone": "orange",
       "url": "https://xn--ghqy5t5uf651b82d.com/#/",
+      "links": [
+        {
+          "label": "哔哩哔哩 · 在下莫老师",
+          "url": "https://space.bilibili.com/1995424953/"
+        },
+        {
+          "label": "莫老师的附件表 · 网页",
+          "url": "https://xn--ghqy5t5uf651b82d.com/#/"
+        }
+      ],
       "desc": "B站UP主「在下莫老师」的视频附件总表。把 EP01 起每期视频里提到的工具、网站、固件与网盘链接合并成一张可搜索的长表，打开一个网页就能查全部附件；站点标注 @2022-2026、蜀ICP备2024089908号-1，并声明资源仅供学习交流。"
     },
     {
@@ -25,6 +35,7 @@ window.SITE = {
       "badge": "终端基石",
       "tone": "cyan",
       "url": "https://github.com/termux/termux-app",
+      "repo": "termux/termux-app",
       "desc": "Android 上的终端模拟器，可通过大量软件包扩展成完整的 Linux 命令行环境。Java 编写，6.7 万 Star，最新 v0.118.3，主分发渠道为 F-Droid。是 ZeroTermux、PRoot 容器与各类安卓 Linux 方案共同的地基。",
       "extra": "Java · 67106 Star · v0.118.3 · F-Droid 分发"
     },
@@ -35,6 +46,7 @@ window.SITE = {
       "badge": "Termux 增强",
       "tone": "purple",
       "url": "https://github.com/hanxinhao000/ZeroTermux",
+      "repo": "hanxinhao000/ZeroTermux",
       "desc": "Termux 的中文增强定制版，在原生终端之上补齐了镜像切换、常用工具与更友好的初始化体验，README 里附有交流群信息。Java 编写，3.2 千 Star，最新 ZeroTermux-0.118.3.64。与本站收录的 PocketVM、终端类项目属于同一条技术脉络。",
       "extra": "Java · 3198 Star · ZeroTermux-0.118.3.64"
     },
@@ -45,6 +57,8 @@ window.SITE = {
       "badge": "课本下载",
       "tone": "blue",
       "url": "https://github.com/happycola233/tchMaterial-parser",
+      "repo": "happycola233/tchMaterial-parser",
+      "releaseUrl": "https://github.com/happycola233/tchMaterial-parser/releases",
       "desc": "国家中小学智慧教育平台电子课本下载工具：一键解析并批量下载电子课本 PDF，自动命名、自动添加书签，开箱即用。Python 编写，MIT 许可，8.1 千 Star，最新 v4.4，仓库主页链到 B 站介绍视频。",
       "extra": "Python · MIT · 8142 Star · v4.4"
     },
@@ -55,6 +69,8 @@ window.SITE = {
       "badge": "Folia 上游",
       "tone": "pink",
       "url": "https://github.com/chthollyphile/folia-major",
+      "repo": "chthollyphile/folia-major",
+      "releaseUrl": "https://github.com/chthollyphile/folia-major/releases",
       "desc": "专注绚丽歌词动画效果的本地音乐 / Navidrome / 第三方多平台在线音乐播放器，也就是本站 folia 维护分支的上游本体。TypeScript + React，AGPL-3.0，1.46 万 Star，最新 v0.8.4，另有官网与 PWA / Vercel 部署支持。",
       "extra": "TypeScript · AGPL-3.0 · 14608 Star · v0.8.4"
     },
@@ -65,6 +81,7 @@ window.SITE = {
       "badge": "DSH 安卓壳",
       "tone": "purple",
       "url": "https://github.com/kelai141/dsh-mobile-apk",
+      "repo": "kelai141/dsh-mobile-apk",
       "desc": "DeepSeek Harness 的安卓壳 APK：WebView UI + 内嵌 Termux 运行时快照，解压即跑，为 dsh 在手机本地运行设计的高性能方案。Kotlin 编写，MIT 许可，1.2 千 Star，最新 v0.15.0-preview。与本站的「昔涟·拾光」主题同属 dsh 插件生态。",
       "extra": "Kotlin · MIT · 1217 Star · v0.15.0-preview"
     },
@@ -75,6 +92,7 @@ window.SITE = {
       "badge": "下载器",
       "tone": "green",
       "url": "https://github.com/GopeedLab/gopeed",
+      "repo": "GopeedLab/gopeed",
       "desc": "现代高速下载管理器，支持 HTTP、BitTorrent、Magnet、HLS(m3u8)、FTP 与 ed2k。Go + Flutter 打造的跨平台方案，覆盖 Windows / macOS / Linux / Android / iOS，GPL-3.0，3 万 Star，最新 v2.0.0，官网 gopeed.com。",
       "extra": "Go + Flutter · GPL-3.0 · 29975 Star · v2.0.0"
     },
@@ -85,6 +103,7 @@ window.SITE = {
       "badge": "原名小小电脑",
       "tone": "cyan",
       "url": "https://github.com/Cateners/tiny_container",
+      "repo": "Cateners/tiny_container",
       "desc": "「小小电脑」现名「小小容器」（Tiny Container）：在安卓手机 / 平板上点一下就跑起带桌面环境的 Debian 13，约 5 分钟初始化后直接进桌面，常用软件点一下自动装。面向普通用户，也内置终端与丰富的容器配置，容器与配置可自由分享；内置 AVNC 与 Termux:X11 前端、音频与麦克风转发、virglrenderer / turnip+zink 图形加速，音频与 VNC 走 unix socket 不经网络栈。Kotlin 编写，GPL-3.0，4.5 千 Star，最新 v4.2.2。基于 PRoot，与本站 PocketVM 同属安卓 Linux 容器一脉。",
       "extra": "Kotlin · GPL-3.0 · 4497 Star · v4.2.2"
     },
@@ -95,6 +114,7 @@ window.SITE = {
       "badge": "权限基石",
       "tone": "cyan",
       "url": "https://github.com/RikkaApps/Shizuku",
+      "repo": "RikkaApps/Shizuku",
       "desc": "让普通 App 借 ADB / Root 权限直接调用系统 API：启动一个由 adb 或 root 拉起的 Java 进程，应用通过 binder 与它通信，免 Root 也能用上原本要系统签名才有的能力。Kotlin 编写，Apache-2.0，3.7 万 Star，最新 v13.6.0。本站 axeron-manager、March7th 二改与一众推荐工具都建立在它的权限模型之上。",
       "extra": "Kotlin · Apache-2.0 · 36773 Star · v13.6.0"
     },
@@ -105,6 +125,7 @@ window.SITE = {
       "badge": "DeviceOwner",
       "tone": "purple",
       "url": "https://github.com/iamr0s/Dhizuku",
+      "repo": "iamr0s/Dhizuku",
       "desc": "参考 Shizuku 思路、把设备所有者（DeviceOwner）权限分享给其他应用的工具。通常一份 DeviceOwner 只能给一个 App，Dhizuku 充当权限中介，让多个应用同时借用；支持 Shizuku / 二维码等激活方式，另有 Dhizuku-API 供开发者接入。Kotlin 编写，GPL-3.0，5 千 Star，最新 v2.13.1，F-Droid 分发。",
       "extra": "Kotlin · GPL-3.0 · 5013 Star · v2.13.1"
     },
@@ -115,6 +136,7 @@ window.SITE = {
       "badge": "APK 逆向",
       "tone": "blue",
       "url": "https://github.com/Maximoff/Apktool-M-updates",
+      "repo": "Maximoff/Apktool-M-updates",
       "desc": "Apktool M 的官方更新通道仓库（主程序本身闭源）：作者 Maximoff 在这里发布版本更新，另有 Maximoff/Apktool-M-translations 存放本地化文件。Apktool M 是安卓端直接反编译 / 回编译 APK 的工具，支持 smali、资源与清单编辑，常和 MT 管理器搭配做手机端逆向。Python 编写，476 Star，最新 2.4.0-261211。",
       "extra": "Python · 476 Star · 2.4.0-261211 · 主程序闭源"
     },
@@ -125,6 +147,7 @@ window.SITE = {
       "badge": "文本改写",
       "tone": "pink",
       "url": "https://github.com/Yukstarlight/NekoType",
+      "repo": "Yukstarlight/NekoType",
       "desc": "安卓系统级文本改写工具：悬浮球 / 篡改键盘 / 断句追加 / 摇一摇四种模式，前缀、后缀、随机尾缀与文本替换一键改写并发送；走 Shizuku / Root 通道，完全离线、无网络权限。Kotlin 编写，GPL-3.0，42 Star，另有 NekoType-web 官网源码。",
       "extra": "Kotlin · GPL-3.0 · 42 Star · 完全离线"
     },
@@ -175,7 +198,8 @@ window.SITE = {
       "badge": "权限工具箱",
       "tone": "orange",
       "url": "https://nekotype.top/starlight/",
-      "desc": "Yukstarlight 的另一款作品（与 NekoType 同一开发者），Android 系统级权限工具箱 v1.60，源码在 GitHub 的 Yukstarlight/guang-lab，GPL-3.0。所有操作都是 shell 直写：不弹设置页、不做模拟点击、不依赖无障碍。一条脚本里把权限配齐（pm grant + AppOps + 无障碍 / 通知使用权 / 设备管理员 / 电池白名单），写完还回读系统真值判定成败；也能冻结卸载应用并一键装回、强停清数据、随手跑 shell。三条通道自动降级：Shizuku、Android 11+ 无线调试 ADB（本机 SPAKE2 配对，免 Root 免电脑）、Root，minSdk 26。主下载走 GitHub Release 直链，官网附 SHA-256 校验值。官网页眉写着「科技不再是高高在上，而是服务于人民」。",
+      "repo": "Yukstarlight/guang-lab",
+      "desc": "Yukstarlight 的另一款作品（与 NekoType 同一开发者），Android 系统级权限工具箱 v1.60，源码在 GitHub 的 Yukstarlight/guang-lab，GPL-3.0。所有操作都是 shell 直写：不弹设置页、不做模拟点击、不依赖无障碍。一条脚本里把权限配齐（pm grant + AppOps + 无障碍 / 通知使用权 / 设备管理员 / 电池白名单），写完还回读系统真值判定成败；也能冻结卸载应用并一键装回、强停清数据、随手跑 shell。三条通道自动降级：Shizuku、Android 11+ 无线调试 ADB（本机 SPAKE2 配对，免 Root 免电脑）、Root，minSdk 26。主下载走 GitHub Release 直链，官网附 SHA-256 校验值。官网页眉写着「科技不再是高高在上，而是服务于人民」，也是本站标题的出处。",
       "extra": "官网 nekotype.top/starlight/ · GitHub: Yukstarlight/guang-lab · GPL-3.0 · v1.60"
     },
     {
@@ -185,6 +209,7 @@ window.SITE = {
       "badge": "ADB 助手",
       "tone": "blue",
       "url": "https://github.com/sky22333/skyadb",
+      "repo": "sky22333/skyadb",
       "desc": "跑在安卓手机上的 ADB 管理工具，通过 WiFi ADB / 无线调试或 USB OTG 去管理手机、平板、电视与盒子。功能很全——无线调试配对与最近设备、OTG 连 ADB/Fastboot、局域网发现与网段扫描、应用列表与启停卸载、本地/在线 APK 安装、文件互传与管理、截图、系统日志、模拟按键与虚拟遥控器、屏幕镜像、Shell 命令，还能接 OpenAI 兼容模型用 AI 操作设备。Kotlin + Jetpack Compose + Miuix，走 Shizuku 生态，GPL-3.0，853 Star，最新 v1.2.4。",
       "extra": "Kotlin · GPL-3.0 · 853 Star · v1.2.4"
     },
