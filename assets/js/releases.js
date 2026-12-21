@@ -18,9 +18,9 @@
     return n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
   }
   function btn(info, ghost) {
-    return '<a class="dl' + (ghost ? ' ghost' : '') + '" href="' + esc(info.url) +
-      '" target="_blank" rel="noopener"' + (ghost ? '' : ' download') + '>↓ 下载最新版 <small>' +
-      esc(info.tag || '') + (info.size ? ' · ' + human(info.size) : '') + '</small></a>';
+    return '<button type="button" class="dl' + (ghost ? ' ghost' : '') + '" data-route="' +
+      esc(JSON.stringify(info)) + '">↓ 下载最新版 <small>' +
+      esc(info.tag || '') + (info.size ? ' · ' + human(info.size) : '') + '</small></button>';
   }
   function ghost(el) {
     var g = el.getAttribute('data-gitee');

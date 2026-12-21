@@ -10,6 +10,7 @@
 | `assets/css/style.css` | 全站样式、明暗主题、响应式、动效 |
 | `assets/js/main.js` | 渲染卡片、主题/简洁模式、筛选排序搜索、进度条 |
 | `assets/js/releases.js` | **实时查询最新 Release，生成「下载最新版」按钮** |
+| `assets/js/download-route.js` | 选择下载线路：实测加速线路首字节延迟、自动选最快、官方直连兜底 |
 | `assets/js/hitokoto.js` | 标题一言：中文过滤、科技主题加权、两行字号自适应 |
 | `data/site.js` | 仓库卡片文案、分组、语言/许可证分布、**作者推荐条目**等配置（JSON 赋值） |
 | `data/releases.js` | 下载链接快照，由工作流自动刷新（JSON 赋值） |
@@ -27,6 +28,21 @@
 4. 页面上的「↻ 检查更新」可强制重新查询。
 
 只有**新增/移除一个会发 APK 的仓库**时，才需要在 `data/site.js` 里改 `repo` 字段（或重新跑 `build_data.py`）。
+
+## 选择下载线路
+
+点击「下载最新版」不再直接下载，而是弹出线路面板，实测以下 4 条公共加速线路的首字节延迟：
+
+| 名称 | 域名 | 形态 |
+| --- | --- | --- |
+| GH Proxy | `gh-proxy.org` | `https://gh-proxy.org/` + 原始 GitHub 附件地址 |
+| GH Proxy.com | `gh-proxy.com` | `https://gh-proxy.com/` + 原始地址 |
+| GH Proxy EdgeOne | `edgeone.gh-proxy.org` | `https://edgeone.gh-proxy.org/` + 原始地址 |
+| GH Fast | `ghfast.top` | `https://ghfast.top/` + 原始地址 |
+
+这些都是「路径前缀式」镜像，拼接规则一致；gh-proxy.com 官方自 2025-11-13 起把业务域名迁到 gh-proxy.org，EdgeOne 是其子加速节点。测速从浏览器发起 `mode:'no-cors'` 请求，响应头一到就 `AbortController.abort()`，只读开头、不下载完整 APK，超时 6.5 秒判为失败。结果按延迟排序、自动选最快并标「最快」，失败线路隐藏并计数；可手动改选、「重新测速」或「开始下载 · N ms」。全部线路不可用时会禁用主按钮，但「改用 GitHub 官方直连」始终可用，并在新标签打开。
+
+面板明示「加速线路由第三方社区提供，无法保证文件未被修改」——在意完整性请用官方直连。线路清单写在 `assets/js/download-route.js` 的 `ROUTES` 数组，增删一条只改这里。
 
 「作者推荐」区块的内容同样在 `data/site.js` 的 `recommend` 数组里，每条含 `name` / `kind` / `badge` / `tone` / `url` / `desc` / `extra`，加一条即可自动多一张卡片。
 
