@@ -1,12 +1,12 @@
 window.RELEASE_SNAPSHOTS = {
-  "generatedAt": "2026-12-22T00:37:13Z",
+  "generatedAt": "2026-12-22T14:02:09Z",
   "repos": {
     "whr0115/March7thAssistant-Android": {
-      "tag": "v2027.2.10",
-      "name": "March7thAssistant_android.apk",
-      "url": "https://github.com/whr0115/March7thAssistant-Android/releases/download/v2027.2.10/March7thAssistant_android.apk",
-      "size": 173973405,
-      "published": "2026-12-15T13:03:03Z"
+      "tag": "v2027.3.0",
+      "name": "app-debug.apk",
+      "url": "https://github.com/whr0115/March7thAssistant-Android/releases/download/v2027.3.0/app-debug.apk",
+      "size": 204415116,
+      "published": "2026-12-22T13:58:23Z"
     },
     "whr0115/PocketVM": {
       "tag": "v0.2.6",
