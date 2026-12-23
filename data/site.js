@@ -364,7 +364,7 @@ window.SITE = {
       "repo": "whr0115/folia",
       "hasApk": true,
       "related": [
-        "March7thAssistant-Android",
+        "三月七小助手",
         "moongazer-mobile"
       ],
       "mirrors": [
@@ -385,7 +385,7 @@ window.SITE = {
       "sortLicense": "AGPL-3.0"
     },
     {
-      "name": "March7thAssistant-Android",
+      "name": "三月七小助手",
       "platform": "all",
       "group": "安卓应用",
       "badge": "非官方二改",
@@ -458,7 +458,7 @@ window.SITE = {
       "hasApk": true,
       "related": [
         "folia",
-        "March7thAssistant-Android"
+        "三月七小助手"
       ],
       "mirrors": [],
       "giteeRelease": null,
