@@ -1,5 +1,5 @@
 window.RELEASE_SNAPSHOTS = {
-  "generatedAt": "2026-12-25T13:48:46Z",
+  "generatedAt": "2026-12-25T22:56:07Z",
   "repos": {
     "whr0115/March7thAssistant-Android": {
       "tag": "v2027.3.0",
@@ -22,19 +22,19 @@ window.RELEASE_SNAPSHOTS = {
       "size": 35572619,
       "published": "2026-12-14T14:19:06Z"
     },
-    "whr0115/folia": {
-      "tag": "v0.7.29.18",
-      "name": "folia-0.7.29.18-a77b912-release-signed.apk",
-      "url": "https://github.com/whr0115/folia/releases/download/v0.7.29.18/folia-0.7.29.18-a77b912-release-signed.apk",
-      "size": 168974064,
-      "published": "2026-12-24T16:15:08Z"
-    },
     "whr0115/moongazer-mobile": {
       "tag": "apk-v29",
       "name": "moongazer-mobile-v29.apk",
       "url": "https://github.com/whr0115/moongazer-mobile/releases/download/apk-v29/moongazer-mobile-v29.apk",
       "size": 579477,
       "published": "2026-12-14T14:15:13Z"
+    },
+    "whr0115/folia": {
+      "tag": "v0.7.29.18",
+      "name": "folia-0.7.29.18-a77b912-release-signed.apk",
+      "url": "https://github.com/whr0115/folia/releases/download/v0.7.29.18/folia-0.7.29.18-a77b912-release-signed.apk",
+      "size": 168974064,
+      "published": "2026-12-24T16:15:08Z"
     }
   }
 };
