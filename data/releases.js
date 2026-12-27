@@ -8,13 +8,6 @@ window.RELEASE_SNAPSHOTS = {
       "size": 166481297,
       "published": "2026-12-22T13:58:23Z"
     },
-    "whr0115/PocketVM": {
-      "tag": "v0.2.6",
-      "name": "PocketVM-v0.2.6-debug.apk",
-      "url": "https://github.com/whr0115/PocketVM/releases/download/v0.2.6/PocketVM-v0.2.6-debug.apk",
-      "size": 1551426,
-      "published": "2026-12-11T15:21:06Z"
-    },
     "whr0115/axeron-manager": {
       "tag": "debug-9024563c3f24",
       "name": "Axeron-debug.apk",
@@ -22,19 +15,19 @@ window.RELEASE_SNAPSHOTS = {
       "size": 35572619,
       "published": "2026-12-14T14:19:06Z"
     },
-    "whr0115/moongazer-mobile": {
-      "tag": "apk-v29",
-      "name": "moongazer-mobile-v29.apk",
-      "url": "https://github.com/whr0115/moongazer-mobile/releases/download/apk-v29/moongazer-mobile-v29.apk",
-      "size": 579477,
-      "published": "2026-12-14T14:15:13Z"
-    },
     "whr0115/folia": {
       "tag": "v0.7.29.18",
       "name": "folia-0.7.29.18-a77b912-release-signed.apk",
       "url": "https://github.com/whr0115/folia/releases/download/v0.7.29.18/folia-0.7.29.18-a77b912-release-signed.apk",
       "size": 168974064,
       "published": "2026-12-24T16:15:08Z"
+    },
+    "whr0115/FufuLauncher-Android": {
+      "tag": "v0.1.2-android",
+      "name": "FufuLauncher-Android-v0.1.2.apk",
+      "url": "https://github.com/whr0115/FufuLauncher-Android/releases/download/v0.1.2-android/FufuLauncher-Android-v0.1.2.apk",
+      "size": 38651520,
+      "published": "2026-12-27T13:17:02Z"
     }
   }
 };
