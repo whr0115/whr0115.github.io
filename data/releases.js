@@ -1,6 +1,13 @@
 window.RELEASE_SNAPSHOTS = {
-  "generatedAt": "2026-12-27T13:18:49Z",
+  "generatedAt": "2026-12-27T22:16:55Z",
   "repos": {
+    "whr0115/FufuLauncher-Android": {
+      "tag": "v0.1.5-android",
+      "name": "FufuLauncher-Android-v0.1.5.apk",
+      "url": "https://github.com/whr0115/FufuLauncher-Android/releases/download/v0.1.5-android/FufuLauncher-Android-v0.1.5.apk",
+      "size": 38667904,
+      "published": "2026-12-27T13:47:16Z"
+    },
     "whr0115/March7thAssistant-Android": {
       "tag": "v2027.3.0",
       "name": "March7thAssistant_android.apk",
@@ -21,13 +28,6 @@ window.RELEASE_SNAPSHOTS = {
       "url": "https://github.com/whr0115/folia/releases/download/v0.7.29.18/folia-0.7.29.18-a77b912-release-signed.apk",
       "size": 168974064,
       "published": "2026-12-24T16:15:08Z"
-    },
-    "whr0115/FufuLauncher-Android": {
-      "tag": "v0.1.2-android",
-      "name": "FufuLauncher-Android-v0.1.2.apk",
-      "url": "https://github.com/whr0115/FufuLauncher-Android/releases/download/v0.1.2-android/FufuLauncher-Android-v0.1.2.apk",
-      "size": 38651520,
-      "published": "2026-12-27T13:17:02Z"
     }
   }
 };
