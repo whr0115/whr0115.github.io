@@ -47,7 +47,7 @@ window.SITE = {
       "tone": "purple",
       "url": "https://github.com/hanxinhao000/ZeroTermux",
       "repo": "hanxinhao000/ZeroTermux",
-      "desc": "Termux 的中文增强定制版，在原生终端之上补齐了镜像切换、常用工具与更友好的初始化体验，README 里附有交流群信息。Java 编写，3.2 千 Star，最新 ZeroTermux-0.118.3.64。与本站收录的 PocketVM、终端类项目属于同一条技术脉络。",
+      "desc": "Termux 的中文增强定制版，在原生终端之上补齐了镜像切换、常用工具与更友好的初始化体验，README 里附有交流群信息。Java 编写，3.2 千 Star，最新 ZeroTermux-0.118.3.64。与终端类项目属于同一条技术脉络。",
       "extra": "Java · 3198 Star · ZeroTermux-0.118.3.64"
     },
     {
@@ -104,7 +104,7 @@ window.SITE = {
       "tone": "cyan",
       "url": "https://github.com/Cateners/tiny_container",
       "repo": "Cateners/tiny_container",
-      "desc": "「小小电脑」现名「小小容器」（Tiny Container）：在安卓手机 / 平板上点一下就跑起带桌面环境的 Debian 13，约 5 分钟初始化后直接进桌面，常用软件点一下自动装。面向普通用户，也内置终端与丰富的容器配置，容器与配置可自由分享；内置 AVNC 与 Termux:X11 前端、音频与麦克风转发、virglrenderer / turnip+zink 图形加速，音频与 VNC 走 unix socket 不经网络栈。Kotlin 编写，GPL-3.0，4.5 千 Star，最新 v4.2.2。基于 PRoot，与本站 PocketVM 同属安卓 Linux 容器一脉。",
+      "desc": "「小小电脑」现名「小小容器」（Tiny Container）：在安卓手机 / 平板上点一下就跑起带桌面环境的 Debian 13，约 5 分钟初始化后直接进桌面，常用软件点一下自动装。面向普通用户，也内置终端与丰富的容器配置，容器与配置可自由分享；内置 AVNC 与 Termux:X11 前端、音频与麦克风转发、virglrenderer / turnip+zink 图形加速，音频与 VNC 走 unix socket 不经网络栈。Kotlin 编写，GPL-3.0，4.5 千 Star，最新 v4.2.2。基于 PRoot，属安卓 Linux 容器一脉。",
       "extra": "Kotlin · GPL-3.0 · 4497 Star · v4.2.2"
     },
     {
@@ -290,15 +290,15 @@ window.SITE = {
     "应用与工具"
   ],
   "meta": {
-    "total": 9,
+    "total": 8,
     "duplicate": 4,
     "only": 2,
     "langCount": 19,
-    "apkCount": 5
+    "apkCount": 4
   },
   "stats": [
     {
-      "to": 9,
+      "to": 8,
       "label": "收录项目 · 已去重"
     },
     {
@@ -310,7 +310,7 @@ window.SITE = {
       "label": "涉及编程语言"
     },
     {
-      "to": 5,
+      "to": 4,
       "label": "可下载的程序"
     }
   ],
@@ -333,6 +333,37 @@ window.SITE = {
     }
   ],
   "cards": [
+    {
+      "name": "FufuLauncher-Android",
+      "platform": "all",
+      "group": "安卓应用",
+      "badge": "Android 移植",
+      "tone": "cyan",
+      "description": "FufuLauncher-Standalone 的 Android 移植版，Kotlin + Jetpack Compose 重写 UI，沿用原版视觉资源、端点定义、加签算法与数据格式。与米哈游、HoYoverse 及原开发团队均无官方隶属关系。",
+      "highlight": "把 Windows 端 FufuLauncher-Standalone 移植到安卓：首页轮播 / 官方公告 / 兑换码、按包名拉起游戏、精确游玩时长统计、米游社登录与社区签到、便笺与祈愿本地导入统计；固定横屏，计时依赖 Shizuku / Axeron / 无线 ADB 授权。",
+      "topics": [],
+      "lang": "Kotlin",
+      "license": "MIT",
+      "files": 145,
+      "branches": 1,
+      "stars": 0,
+      "pushed": "2026-12-27T13:19:40Z",
+      "url": "https://github.com/whr0115/FufuLauncher-Android",
+      "readme": "# FufuLauncher Android FufuLauncher-Standalone 的 Android 移植版，Kotlin + Jetpack Compose 重写 UI，沿用原版视觉资源、端点定义、加签算法与数据格式。已移植首页轮播 / 官方公告 / 兑换码、按包名拉起游戏、精确游玩时长统计、米游社登录与社区签到、便笺、祈愿本地导入统计与 DS 加签；未移植云同步、商城、论坛、在线更新等。固定横屏，计时依赖 Shizuku / Axeron / 无线 ADB 授权。",
+      "defaultBranch": "main",
+      "size": 0,
+      "repo": "whr0115/FufuLauncher-Android",
+      "hasApk": true,
+      "related": [
+        "axeron-manager",
+        "三月七小助手"
+      ],
+      "mirrors": [],
+      "giteeRelease": null,
+      "giteeTag": null,
+      "sortPushed": 1798377580,
+      "sortLicense": "MIT"
+    },
     {
       "name": "folia",
       "platform": "all",
@@ -364,8 +395,7 @@ window.SITE = {
       "repo": "whr0115/folia",
       "hasApk": true,
       "related": [
-        "三月七小助手",
-        "moongazer-mobile"
+        "三月七小助手"
       ],
       "mirrors": [
         {
@@ -415,8 +445,7 @@ window.SITE = {
       "repo": "whr0115/March7thAssistant-Android",
       "hasApk": true,
       "related": [
-        "folia",
-        "moongazer-mobile"
+        "folia"
       ],
       "mirrors": [
         {
@@ -433,67 +462,6 @@ window.SITE = {
       "giteeRelease": "https://gitee.com/wwhhrr0115/March7thAssistant-Android/releases",
       "giteeTag": "v2026.12.14",
       "sortPushed": 1797339915,
-      "sortLicense": "GPL-3.0"
-    },
-    {
-      "name": "moongazer-mobile",
-      "platform": "all",
-      "group": "安卓应用",
-      "badge": "独立编写",
-      "tone": "cyan",
-      "description": "望月 · 手机祈愿簿 — 从零独立编写的安卓抽卡记录查看器：原神 / 星穹铁道 / 绝区零，UIGF 本地解析 + 原生 WebView APK。使用 aarch64。",
-      "highlight": "从零写的抽卡记录查看器，覆盖原神 / 星穹铁道 / 绝区零；UIGF / SRGF 本地解析，数据只留在本机，网页 + 原生 WebView APK + CI 全自行实现。",
-      "topics": [],
-      "lang": "HTML",
-      "license": "GPL-3.0",
-      "files": 71,
-      "branches": 1,
-      "stars": 0,
-      "pushed": "2026-12-14T14:17:35Z",
-      "url": "https://github.com/whr0115/moongazer-mobile",
-      "readme": "# 星历（使用 aarch64） 一个**从零独立编写**的安卓抽卡记录查看器：原神 / 星穹铁道 / 绝区零三款游戏，UIGF / SRGF 在本地解析，算总抽数、五星/四星率、各卡池垫数与平均出货、最近五星、月度分布。网页、原生 APK 壳、CI 构建脚本全部自行实现，**不包含任何第三方同类项目的代码**。 数据只存在本机：不上传、不经过第三方服务器；需要取数时由用户自己登录官方账号，取到的记录也只留在本机。 顶栏不显示应用名，而",
-      "defaultBranch": "main",
-      "size": 7130,
-      "repo": "whr0115/moongazer-mobile",
-      "hasApk": true,
-      "related": [
-        "folia",
-        "三月七小助手"
-      ],
-      "mirrors": [],
-      "giteeRelease": null,
-      "giteeTag": null,
-      "sortPushed": 1797257855,
-      "sortLicense": "GPL-3.0"
-    },
-    {
-      "name": "PocketVM",
-      "platform": "all",
-      "group": "系统与容器",
-      "badge": "自研骨架",
-      "tone": "green",
-      "description": "自研 Android Linux 容器 App：PTY + PRoot + Ubuntu aarch64 rootfs 首启直链下载（后续接 Windows Profile）。使用 aarch64。",
-      "highlight": "不 fork Termux / Winlator 的 Android Linux 容器：Kotlin + C/JNI 的 PTY 桥、PRoot、Ubuntu aarch64 rootfs 首启直链下载、断点续传与 SHA-256 校验。",
-      "topics": [],
-      "lang": "Kotlin",
-      "license": "GPL-3.0",
-      "files": 123,
-      "branches": 2,
-      "stars": 0,
-      "pushed": "2026-12-14T14:17:40Z",
-      "url": "https://github.com/whr0115/PocketVM",
-      "readme": "# PocketVM 第一版骨架 目标：**自己写的 Android App**，先跑通 Linux 程序（写代码用），后续再接 Windows Profile。 不 fork ZeroTermux / Winlator / Termux，只借鉴它们的架构思路。 ## ⚡ 这个 zip 能不能「直接丢给打包软件」？ **不能一步到位，分三层看：** | 你想做的事 | 能不能 | 怎么做 | |---|---|---| | 把 **zi",
-      "defaultBranch": "main",
-      "size": 1496,
-      "repo": "whr0115/PocketVM",
-      "hasApk": true,
-      "related": [
-        "axeron-manager"
-      ],
-      "mirrors": [],
-      "giteeRelease": null,
-      "giteeTag": null,
-      "sortPushed": 1797257860,
       "sortLicense": "GPL-3.0"
     },
     {
@@ -518,7 +486,7 @@ window.SITE = {
       "repo": "whr0115/axeron-manager",
       "hasApk": true,
       "related": [
-        "PocketVM"
+        "FufuLauncher-Android"
       ],
       "mirrors": [],
       "giteeRelease": null,
