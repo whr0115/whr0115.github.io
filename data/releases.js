@@ -1,12 +1,12 @@
 window.RELEASE_SNAPSHOTS = {
-  "generatedAt": "2026-12-28T06:36:18Z",
+  "generatedAt": "2026-12-28T22:29:02Z",
   "repos": {
     "whr0115/FufuLauncher-Android": {
-      "tag": "v0.1.5-android",
-      "name": "FufuLauncher-Android-v0.1.5.apk",
-      "url": "https://github.com/whr0115/FufuLauncher-Android/releases/download/v0.1.5-android/FufuLauncher-Android-v0.1.5.apk",
-      "size": 38667904,
-      "published": "2026-12-27T13:47:16Z"
+      "tag": "v0.1.7-android",
+      "name": "FufuLauncher-Android-v0.1.7.apk",
+      "url": "https://github.com/whr0115/FufuLauncher-Android/releases/download/v0.1.7-android/FufuLauncher-Android-v0.1.7.apk",
+      "size": 38700672,
+      "published": "2026-12-28T17:07:24Z"
     },
     "whr0115/March7thAssistant-Android": {
       "tag": "v2027.3.0",
