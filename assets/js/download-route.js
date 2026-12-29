@@ -11,7 +11,7 @@
     { id: 'ghproxycom', name: 'GH Proxy.com', host: 'gh-proxy.com', prefix: 'https://gh-proxy.com/' },
     { id: 'edgeone', name: 'GH Proxy EdgeOne', host: 'edgeone.gh-proxy.org', prefix: 'https://edgeone.gh-proxy.org/' },
     { id: 'ghfast', name: 'GH Fast', host: 'ghfast.top', prefix: 'https://ghfast.top/' },
-    { id: 'myworker', name: 'My CF Worker', host: 'gh-proxy.whr0115-gh.workers.dev', prefix: 'https://gh-proxy.whr0115-gh.workers.dev/' }
+    { id: 'myworker', name: 'My CF Worker', host: 'gh.111240.xyz', prefix: 'https://gh.111240.xyz/' }
   ];
   var TIMEOUT = 6500;
   var state = { info: null, results: {}, selected: null, measuring: false, token: 0 };
