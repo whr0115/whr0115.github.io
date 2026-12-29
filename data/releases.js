@@ -1,12 +1,12 @@
 window.RELEASE_SNAPSHOTS = {
-  "generatedAt": "2026-12-29T07:09:02Z",
+  "generatedAt": "2026-12-29T19:58:19Z",
   "repos": {
     "whr0115/FufuLauncher-Android": {
-      "tag": "v0.1.7-android",
-      "name": "FufuLauncher-Android-v0.1.7.apk",
-      "url": "https://github.com/whr0115/FufuLauncher-Android/releases/download/v0.1.7-android/FufuLauncher-Android-v0.1.7.apk",
-      "size": 38700672,
-      "published": "2026-12-28T17:07:24Z"
+      "tag": "v0.1.11-android",
+      "name": "FufuLauncher-Android-v0.1.11.apk",
+      "url": "https://github.com/whr0115/FufuLauncher-Android/releases/download/v0.1.11-android/FufuLauncher-Android-v0.1.11.apk",
+      "size": 38737592,
+      "published": "2026-12-29T17:11:42Z"
     },
     "whr0115/March7thAssistant-Android": {
       "tag": "v2027.3.0",
@@ -16,11 +16,11 @@ window.RELEASE_SNAPSHOTS = {
       "published": "2026-12-22T13:58:23Z"
     },
     "whr0115/axeron-manager": {
-      "tag": "debug-9024563c3f24",
+      "tag": "debug-fa87d788fca4",
       "name": "Axeron-debug.apk",
-      "url": "https://github.com/whr0115/axeron-manager/releases/download/debug-9024563c3f24/Axeron-debug.apk",
-      "size": 35572619,
-      "published": "2026-12-14T14:19:06Z"
+      "url": "https://github.com/whr0115/axeron-manager/releases/download/debug-fa87d788fca4/Axeron-debug.apk",
+      "size": 35572623,
+      "published": "2026-12-29T16:52:42Z"
     },
     "whr0115/folia": {
       "tag": "v0.7.29.18",
