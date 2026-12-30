@@ -1,5 +1,5 @@
 window.RELEASE_SNAPSHOTS = {
-  "generatedAt": "2026-12-29T19:58:19Z",
+  "generatedAt": "2026-12-30T06:29:39Z",
   "repos": {
     "whr0115/FufuLauncher-Android": {
       "tag": "v0.1.11-android",
