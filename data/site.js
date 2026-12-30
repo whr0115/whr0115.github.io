@@ -370,8 +370,8 @@ window.SITE = {
       "group": "安卓应用",
       "badge": "个人维护",
       "tone": "pink",
-      "description": "Folia 是面向 Android 平台的开源音乐播放器，采用 React + TypeScript + Vite 构建界面，通过 Capacitor 与 Kotlin 原生层对接系统能力。项目聚焦歌词呈现，提供逐字同步歌词、动态歌词壁纸与状态栏歌词；支持扫码登录后由应用直接调用音乐平台官方接口，无需自建服务端或第三方中转，使用 aarch64。本仓库为上游停止维护后的非官方个人维护分支，依据 AGPL-3.0 许可证分发。",
-      "highlight": "逐字同步歌词、动态歌词壁纸、状态栏歌词；扫码登录后由 App 直连官方接口，不经过中转。30 个分支、完整 CI 与 Issue 模板，是当前最活跃的主项目。",
+      "description": "Folia 安卓音乐播放器：最新 C# KaMusic 原生版发在 whr0115/folia-kamusic（.NET 10 + Avalonia 12 Full AOT、OpenGL 歌词舞台、酷狗音源、C# AI 导演，MIT，包名 com.folia.music）；本仓库 whr0115/folia 保留旧 React/Capacitor 栈历史发行版，同 folia.jks 签名。",
+      "highlight": "最新版已切到 C# KaMusic 原生栈：OpenGL 歌词舞台 + BASS 音频 + 酷狗直连 + AI 导演，41.9 MB / arm64-v8a；下载页 folia.111240.xyz 自动同步最新发行版，10 秒自动选最快国内镜像。",
       "topics": [
         "agpl3",
         "android",
