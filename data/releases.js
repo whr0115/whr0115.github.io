@@ -23,11 +23,11 @@ window.RELEASE_SNAPSHOTS = {
       "published": "2026-12-29T16:52:42Z"
     },
     "whr0115/folia": {
-      "tag": "v0.7.29.18",
-      "name": "folia-0.7.29.18-a77b912-release-signed.apk",
-      "url": "https://github.com/whr0115/folia/releases/download/v0.7.29.18/folia-0.7.29.18-a77b912-release-signed.apk",
-      "size": 168974064,
-      "published": "2026-12-24T16:15:08Z"
+      "tag": "v0.7.29.23-kamusic",
+      "name": "folia-0.7.29.23-kamusic-arm64-release.apk",
+      "url": "https://github.com/whr0115/folia-kamusic/releases/download/v0.7.29.23-kamusic/folia-0.7.29.23-kamusic-arm64-release.apk",
+      "size": 43953635,
+      "published": "2026-12-29T17:00:22Z"
     }
   }
 };
