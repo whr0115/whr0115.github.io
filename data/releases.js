@@ -1,12 +1,12 @@
 window.RELEASE_SNAPSHOTS = {
-  "generatedAt": "2026-12-31T10:27:52Z",
+  "generatedAt": "2026-12-31T19:52:25Z",
   "repos": {
     "whr0115/FufuLauncher-Android": {
-      "tag": "v0.1.15-android",
-      "name": "FufuLauncher-Android-v0.1.15.apk",
-      "url": "https://github.com/whr0115/FufuLauncher-Android/releases/download/v0.1.15-android/FufuLauncher-Android-v0.1.15.apk",
-      "size": 38803184,
-      "published": "2026-12-30T13:30:07Z"
+      "tag": "v0.1.19-android",
+      "name": "FufuLauncher-Android-v0.1.19.apk",
+      "url": "https://github.com/whr0115/FufuLauncher-Android/releases/download/v0.1.19-android/FufuLauncher-Android-v0.1.19.apk",
+      "size": 40482506,
+      "published": "2026-12-31T17:45:55Z"
     },
     "whr0115/March7thAssistant-Android": {
       "tag": "v2027.3.0",
@@ -16,18 +16,18 @@ window.RELEASE_SNAPSHOTS = {
       "published": "2026-12-22T13:58:23Z"
     },
     "whr0115/axeron-manager": {
-      "tag": "debug-a0e1f0785d5c",
+      "tag": "debug-b73dbc21cc11",
       "name": "Axeron-debug.apk",
-      "url": "https://github.com/whr0115/axeron-manager/releases/download/debug-a0e1f0785d5c/Axeron-debug.apk",
-      "size": 35572615,
-      "published": "2026-12-30T11:53:16Z"
+      "url": "https://github.com/whr0115/axeron-manager/releases/download/debug-b73dbc21cc11/Axeron-debug.apk",
+      "size": 35572619,
+      "published": "2026-12-31T11:30:16Z"
     },
     "whr0115/folia": {
-      "tag": "v0.7.29.24",
-      "name": "folia-0.7.29.24-lite-extreme-arm64-release.apk",
-      "url": "https://github.com/whr0115/folia/releases/download/v0.7.29.24/folia-0.7.29.24-lite-extreme-arm64-release.apk",
-      "size": 44572979,
-      "published": "2026-12-31T10:23:06Z"
+      "tag": "v0.7.29.26",
+      "name": "folia-0.7.29.26-lite-extreme-arm64-release.apk",
+      "url": "https://github.com/whr0115/folia/releases/download/v0.7.29.26/folia-0.7.29.26-lite-extreme-arm64-release.apk",
+      "size": 44515635,
+      "published": "2026-12-31T17:41:41Z"
     }
   }
 };
