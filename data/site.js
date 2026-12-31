@@ -370,8 +370,8 @@ window.SITE = {
       "group": "安卓应用",
       "badge": "个人维护",
       "tone": "pink",
-      "description": "Folia 安卓音乐播放器：最新 C# KaMusic 原生版发在 whr0115/folia-kamusic（.NET 10 + Avalonia 12 Full AOT、OpenGL 歌词舞台、酷狗音源、C# AI 导演，MIT，包名 com.folia.music）；本仓库 whr0115/folia 保留旧 React/Capacitor 栈历史发行版，同 folia.jks 签名。",
-      "highlight": "最新版已切到 C# KaMusic 原生栈：OpenGL 歌词舞台 + BASS 音频 + 酷狗直连 + AI 导演，41.9 MB / arm64-v8a；下载页 folia.111240.xyz 自动同步最新发行版，10 秒自动选最快国内镜像。",
+      "description": "Folia 安卓音乐播放器：C# KaMusic 原生栈已统一迁回 whr0115/folia 的 lite-extreme 分支（.NET 10 + Avalonia 12 Full AOT、OpenGL 歌词舞台、酷狗音源、C# AI 导演，MIT，包名 com.folia.music，同 folia.jks 签名）。",
+      "highlight": "最新 v0.7.29.24 为 C# KaMusic 原生栈：OpenGL 歌词舞台 + BASS 音频 + 酷狗直连 + AI 导演，42.5 MB / arm64-v8a；下载页 folia.111240.xyz 自动同步最新发行版，10 秒自动选最快国内镜像。",
       "topics": [
         "agpl3",
         "android",
