@@ -17,8 +17,19 @@
     n = Number(n) || 0;
     return n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
   }
-  function btn(info, ghost) {
-    return '<button type="button" class="dl' + (ghost ? ' ghost' : '') + '" data-route="' +
+  var PAGES = {
+    'whr0115/FufuLauncher-Android': 'https://fufu.111240.xyz/',
+    'whr0115/folia': 'https://folia.111240.xyz/',
+    'whr0115/March7thAssistant-Android': 'https://march7th.111240.xyz/',
+    'whr0115/axeron-manager': 'https://axeron.111240.xyz/'
+  };
+  function btn(info, repo) {
+    var page = PAGES[repo || ''];
+    if (page) {
+      return '<a class="dl" href="' + esc(page) + '" target="_blank" rel="noopener">↓ 前往下载页 <small>' +
+        esc(info.tag || '') + (info.size ? ' · ' + human(info.size) : '') + '</small></a>';
+    }
+    return '<button type="button" class="dl" data-route="' +
       esc(JSON.stringify(info)) + '">↓ 下载最新版 <small>' +
       esc(info.tag || '') + (info.size ? ' · ' + human(info.size) : '') + '</small></button>';
   }
@@ -70,13 +81,13 @@
       var info = fromRelease(d);
       if (info) {
         S('wh-rel-' + repo, JSON.stringify(info));
-        el.innerHTML = btn(info) + ghost(el) + '<p class="dl-hint">已同步最新 Release</p>';
+        el.innerHTML = btn(info, repo) + ghost(el) + '<p class="dl-hint">已同步最新 Release</p>';
         setCard(el, true);
         return { ok: true, source: 'live' };
       }
       var fb = fallback(repo);
       if (fb) {
-        el.innerHTML = btn(fb) + ghost(el) + '<p class="dl-hint">最新 Release 暂无 APK，显示上次版本</p>';
+        el.innerHTML = btn(fb, repo) + ghost(el) + '<p class="dl-hint">最新 Release 暂无 APK，显示上次版本</p>';
         setCard(el, true);
         return { ok: true, source: 'fallback' };
       }
@@ -85,7 +96,7 @@
     }).catch(function () {
       var fb = fallback(repo);
       if (fb) {
-        el.innerHTML = btn(fb) + ghost(el) + '<p class="dl-hint">使用本机缓存 / 站点快照</p>';
+        el.innerHTML = btn(fb, repo) + ghost(el) + '<p class="dl-hint">使用本机缓存 / 站点快照</p>';
         setCard(el, true);
       } else { el.innerHTML = ''; setCard(el, false); }
       return { ok: false, source: 'fallback', repo: repo };
