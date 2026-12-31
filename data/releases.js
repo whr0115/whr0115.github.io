@@ -1,5 +1,5 @@
 window.RELEASE_SNAPSHOTS = {
-  "generatedAt": "2026-12-31T06:23:21Z",
+  "generatedAt": "2026-12-31T10:27:52Z",
   "repos": {
     "whr0115/FufuLauncher-Android": {
       "tag": "v0.1.15-android",
@@ -23,11 +23,11 @@ window.RELEASE_SNAPSHOTS = {
       "published": "2026-12-30T11:53:16Z"
     },
     "whr0115/folia": {
-      "tag": "v0.7.29.23-kamusic",
-      "name": "folia-0.7.29.23-kamusic-arm64-release.apk",
-      "url": "https://github.com/whr0115/folia-kamusic/releases/download/v0.7.29.23-kamusic/folia-0.7.29.23-kamusic-arm64-release.apk",
-      "size": 43953635,
-      "published": "2026-12-29T17:00:22Z"
+      "tag": "v0.7.29.24",
+      "name": "folia-0.7.29.24-lite-extreme-arm64-release.apk",
+      "url": "https://github.com/whr0115/folia/releases/download/v0.7.29.24/folia-0.7.29.24-lite-extreme-arm64-release.apk",
+      "size": 44572979,
+      "published": "2026-12-31T10:23:06Z"
     }
   }
 };
